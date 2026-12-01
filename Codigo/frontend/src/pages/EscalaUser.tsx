@@ -28,6 +28,7 @@ import usuarioService from "../services/usuarioService";
 import AtribuicaoDetalhesForm from "../components/AtribuicaoDetalhesForm";
 import EscalaRelatorio from "../components/escala/EscalaRelatorio";
 import EscalaAgenda from "../components/escala/EscalaAgenda";
+import EscalaCalendario from "../components/escala/EscalaCalendario";
 import MinhasEscalas from "../components/escala/MinhasEscalas";
 import MenuAcoes from "../components/escala/MenuAcoes";
 import FiltroMinisterios from "../components/escala/FiltroMinisterios";
@@ -58,7 +59,9 @@ const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "s
 /** Máximo de meses na Planilha */
 const MAX_MESES = 6;
 
-type Visao = "planilha" | "agenda";
+type Visao = "planilha" | "calendario" | "agenda";
+
+const NOMES_VISAO: Record<Visao, string> = { planilha: "Planilha", calendario: "Calendário", agenda: "Agenda" };
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -133,15 +136,21 @@ const EscalaUser: React.FC = () => {
     verParam === "minhas" || verParam === "calendario" ? verParam : podeEditar ? "calendario" : "minhas";
   const mostrarCalendario = aba === "calendario";
 
-  // Quem só serve vê a Agenda; a liderança escolhe entre Planilha (montar) e Agenda (conferir)
-  const [visaoEscolhida, setVisaoEscolhida] = useState<Visao>(() =>
-    lerLocal("escala_visao_v3") === "agenda" ? "agenda" : "planilha"
-  );
-  const visao: Visao = podeEditar ? visaoEscolhida : "agenda";
+  // Liderança: Planilha (montar), Calendário e Agenda. Quem só serve: Calendário e Agenda.
+  // A escolha fica lembrada neste navegador; sem escolha, a liderança abre na Planilha e o membro no Calendário.
+  const [visaoEscolhida, setVisaoEscolhida] = useState<Visao | null>(() => {
+    const v = lerLocal("escala_visao_v4");
+    return v === "planilha" || v === "calendario" || v === "agenda" ? v : null;
+  });
+  const visoesPermitidas: Visao[] = podeEditar ? ["planilha", "calendario", "agenda"] : ["calendario", "agenda"];
+  const visao: Visao =
+    visaoEscolhida && visoesPermitidas.includes(visaoEscolhida) ? visaoEscolhida : podeEditar ? "planilha" : "calendario";
   const setVisao = (v: Visao) => {
     setVisaoEscolhida(v);
-    gravarLocal("escala_visao_v3", v);
+    gravarLocal("escala_visao_v4", v);
   };
+  // Dia aberto no painel do Calendário
+  const [diaSelecionado, setDiaSelecionado] = useState(() => toIsoDate(new Date()));
 
   // ----- Período -----
   const [ano, setAno] = useState(() => new Date().getFullYear());
@@ -313,7 +322,7 @@ const EscalaUser: React.FC = () => {
   }, []);
 
   // ----- Evento: criar, editar, excluir, abrir -----
-  const abrirModalEvento = (evento?: EscalaEvento) => {
+  const abrirModalEvento = (evento?: EscalaEvento, dataAlvo?: string) => {
     if (!isAdmin) return;
     const fmtDateTime = (d: Date) =>
       `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -333,7 +342,8 @@ const EscalaUser: React.FC = () => {
       });
     } else {
       setEditandoEventoId(null);
-      const n = new Date();
+      // Do Calendário: já vem com o dia escolhido
+      const n = dataAlvo ? new Date(`${dataAlvo}T12:00:00`) : new Date();
       const fimDate = new Date(n);
       fimDate.setHours(21, 0, 0, 0);
       setFormEvento({
@@ -702,6 +712,25 @@ const EscalaUser: React.FC = () => {
     irPara(dataDoMes(alvo.getFullYear(), alvo.getMonth() + 1));
   };
 
+  // Ao trocar de mês, o dia aberto no Calendário acompanha: hoje (no mês atual) ou o primeiro dia com evento
+  // (a escolha automática espera o mês carregar; se a pessoa já escolheu um dia, nada muda)
+  const diaAutomatico = useRef(true);
+  useEffect(() => {
+    const noMes = diaSelecionado.startsWith(`${ano}-${pad(mes)}-`);
+    if (noMes && !diaAutomatico.current) return;
+    const mesCarregado = agenda?.ano === ano && agenda?.mes === mes;
+    const hojeNoMes = dataDoMes(ano, mes);
+    const ehMesAtual = !hojeNoMes.endsWith("-01") || hojeNoMes === toIsoDate(new Date());
+    const comEvento = mesCarregado ? agenda.dias.find((d) => d.eventos.length)?.data : undefined;
+    const alvo = ehMesAtual ? hojeNoMes : comEvento || hojeNoMes;
+    diaAutomatico.current = true;
+    if (alvo !== diaSelecionado) setDiaSelecionado(alvo);
+  }, [ano, mes, agenda, diaSelecionado]);
+  const escolherDia = (data: string) => {
+    diaAutomatico.current = false;
+    setDiaSelecionado(data);
+  };
+
   /** Excel do período que está na tela, com quem serve em cada área */
   const exportarExcelEscala = async () => {
     try {
@@ -716,7 +745,7 @@ const EscalaUser: React.FC = () => {
   const exportarPdfEscala = async () => {
     try {
       showToast("Gerando o PDF…", "info");
-      await exportarPdf(`Escala – ${navLabel}`, { paisagem: visao === "planilha" });
+      await exportarPdf(`Escala – ${navLabel}`, { paisagem: visao !== "agenda" });
       showToast("PDF baixado.", "success");
     } catch {
       showToast("Não foi possível gerar o PDF.", "error");
@@ -785,8 +814,8 @@ const EscalaUser: React.FC = () => {
         aba === "minhas"
           ? "Quando, onde e com quem você vai servir."
           : podeEditar
-            ? "Monte a escala na Planilha e confira cada culto na Agenda."
-            : "Os próximos cultos da Casa e quem serve em cada um."
+            ? "Monte a escala na Planilha e veja o mês no Calendário ou na Agenda."
+            : "Os cultos da Casa no mês e quem serve em cada um."
       }
       numeros={numerosTopo}
       acao={isAdmin && mostrarCalendario ? { rotulo: "Novo evento", onClick: () => abrirModalEvento() } : undefined}
@@ -815,7 +844,15 @@ const EscalaUser: React.FC = () => {
               <button type="button" className="esc-icone" onClick={() => navegar(1)} aria-label="Próximo período">
                 <Icone nome="proximo" tamanho={20} />
               </button>
-              <button type="button" className="esc-btn esc-btn--fantasma esc-hoje" onClick={() => irPara(toIsoDate(new Date()))}>
+              <button
+                type="button"
+                className="esc-btn esc-btn--fantasma esc-hoje"
+                onClick={() => {
+                  const hoje = toIsoDate(new Date());
+                  irPara(hoje);
+                  escolherDia(hoje);
+                }}
+              >
                 Hoje
               </button>
               {visao === "planilha" && (
@@ -832,20 +869,13 @@ const EscalaUser: React.FC = () => {
               )}
             </div>
 
-            {podeEditar && (
-              <div className="esc-segmentado" role="tablist" aria-label="Visualização">
-                {(
-                  [
-                    ["planilha", "Planilha"],
-                    ["agenda", "Agenda"],
-                  ] as [Visao, string][]
-                ).map(([id, nome]) => (
-                  <button key={id} type="button" role="tab" aria-selected={visao === id} className={visao === id ? "ativo" : ""} onClick={() => setVisao(id)}>
-                    {nome}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="esc-segmentado" role="tablist" aria-label="Visualização">
+              {visoesPermitidas.map((id) => (
+                <button key={id} type="button" role="tab" aria-selected={visao === id} className={visao === id ? "ativo" : ""} onClick={() => setVisao(id)}>
+                  {NOMES_VISAO[id]}
+                </button>
+              ))}
+            </div>
 
             <div className="esc-acoes">
               {podeEditar && ministeriosFiltraveis.length > 0 && (
@@ -892,6 +922,17 @@ const EscalaUser: React.FC = () => {
                   onMover={handleMoverUnificado}
                   onAbrirEvento={abrirEvento}
                   onAviso={showToast}
+                />
+              )}
+              {visao === "calendario" && agenda && (
+                <EscalaCalendario
+                  visao={agenda}
+                  podeEditar={podeEditar}
+                  idUsuario={user?.id_usuario}
+                  diaSelecionado={diaSelecionado}
+                  onSelecionarDia={escolherDia}
+                  onAbrirEvento={abrirEvento}
+                  onNovoEvento={isAdmin ? (data) => abrirModalEvento(undefined, data) : undefined}
                 />
               )}
               {visao === "agenda" && agenda && <EscalaAgenda visao={agenda} onAbrirEvento={abrirEvento} podeEditar={podeEditar} />}
