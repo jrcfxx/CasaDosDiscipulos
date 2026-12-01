@@ -14,10 +14,10 @@
   --esc-borda-forte: var(--color-border-strong, rgba(235, 235, 235, 0.22));
   --esc-texto: var(--color-neutral-light, #ebebeb);
   --esc-suave: var(--color-text-muted, #a8acad);
-  --esc-teal: var(--teal-500, #02869b);
-  --esc-teal-claro: var(--teal-300, #5fb2bf);
-  --esc-petroleo: var(--teal-800, #00444c);
-  --esc-ouro: var(--gold-500, #f4b002);
+  --esc-teal: var(--teal-500, #d3eaff);
+  --esc-teal-claro: var(--teal-300, #c1d3e4);
+  --esc-petroleo: var(--teal-800, #2a2f2f);
+  --esc-ouro: var(--gold-500, #ee9a18);
   --esc-raio: 12px;
 }
 
@@ -60,7 +60,7 @@
 .escala-page .esc-btn--primario {
   background: #d3eaff;
   border-color: var(--esc-teal);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .escala-page .esc-btn--primario:hover:not(:disabled) {

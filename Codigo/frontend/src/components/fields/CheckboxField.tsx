@@ -213,7 +213,7 @@ const CheckboxField: React.FC<SelectFieldProps> = ({
         .btn-add-alternativa {
           padding: 0.75rem 1.25rem;
           background: #d3eaff;
-          color: #15130f;
+          color: #1d2226;
           border: none;
           border-radius: 8px;
           cursor: pointer;

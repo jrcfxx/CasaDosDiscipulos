@@ -36,14 +36,14 @@
   font-size: clamp(1.75rem, 4vw, 2rem);
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .fala-ai-btn-novo {
   display: inline-block;
   padding: 0.6rem 1.25rem;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
@@ -128,7 +128,7 @@
 
 .fala-ai-section__link:hover {
   background: var(--fala-ai-teal-dim);
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .fala-ai-section__icone {
@@ -319,7 +319,7 @@
   background: rgba(12, 15, 16, 0.05);
   border: 1px solid var(--fala-ai-border);
   border-radius: 10px;
-  color: #ffffff;
+  color: #fffaee;
   font-size: 0.9rem;
   font-family: inherit;
   resize: vertical;
@@ -354,7 +354,7 @@
 }
 
 .fala-ai-btn-cancel:hover {
-  color: #ffffff;
+  color: #fffaee;
   border-color: rgba(255, 250, 238, 0.14);
 }
 
@@ -362,7 +362,7 @@
   padding: 0.5rem 1rem;
   background: #d3eaff;
   border: none;
-  color: #15130f;
+  color: #1d2226;
   font-size: 0.875rem;
   font-weight: 600;
   border-radius: 8px;
@@ -394,5 +394,5 @@
 
 .fala-ai-btn-add-coment:hover {
   background: rgba(12, 15, 16, 0.05);
-  color: #ffffff;
+  color: #fffaee;
 }

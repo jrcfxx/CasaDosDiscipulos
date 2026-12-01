@@ -7,7 +7,7 @@ import knex from "../database/index.js";
 export async function seed() {
   await knex("evento").del();
 
-  const imgPlaceholder = "https://placehold.co/600x400/02869b/ffffff?text=Evento";
+  const imgPlaceholder = "https://placehold.co/600x400/2a2f2f/fffaee?text=Evento";
 
   await knex("evento").insert([
     { titulo: "Culto de Celebração", descricao: "Culto dominical de celebração e louvor", imagem_url: imgPlaceholder, ordem: 1, ativo: true },

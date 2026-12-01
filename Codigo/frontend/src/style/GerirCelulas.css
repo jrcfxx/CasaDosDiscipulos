@@ -66,7 +66,7 @@
   border-radius: 12px;
   border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(12, 15, 16, 0.05);
-  color: #ffffff;
+  color: #fffaee;
   outline: none;
   font-size: 0.95rem;
   font-family: var(--font-primary);
@@ -86,7 +86,7 @@
   border-radius: 12px;
   border: none;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   font-size: 1.25rem;
   font-weight: 700;
   cursor: pointer;
@@ -530,7 +530,7 @@
 
 .gerir-celulas-container .lider-item.selected {
   background: rgba(211, 234, 255, 0.18);
-  color: #ffffff !important;
+  color: #fffaee !important;
 }
 
 .gerir-celulas-container .lider-item input {
@@ -584,7 +584,7 @@
 
 .gerir-celulas-container .modal-buttons button:last-child {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border: none;
 }
 

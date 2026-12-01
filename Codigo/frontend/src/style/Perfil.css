@@ -89,7 +89,7 @@
 }
 
 .pf-topo__remover:hover:not(:disabled) {
-  color: #fff;
+  color: #fffaee;
 }
 
 .pf-topo__remover:focus-visible {
@@ -106,7 +106,7 @@
   height: 132px;
   border-radius: 50%;
   padding: 4px;
-  background: conic-gradient(from 210deg, #d3eaff, #7aaaac, #d3eaff);
+  background: conic-gradient(from 210deg, #d3eaff, #c1d3e4, #d3eaff);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -115,7 +115,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: #15130f;
+  background: #1d2226;
   border: 3px solid #2f3535;
   box-sizing: border-box;
 }
@@ -135,7 +135,7 @@
   border-radius: 50%;
   border: 3px solid #2f3535;
   background: var(--sc-dourado);
-  color: #15130f;
+  color: #1d2226;
   cursor: pointer;
   transition: transform 0.15s, background 0.15s;
 }
@@ -146,7 +146,7 @@
 }
 
 .pf-avatar__trocar:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #fffaee;
   outline-offset: 2px;
 }
 
@@ -512,13 +512,13 @@
 .pf-regras__ok .pf-regras__marca {
   border-color: var(--sc-teal);
   background: var(--sc-teal);
-  color: #15130f;
+  color: #1d2226;
 }
 
 /* ==================== Botões extras ==================== */
 .pf-btn-perigo {
   background: #b3261e;
-  color: #fff;
+  color: #fffaee;
 }
 
 .pf-btn-perigo:hover:not(:disabled) {
@@ -636,7 +636,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--sc-ouro);
-  color: #15130f;
+  color: #1d2226;
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -644,9 +644,9 @@
 .pf-qr {
   padding: 0.75rem;
   border-radius: 16px;
-  background: #fff;
+  background: #fffaee;
   border: 1px solid var(--sc-borda);
-  box-shadow: 0 8px 24px rgba(18, 50, 58, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 35, 74, 0.08);
 }
 
 .pf-qr img {
@@ -717,7 +717,7 @@
   padding: 0.55rem;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px dashed #d9c48b;
+  border: 1px dashed #8fb4dc;
   color: var(--sc-escuro);
   font-size: 0.98rem;
   text-align: center;
@@ -904,11 +904,11 @@
   .pf-nav__link--ativo {
     background: var(--sc-ouro);
     border-color: var(--sc-ouro);
-    color: #15130f;
+    color: #1d2226;
   }
 
   .pf-nav__link--ativo svg {
-    color: #15130f;
+    color: #1d2226;
   }
 
   .pf-cartao {

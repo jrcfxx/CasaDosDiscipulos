@@ -14,7 +14,7 @@
   --esc-suave: rgba(255, 250, 238, 0.66);
   --esc-teal: #d3eaff;
   --esc-teal-claro: #d3eaff;
-  --esc-petroleo: #2a2419;
+  --esc-petroleo: #1f2a38;
   --esc-ouro: #d3eaff;
   --sc-escuro: #fffaee;
   --sc-texto: rgba(255, 250, 238, 0.88);
@@ -178,7 +178,7 @@
 
 /* ==================== Janela do evento ==================== */
 .es .modal-escala-overlay {
-  background: rgba(8, 18, 21, 0.6);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
 }
 
@@ -212,7 +212,7 @@
 }
 
 .es .escala-dashboard-titulo h2 {
-  color: #ffffff;
+  color: #fffaee;
   font-size: 1.35rem;
   font-weight: 800;
 }
@@ -225,7 +225,7 @@
 .es .btn-fechar-dashboard {
   border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(12, 15, 16, 0.06);
-  color: #ffffff;
+  color: #fffaee;
   border-radius: 10px;
 }
 
@@ -292,7 +292,7 @@
 }
 
 .es .pessoa-avatar {
-  background: linear-gradient(145deg, #2a2419, #15130f);
+  background: linear-gradient(145deg, #1f2a38, #1d2226);
   color: var(--sc-dourado);
   box-shadow: 0 0 0 2px rgba(211, 234, 255, 0.3);
 }
@@ -577,7 +577,7 @@
   background: radial-gradient(circle at 100% -40%, rgba(211, 234, 255, 0.18), transparent 60%),
     linear-gradient(160deg, #2f3535 0%, #434b4b 100%);
   border-bottom: 1px solid rgba(211, 234, 255, 0.45);
-  color: #ffffff;
+  color: #fffaee;
   font-size: 1.15rem;
   font-weight: 800;
 }
@@ -664,7 +664,7 @@
 .es .modal-atribuicao .btn-salvar {
   border: none;
   background: var(--sc-ouro);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .es .modal-atribuicao .btn-salvar:hover:not(:disabled) {

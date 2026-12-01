@@ -36,7 +36,7 @@
   height: 18px;
   padding: 0 5px;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   font-size: 0.7rem;
   font-weight: 700;
   border-radius: 9px;
@@ -309,7 +309,7 @@
 .notif-evento-data {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #fbbf24;
+  color: #ee9a18;
   text-transform: capitalize;
 }
 
@@ -392,7 +392,7 @@
 
 .notif-modal-btn-primary {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border: none;
 }
 

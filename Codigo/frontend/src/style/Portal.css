@@ -39,8 +39,8 @@
   border-radius: var(--pt-raio);
   background:
     radial-gradient(ellipse 55% 70% at 100% 0%, rgba(211, 234, 255, 0.13), transparent 70%),
-    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(122, 170, 172, 0.24), transparent 70%),
-    linear-gradient(160deg, #131b1c 0%, #2f3535 65%);
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(193, 211, 228, 0.24), transparent 70%),
+    linear-gradient(160deg, #2a2f2f 0%, #2f3535 65%);
 }
 
 .pt-abertura--sem-foto {
@@ -220,7 +220,7 @@
 .pt-atalho:focus-visible .pt-atalho__seta {
   background: var(--pt-ouro);
   border-color: var(--pt-ouro);
-  color: #15130f;
+  color: #1d2226;
   transform: translateX(2px);
 }
 

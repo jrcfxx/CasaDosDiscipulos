@@ -1,6 +1,6 @@
 /**
  * Gerenciar Eventos (carrossel da home) — Branding Casa dos Discípulos:
- * fundo escuro, teal da marca (#02869b / #5fb2bf), dourado de destaque (#f4b002), Montserrat.
+ * fundo escuro, teal da marca (#d3eaff / #c1d3e4), dourado de destaque (#ee9a18), Montserrat.
  */
 
 .eventos-admin {
@@ -109,7 +109,7 @@
 
 .ev-btn--primario {
   background: var(--ev-teal);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .ev-btn--primario:hover:not(:disabled) {
@@ -263,7 +263,7 @@
 
 .ev-card__status--ativo {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border-color: transparent;
 }
 
@@ -583,7 +583,7 @@
   border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(2, 2, 2, 0.72);
   backdrop-filter: blur(6px);
-  color: #ffffff;
+  color: #fffaee;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;

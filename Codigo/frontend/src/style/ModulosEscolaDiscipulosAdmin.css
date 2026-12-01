@@ -1,7 +1,7 @@
 /**
  * ModulosEscolaDiscipulosAdmin Styles
  * Branding: Casa dos Discípulos
- * Cores: #00444c (primária), #f4b002 (secundária), #02869b (primária), #2b2f30 (primária), #ebebeb (primária), #00b5d2 (secundária)
+ * Cores: #2a2f2f (primária), #ee9a18 (secundária), #d3eaff (primária), #2b2f30 (primária), #ebebeb (primária), #c1d3e4 (secundária)
  */
 
 :root {
@@ -10,7 +10,7 @@
   --primary-gray: #fffaee;
   --primary-light: #3d4545;
   --secondary-gold: #d3eaff;
-  --secondary-cyan: #00b5d2;
+  --secondary-cyan: #c1d3e4;
 }
 
 .container {
@@ -93,7 +93,7 @@ main.container {
 .btn-edit {
   padding: 0.75rem 1.5rem;
   background: #434b4b;
-  color: #ffffff;
+  color: #fffaee;
   border: none;
   border-radius: 10px;
   font-family: var(--font-primary);
@@ -182,7 +182,7 @@ main.container {
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
@@ -211,7 +211,7 @@ main.container {
     #434b4b 0%,
     #d3eaff 100%
   );
-  color: #ffffff;
+  color: #fffaee;
   text-align: center;
   border-radius: 16px 16px 0 0;
   margin-bottom: 0.5rem;
@@ -412,11 +412,11 @@ main.container {
   0%,
   100% {
     filter: drop-shadow(0 2px 8px rgba(211, 234, 255, 0.6))
-      drop-shadow(0 0 12px rgba(255, 165, 0, 0.4));
+      drop-shadow(0 0 12px rgba(238, 154, 24, 0.4));
   }
   50% {
     filter: drop-shadow(0 4px 12px rgba(211, 234, 255, 0.8))
-      drop-shadow(0 0 20px rgba(255, 165, 0, 0.6));
+      drop-shadow(0 0 20px rgba(238, 154, 24, 0.6));
   }
 }
 
@@ -480,7 +480,7 @@ main.container {
   height: 40px;
   border-radius: 50%;
   background: #434b4b;
-  color: #ffffff;
+  color: #fffaee;
   display: flex;
   align-items: center;
   justify-content: center;

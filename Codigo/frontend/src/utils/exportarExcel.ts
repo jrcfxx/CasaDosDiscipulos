@@ -21,7 +21,7 @@ export interface AbaExcel<T = unknown> {
   cabecalho?: string[];
 }
 
-const PETROLEO = "FF00444C";
+const PETROLEO = "FF00346D";
 
 /** Nome de aba válido no Excel: até 31 caracteres, sem : \ / ? * [ ] */
 export function nomeDeAba(nome: string, usados: Set<string>): string {

@@ -3,7 +3,7 @@
  *
  * Camada global que dá unidade às telas sem mudar layout nem conteúdo:
  * tipografia Montserrat (regular na maior parte, peso só para destaque), paleta da marca
- * (petróleo #00444c, teal #02869b, grafite #2b2f30, off-white #ebebeb; amarelo e ciano só em
+ * (petróleo #2a2f2f, teal #d3eaff, grafite #2b2f30, off-white #ebebeb; amarelo e ciano só em
  * detalhes e nunca juntos), sombras suaves.
  *
  * Os seletores começam com "body:not(#_)" (peso de id, #_ não existe na página) para valer sobre
@@ -154,7 +154,7 @@ body:not(#_) :is(
   .staff-btn--primario
 ) {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border: 1px solid #d3eaff;
   border-radius: 999px;
   font-family: var(--font-primary);
@@ -221,7 +221,7 @@ body:not(#_) :is(.btn-delete) {
 body:not(#_) :is(.btn-delete):hover:not(:disabled) {
   background: #c0392b;
   border-color: #f08278;
-  color: #fff;
+  color: #fffaee;
 }
 
 body:not(#_) :is(button, [role="button"]):disabled {

@@ -97,7 +97,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #15130f;
+  color: #1d2226;
   background: #d3eaff;
   font-family: var(--font-primary, inherit);
 }
@@ -144,7 +144,7 @@
   border: 1px solid rgba(211, 234, 255, 0.5);
   border-radius: 10px;
   background: rgba(211, 234, 255, 0.18);
-  color: #ffffff;
+  color: #fffaee;
   font-size: 0.85rem;
   font-weight: 600;
   font-family: var(--font-primary, inherit);
@@ -169,7 +169,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 20%, rgba(211, 234, 255, 0.18), transparent 55%),
-    linear-gradient(180deg, #d3eaff 0%, #02181c 100%);
+    linear-gradient(180deg, #d3eaff 0%, #1f2323 100%);
   color: #d3eaff;
   isolation: isolate;
 }
@@ -269,12 +269,12 @@
 /* Temas */
 .biblia-scene--luz {
   background: radial-gradient(ellipse at 50% 15%, rgba(211, 234, 255, 0.13), transparent 50%),
-    linear-gradient(180deg, #d3eaff 0%, #031a1e 100%);
+    linear-gradient(180deg, #d3eaff 0%, #1f2323 100%);
 }
 
 .biblia-scene--amor {
   background: radial-gradient(ellipse at 50% 20%, rgba(240, 130, 120, 0.18), transparent 55%),
-    linear-gradient(180deg, #434b4b 0%, #120810 100%);
+    linear-gradient(180deg, #434b4b 0%, #1f2323 100%);
   color: #f2a69c;
 }
 
@@ -284,22 +284,22 @@
 
 .biblia-scene--pastor {
   background: radial-gradient(ellipse at 50% 25%, rgba(47, 158, 110, 0.18), transparent 55%),
-    linear-gradient(180deg, #434b4b 0%, #0a1610 100%);
+    linear-gradient(180deg, #434b4b 0%, #1f2323 100%);
 }
 
 .biblia-scene--paz {
   background: radial-gradient(ellipse at 50% 20%, rgba(211, 234, 255, 0.18), transparent 55%),
-    linear-gradient(180deg, #d3eaff 0%, #061018 100%);
+    linear-gradient(180deg, #d3eaff 0%, #1f2323 100%);
 }
 
 .biblia-scene--cruz {
   background: radial-gradient(ellipse at 50% 10%, rgba(211, 234, 255, 0.18), transparent 50%),
-    linear-gradient(180deg, #2a1020 0%, #0a0608 100%);
+    linear-gradient(180deg, #343a3a 0%, #1f2323 100%);
 }
 
 .biblia-scene--palavra {
   background: radial-gradient(ellipse at 50% 18%, rgba(211, 234, 255, 0.18), transparent 55%),
-    linear-gradient(180deg, #d3eaff 0%, #02181c 100%);
+    linear-gradient(180deg, #d3eaff 0%, #1f2323 100%);
 }
 
 @media (max-width: 520px) {

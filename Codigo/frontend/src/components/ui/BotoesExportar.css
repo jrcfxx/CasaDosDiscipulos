@@ -40,13 +40,13 @@
 /* Painel claro (formulários) */
 .exportar-barra--claro .exportar-btn {
   border: 1px solid #d5dbdc;
-  background: #fff;
+  background: #fffaee;
   color: #1f2425;
 }
 
 .exportar-barra--claro .exportar-btn:hover:not(:disabled) {
   border-color: #d3eaff;
-  background: #eef7f8;
+  background: #eaf3ff;
 }
 
 .exportar-erro {

@@ -10,7 +10,7 @@
   height: 48px;
   border-radius: 50%;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border: none;
   cursor: pointer;
   display: flex;
@@ -82,7 +82,7 @@
 
 .a11y-bar__opt.active {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   border-color: #d3eaff;
 }
 

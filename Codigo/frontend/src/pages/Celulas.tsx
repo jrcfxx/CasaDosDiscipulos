@@ -92,7 +92,7 @@ const TODOS = "";
 
 /**
  * Células (/celulas) — mesma linguagem das páginas Início e A Casa (painéis escuros, títulos condensados,
- * dourado champanhe), com um localizador: busca livre + filtros por dia e por público, e resultados
+ * azul-claro), com um localizador: busca livre + filtros por dia e por público, e resultados
  * organizados como uma agenda (dia e horário fixos à esquerda, células à direita).
  */
 const Celulas: React.FC = () => {

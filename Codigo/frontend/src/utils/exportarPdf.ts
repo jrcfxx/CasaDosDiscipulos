@@ -434,7 +434,7 @@ export async function exportarPdf(nomeArquivo: string, opcoes: OpcoesPdf = {}): 
     cssDasFontes(),
   ]);
 
-  const fundo = getComputedStyle(document.body).backgroundColor || "rgb(2, 2, 2)";
+  const fundo = getComputedStyle(document.body).backgroundColor || "rgb(42, 47, 47)";
   const tirarAviso = mostrarAviso();
   const estilo = document.createElement("style");
   estilo.textContent = `${regrasDeImpressao()}

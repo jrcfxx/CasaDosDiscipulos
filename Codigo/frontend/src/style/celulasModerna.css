@@ -43,8 +43,8 @@
   min-height: 0;
   background:
     radial-gradient(ellipse 55% 60% at 100% 0%, rgba(211, 234, 255, 0.12), transparent 70%),
-    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(122, 170, 172, 0.24), transparent 70%),
-    linear-gradient(160deg, #121b1c 0%, #2f3535 60%);
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(193, 211, 228, 0.24), transparent 70%),
+    linear-gradient(160deg, #2a2f2f 0%, #2f3535 60%);
 }
 
 .cl-localizador__conteudo {
@@ -135,7 +135,7 @@
 .cl-chip[aria-pressed="true"] {
   background: var(--hm-ouro);
   border-color: var(--hm-ouro);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .cl-chip:focus-visible,
@@ -269,7 +269,7 @@
   padding: 0.4rem 0.8rem;
   border-radius: 999px;
   background: var(--hm-ouro);
-  color: #15130f;
+  color: #1d2226;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -356,7 +356,7 @@
 .cl-esqueleto {
   display: block;
   min-height: 360px;
-  background: linear-gradient(100deg, #2f3535 30%, #161b1c 50%, #2f3535 70%);
+  background: linear-gradient(100deg, #2f3535 30%, #2a2f2f 50%, #2f3535 70%);
   background-size: 300% 100%;
   animation: cl-brilho 1.4s linear infinite;
 }
@@ -398,14 +398,14 @@
   flex-direction: column;
   gap: 0.6rem;
   padding-top: 1.1rem;
-  border-top: 2px solid rgba(42, 36, 25, 0.25);
+  border-top: 2px solid rgba(0, 35, 74, 0.25);
 }
 
 .cl-passos span {
   font-family: var(--hm-display);
   font-size: 2.4rem;
   line-height: 1;
-  color: #7d5b2a;
+  color: #00346d;
 }
 
 .cl-passos p {
@@ -413,7 +413,7 @@
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.6;
-  color: #2a2419;
+  color: #1f2a38;
 }
 
 .cl-ajuda__acoes {
@@ -422,30 +422,30 @@
 }
 
 .hm-pilula--tinta {
-  background: #15130f;
-  border-color: #15130f;
+  background: #1d2226;
+  border-color: #1d2226;
   color: var(--hm-creme);
 }
 
 .hm-pilula--tinta:hover {
-  background: #2a2419;
-  border-color: #2a2419;
+  background: #1f2a38;
+  border-color: #1f2a38;
   color: var(--hm-creme);
 }
 
 .hm-pilula--tinta-contorno {
-  border-color: #15130f;
-  color: #15130f;
+  border-color: #1d2226;
+  color: #1d2226;
 }
 
 .hm-pilula--tinta-contorno:hover {
-  background: #15130f;
-  border-color: #15130f;
+  background: #1d2226;
+  border-color: #1d2226;
   color: var(--hm-creme);
 }
 
 .cl-ajuda .hm-pilula:focus-visible {
-  outline-color: #15130f;
+  outline-color: #1d2226;
 }
 
 /* ---------- Telas menores ---------- */

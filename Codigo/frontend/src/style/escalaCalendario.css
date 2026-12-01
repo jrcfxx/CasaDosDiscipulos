@@ -108,7 +108,7 @@
 
 .cal-celula--hoje .cal-numero {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
 }
 
 /* Dias que já passaram: mais discretos, mas ainda legíveis (contraste AA) */
@@ -384,7 +384,7 @@
 
 .cal-selo--minha {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
 }
 
 .cal-selo--alerta {

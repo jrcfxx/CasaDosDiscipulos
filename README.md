@@ -26,7 +26,7 @@ Plataforma digital para formação, células e comunhão
 
 ## Sobre
 
-Centraliza formação, gestão de células e engajamento da comunidade — com a identidade do portal: **Montserrat**, teal `#02869b` e dourado `#f4b002`.
+Centraliza formação, gestão de células e engajamento da comunidade — com a identidade do portal: **Montserrat**, cinza `#2a2f2f`, azul-claro `#d3eaff` e laranja `#ee9a18`.
 
 | | |
 |---|---|
@@ -101,6 +101,6 @@ Guia completo: [COMEÇANDO.md](Documentacao/COMEÇANDO.md)
 
 <br />
 
-<sub>Teal `#02869b` · Dourado `#f4b002` · Montserrat</sub>
+<sub>Cinza `#2a2f2f` · Azul-claro `#d3eaff` · Laranja `#ee9a18` · Montserrat</sub>
 
 </div>

@@ -100,7 +100,7 @@
   border-radius: 28px;
   background:
     radial-gradient(ellipse 70% 50% at 100% 0%, rgba(211, 234, 255, 0.1), transparent 70%),
-    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(122, 170, 172, 0.18), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(193, 211, 228, 0.18), transparent 70%),
     linear-gradient(160deg, #2f3535 0%, #2f3535 70%);
 }
 
@@ -256,7 +256,7 @@
   border: none;
   border-radius: 999px;
   background: var(--ent-ouro);
-  color: #15130f;
+  color: #1d2226;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 800;
@@ -415,7 +415,7 @@
 .login-back:hover {
   background: var(--ent-creme);
   border-color: var(--ent-creme);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .login-back:focus-visible {

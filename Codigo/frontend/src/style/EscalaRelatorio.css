@@ -282,7 +282,7 @@
 }
 
 .escala-relatorio__barra-fill--teal {
-  background: linear-gradient(90deg, #b89a5e, #d3eaff);
+  background: linear-gradient(90deg, #8fb4dc, #d3eaff);
 }
 
 .escala-relatorio__barra-fill--gold {
@@ -290,7 +290,7 @@
 }
 
 .escala-relatorio__barra-fill--warn {
-  background: linear-gradient(90deg, #b45309, #f59e0b);
+  background: linear-gradient(90deg, #a8650a, #ee9a18);
 }
 
 .escala-relatorio__atencao {

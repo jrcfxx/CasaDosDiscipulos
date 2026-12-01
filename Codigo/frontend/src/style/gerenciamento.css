@@ -248,7 +248,7 @@
   place-items: center;
   border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(145deg, #2a2419, #15130f);
+  background: linear-gradient(145deg, #1f2a38, #1d2226);
   color: var(--sc-dourado);
   font-size: 0.85rem;
   font-weight: 800;
@@ -610,7 +610,7 @@
   z-index: 1000;
   display: flex;
   justify-content: flex-end;
-  background: rgba(8, 18, 21, 0.55);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(2px);
   animation: gr-aparecer 0.18s ease-out;
   font-family: var(--font-primary, "Montserrat", sans-serif);
@@ -653,7 +653,7 @@
   padding: 1.25rem 1.5rem;
   background: radial-gradient(circle at 100% -40%, rgba(211, 234, 255, 0.18), transparent 60%),
     linear-gradient(160deg, #2f3535 0%, #434b4b 100%);
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .gr-gaveta__icone {
@@ -695,7 +695,7 @@
   border-radius: 10px;
   border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(12, 15, 16, 0.06);
-  color: #ffffff;
+  color: #fffaee;
   cursor: pointer;
 }
 
@@ -966,7 +966,7 @@
   border-radius: 50%;
   border: 2px solid rgba(255, 250, 238, 0.14);
   box-sizing: border-box;
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .gr-chip--ativo {

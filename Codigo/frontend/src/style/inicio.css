@@ -112,7 +112,7 @@
 .inicio-card__link:hover {
   background: #fffaee;
   border-color: #fffaee;
-  color: #15130f;
+  color: #1d2226;
 }
 
 .inicio-card__link:focus-visible {
@@ -122,34 +122,34 @@
 
 /* Palavra do dia em destaque areia */
 .inicio-card--palavra {
-  background: linear-gradient(135deg, #f1e5cc 0%, #e6d1a8 55%, #d9bd8d 100%);
+  background: linear-gradient(135deg, #e6f2ff 0%, #c1d3e4 55%, #a9c4e4 100%);
 }
 
 .inicio-card--palavra .inicio-card__rotulo {
-  color: #6b4d22;
+  color: #00346d;
 }
 
 .inicio-card--palavra .inicio-card__texto,
 .inicio-card--palavra .inicio-card__citacao cite {
-  color: #3d3424;
+  color: #1d2a3a;
 }
 
 .inicio-card--palavra .inicio-card__citacao p {
-  color: #1b1712;
+  color: #232a30;
 }
 
 .inicio-card--palavra .inicio-card__link {
-  border-color: #15130f;
-  color: #15130f;
+  border-color: #1d2226;
+  color: #1d2226;
 }
 
 .inicio-card--palavra .inicio-card__link:hover {
-  background: #15130f;
+  background: #1d2226;
   color: #fffaee;
 }
 
 .inicio-card--palavra .inicio-card__link:focus-visible {
-  outline-color: #15130f;
+  outline-color: #1d2226;
 }
 
 .inicio-card__citacao {

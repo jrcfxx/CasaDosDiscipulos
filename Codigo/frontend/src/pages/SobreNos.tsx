@@ -20,7 +20,7 @@ const PILARES = ["Comunhão", "Celebração", "Discipulado", "Serviço", "Testem
 
 /**
  * A Casa (/sobre-nos) — mesma linguagem da página inicial: painéis arredondados sobre fundo preto,
- * títulos condensados em creme com destaque em dourado champanhe e etiquetas nos cantos.
+ * títulos condensados em creme com destaque em azul-claro e etiquetas nos cantos.
  */
 const SobreNos: React.FC = () => (
   <div className="hm">

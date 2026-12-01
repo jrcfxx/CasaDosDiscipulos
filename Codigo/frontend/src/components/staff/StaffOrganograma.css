@@ -2,7 +2,7 @@
 
 .staff-org {
   --staff-teal: #d3eaff;
-  --staff-teal-escuro: #2a2419;
+  --staff-teal-escuro: #1f2a38;
   --staff-cartao: #2f3535;
   --staff-borda: rgba(211, 234, 255, 0.28);
   --staff-texto: #fffaee;
@@ -21,7 +21,7 @@
   margin: 0;
   padding: 0.75rem 2rem;
   background: var(--staff-teal);
-  color: #15130f;
+  color: #1d2226;
   font-size: clamp(1.35rem, 3.5vw, 2rem);
   font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
   font-weight: 400;
@@ -53,7 +53,7 @@
   margin: 0 0 0.85rem;
   padding: 0.7rem 1rem;
   background: var(--staff-teal);
-  color: #15130f;
+  color: #1d2226;
   font-size: 1rem;
   font-weight: 700;
   text-transform: uppercase;

@@ -1,12 +1,12 @@
 /* ==================== Escala em planilha ==================== */
 .pl {
-  --pl-teal: var(--sc-teal, #027a8f);
-  --pl-teal-escuro: var(--sc-teal-escuro, #00626f);
-  --pl-escuro: var(--sc-escuro, #12323a);
+  --pl-teal: var(--sc-teal, #00346d);
+  --pl-teal-escuro: var(--sc-teal-escuro, #00346d);
+  --pl-escuro: var(--sc-escuro, #00346d);
   --pl-borda: rgba(255, 250, 238, 0.12);
   --pl-borda-forte: rgba(255, 250, 238, 0.28);
   --pl-suave: rgba(255, 250, 238, 0.66);
-  --pl-dourado: var(--sc-dourado, #f4b002);
+  --pl-dourado: var(--sc-dourado, #ee9a18);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -47,7 +47,7 @@
 .pl-abas button.ativo {
   background: var(--pl-dourado);
   border-color: var(--pl-dourado);
-  color: #15130f;
+  color: #1d2226;
 }
 
 .pl-filtro-evento {
@@ -160,7 +160,7 @@
 /* Separador de mês (como abas do Excel, mas na mesma folha) */
 .pl-mes th {
   background: var(--pl-dourado);
-  color: #15130f;
+  color: #1d2226;
   text-align: left;
   padding: 0.35rem 0.75rem;
   font-size: 0.78rem;
@@ -368,7 +368,7 @@
   display: inline-block;
   width: auto;
   background: var(--pl-dourado);
-  color: #15130f;
+  color: #1d2226;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);

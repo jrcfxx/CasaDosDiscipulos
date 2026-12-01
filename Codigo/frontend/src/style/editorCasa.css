@@ -102,7 +102,7 @@
 
 /* ======================================================================
    Editor da Secretaria (quiz e formulários; modal no fim do <body>, por cima de tudo)
-   Claro e limpo, com a faixa escura da Casa no topo: teal #02869b, dourado #f4b002
+   Claro e limpo, com a faixa escura da Casa no topo: teal #d3eaff, dourado #ee9a18
    ====================================================================== */
 .ec-fundo {
   position: fixed;
@@ -154,7 +154,7 @@
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .ec-fechar {
@@ -167,7 +167,7 @@
   border-radius: 10px;
   border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(12, 15, 16, 0.06);
-  color: #ffffff;
+  color: #fffaee;
   cursor: pointer;
 }
 
@@ -241,7 +241,7 @@
   height: 1.45rem;
   border-radius: 50%;
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
   font-weight: 700;
   font-size: 0.78rem;
   display: flex;
@@ -757,7 +757,7 @@
 
 .ec-btn--primario {
   background: #d3eaff;
-  color: #15130f;
+  color: #1d2226;
 }
 
 .ec-btn--primario:hover:not(:disabled) {
@@ -943,7 +943,7 @@
   margin: 0;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .ec-editor--pagina .ec-editor__rolagem {
@@ -1143,7 +1143,7 @@
 
 .cp__alt--certa .cp__letra {
   background: #2f9e6e;
-  color: #fff;
+  color: #fffaee;
 }
 
 .ec-editor .field-wrapper .cp__input,
@@ -1194,11 +1194,11 @@
 .cp__certa--sim {
   background: #2f9e6e;
   border-color: #2f9e6e;
-  color: #fff;
+  color: #fffaee;
 }
 
 .cp__certa--sim:hover {
-  color: #ffffff;
+  color: #fffaee;
 }
 
 .cp__remover {

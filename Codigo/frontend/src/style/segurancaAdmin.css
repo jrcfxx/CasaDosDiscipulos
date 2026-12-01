@@ -16,7 +16,7 @@
   padding: 0 0.35rem;
   border-radius: 999px;
   background: #b3261e;
-  color: #fff;
+  color: #fffaee;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -253,7 +253,7 @@
 
 .sa-resultado--bloqueado {
   background: #8c1d18;
-  color: #fff;
+  color: #fffaee;
 }
 
 .sa-num-falha {
