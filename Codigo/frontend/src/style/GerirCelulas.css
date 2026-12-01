@@ -4,9 +4,9 @@
  */
 
 :root {
-  --primary-teal: #02869b;
-  --primary-teal-hover: var(--color-primary-dark);
-  --secondary-gold: #f4b002;
+  --primary-teal: #e4c88f;
+  --primary-teal-hover: #eed9ad;
+  --secondary-gold: #e4c88f;
 }
 
 .gerir-celulas-container {

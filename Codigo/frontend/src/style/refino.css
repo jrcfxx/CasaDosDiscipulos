@@ -286,7 +286,7 @@ body:not(#_) :is(input[type="checkbox"], input[type="radio"]) {
 }
 
 body:not(#_) ::placeholder {
-  color: rgba(243, 237, 226, 0.64);
+  color: rgba(243, 237, 226, 0.5);
   opacity: 1;
 }
 
@@ -310,3 +310,19 @@ body:not(#_) :is(.modal-fundo, .modal-overlay) {
     background-attachment: scroll;
   }
 }
+
+/* ==================== Base escura dos campos ====================
+   Prioridade zero (:where): só vale onde a página não definiu fundo/cor, e evita campos brancos
+   do navegador em qualquer tela, modal ou gaveta. */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+  background-color: #0f1314;
+  color: #f3ede2;
+  border-color: rgba(243, 237, 226, 0.2);
+  color-scheme: dark;
+}
+
+:where(option, optgroup) {
+  background-color: #151a1b;
+  color: #f3ede2;
+}
+

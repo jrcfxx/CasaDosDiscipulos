@@ -614,15 +614,6 @@
   backdrop-filter: blur(2px);
   animation: gr-aparecer 0.18s ease-out;
   font-family: var(--font-primary, "Montserrat", sans-serif);
-  --sc-teal: #027a8f;
-  --sc-teal-escuro: #00626f;
-  --sc-teal-claro: #5fb2bf;
-  --sc-dourado: #f4b002;
-  --sc-escuro: #12323a;
-  --sc-texto: #2b2f30;
-  --sc-suave: #5c6263;
-  --sc-borda: #dcdfdf;
-  --sc-fundo-claro: #f6f7f7;
 }
 
 .gr-gaveta {

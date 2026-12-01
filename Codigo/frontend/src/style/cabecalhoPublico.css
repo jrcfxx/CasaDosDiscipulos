@@ -34,7 +34,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(95, 178, 191, 0.55) 25%, rgba(228, 200, 143, 0.55) 75%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(122, 170, 172, 0.45) 25%, rgba(228, 200, 143, 0.55) 75%, transparent);
 }
 
 /* Marca: símbolo + nome */
@@ -57,7 +57,7 @@
   height: 46px;
   background: #020202;
   border: 1px solid rgba(228, 200, 143, 0.4);
-  box-shadow: 0 0 0 3px rgba(2, 122, 143, 0.18);
+  box-shadow: 0 0 0 3px rgba(228, 200, 143, 0.12);
 }
 
 .header-home .header-home__logo img {

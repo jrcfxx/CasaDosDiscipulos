@@ -301,7 +301,7 @@ const Celulas: React.FC = () => {
               </li>
               <li>
                 <span aria-hidden>02</span>
-                <p>Fale com a gente no Instagram: indicamos a célula mais perto de você.</p>
+                <p>Fale com a gente no Instagram: indicamos a célula que combina mais com você.</p>
               </li>
               <li>
                 <span aria-hidden>03</span>

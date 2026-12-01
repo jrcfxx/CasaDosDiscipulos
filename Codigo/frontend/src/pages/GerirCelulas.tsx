@@ -341,13 +341,13 @@ export default function GerirCelulas() {
 
       {/* Modal Cadastro/Edição */}
       {modalAberto && (
-        <div className="modal-fundo" role="dialog" aria-modal="true">
+        <div className="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="celula-modal-titulo">
           <div className="modal">
             <div className="cd-modal-header">
               <div className="cd-modal-header-content">
                 <span className="cd-modal-icon" aria-hidden><Icone nome="casa" tamanho={26} /></span>
                 <div>
-                  <h2 className="cd-modal-title">
+                  <h2 id="celula-modal-titulo" className="cd-modal-title">
                     {celulaModal.id_celula ? "Editar Célula" : "Nova Célula"}
                   </h2>
                   <p className="cd-modal-subtitle">

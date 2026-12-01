@@ -2,6 +2,7 @@
  * Escala no visual escuro da Casa: moldura sc- (topo em painel) e corpo escuro com creme e dourado champanhe.
  * Redefine os tokens --esc-* (EscalaUser.css / EscalaNova.css) e --sc-* (moldura) para o tema escuro. Prefixo es-.
  */
+:root,
 .sc-pagina.es.escala-page,
 .esc-gaveta-raiz.sc-tema-escuro {
   color-scheme: dark;

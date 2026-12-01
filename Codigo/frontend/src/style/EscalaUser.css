@@ -139,7 +139,7 @@
   height: 32px;
   border-radius: 50%;
   background: linear-gradient(135deg, #e4c88f, #e4c88f);
-  color: #12323a;
+  color: #15130f;
   font-size: 0.75rem;
   font-weight: 700;
   display: flex;
@@ -215,7 +215,7 @@
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
   color-scheme: dark;
   scrollbar-width: thin;
-  scrollbar-color: rgba(2, 134, 155, 0.45) transparent;
+  scrollbar-color: rgba(228, 200, 143, 0.4) transparent;
 }
 
 .modal-escala-evento::-webkit-scrollbar {
@@ -859,7 +859,7 @@
   justify-content: center;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #00444c;
+  color: #15130f;
   background: linear-gradient(135deg, #e4c88f, #e4c88f);
   font-family: inherit;
 }

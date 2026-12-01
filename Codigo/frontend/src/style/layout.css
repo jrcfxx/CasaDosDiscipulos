@@ -64,7 +64,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
-  background: var(--color-primary-dark, #00444c);
+  background: #e4c88f;
   border: none;
   border-radius: 50px;
   cursor: pointer;
@@ -73,7 +73,7 @@
 }
 
 .header-home__btn-login:hover {
-  background: #027a8f;
+  background: #eed9ad;
 }
 
 .header-home__acoes {
@@ -373,7 +373,7 @@
 }
 
 .footer-social-link:hover .footer-icon {
-  color: #f4b002;
+  color: #e4c88f;
 }
 
 /* Footer Responsive */

@@ -139,8 +139,10 @@ const ModalUsuario: React.FC<Props> = ({
               inputMode="numeric"
               value={usuarioModal.telefone || ""}
               onChange={(e) => handleChange("telefone", formatarTelefoneInput(e.target.value))}
-              placeholder="31999990000 (só números, com DDD)"
+              placeholder="Ex.: 31999990000"
+              aria-describedby={`${id}-telefone-dica`}
             />
+            <small id={`${id}-telefone-dica`} className="gr-dica">Só números, com DDD.</small>
           </div>
         </div>
       </SecaoGaveta>

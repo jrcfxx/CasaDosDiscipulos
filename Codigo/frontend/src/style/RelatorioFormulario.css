@@ -4,14 +4,14 @@
  */
 
 .rel {
-  --rel-texto: #1f2425;
-  --rel-suave: #5f6668;
-  --rel-borda: #e3e7e8;
-  --rel-fundo: #f6f8f8;
-  --rel-ok: #02869b;
-  --rel-ok-fundo: #e3f3f6;
-  --rel-falta: #c0392b;
-  --rel-falta-fundo: #fbeceb;
+  --rel-texto: #f3ede2;
+  --rel-suave: rgba(243, 237, 226, 0.68);
+  --rel-borda: rgba(243, 237, 226, 0.12);
+  --rel-fundo: #151a1b;
+  --rel-ok: #e4c88f;
+  --rel-ok-fundo: rgba(228, 200, 143, 0.12);
+  --rel-falta: #f2a69c;
+  --rel-falta-fundo: rgba(240, 130, 120, 0.12);
   color: var(--rel-texto);
 }
 
