@@ -1,0 +1,287 @@
+/**
+ * Início do Portal do Discípulo (components/portal/PortalInicio.tsx). Prefixo pi-.
+ * Paleta atualizada da Casa: azul-claro #c1d3e3, azul-marinho #00326c, laranja #ef9919 (só detalhes),
+ * creme #fffaf0 e grafite #2a2f2f. Montserrat regular no texto, Anton nos títulos, sem sombra forte.
+ */
+.pi {
+  --pi-azul: #c1d3e3;
+  --pi-marinho: #00326c;
+  --pi-marinho-escuro: #002450;
+  --pi-laranja: #ef9919;
+  --pi-creme: #fffaf0;
+  --pi-creme-suave: rgba(255, 250, 240, 0.78);
+  --pi-grafite: #2a2f2f;
+  --pi-painel: #323838;
+  --pi-borda: rgba(255, 250, 240, 0.1);
+  --pi-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --pi-raio: 24px;
+
+  background: var(--pi-grafite);
+}
+
+.pi-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 20px);
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 24px) clamp(14px, 2.5vw, 28px) clamp(2.5rem, 5vw, 4rem);
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* ---------- Abertura: só tipografia e o símbolo da Casa ---------- */
+.pi-abertura {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3rem);
+  border-radius: var(--pi-raio);
+  background: var(--pi-marinho);
+}
+
+/* Símbolo grande e discreto à direita, como nos posts da Casa */
+.pi-abertura__simbolo {
+  position: absolute;
+  right: clamp(-3rem, -2vw, -1rem);
+  top: 50%;
+  z-index: -1;
+  width: clamp(180px, 26vw, 300px);
+  height: auto;
+  opacity: 0.09;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pi-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pi-azul);
+}
+
+.pi-etiqueta__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pi-laranja);
+}
+
+.pi-abertura__titulo {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--pi-display);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--pi-creme);
+}
+
+.pi-abertura__titulo em {
+  font-style: normal;
+  color: var(--pi-azul);
+}
+
+.pi-abertura__descricao {
+  margin: 1rem 0 0;
+  max-width: 54ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--pi-creme-suave);
+}
+
+/* ---------- Áreas ---------- */
+.pi-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.pi-areas__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0 0.25rem;
+}
+
+.pi-areas__titulo {
+  margin: 0;
+  font-family: var(--pi-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--pi-creme);
+}
+
+.pi-areas__dica {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--pi-creme-suave);
+}
+
+.pi-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+  align-items: start;
+}
+
+.pi-grupo {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--pi-raio);
+  border: 1px solid var(--pi-borda);
+  background: var(--pi-painel);
+  overflow: hidden;
+}
+
+.pi-grupo__cabeca {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  padding: 1.25rem 1.35rem 0.9rem;
+}
+
+.pi-grupo__numero {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--pi-laranja);
+}
+
+.pi-grupo__titulo {
+  margin: 0;
+  font-family: var(--pi-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--pi-creme);
+}
+
+.pi-grupo__resumo {
+  grid-column: 2;
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--pi-creme-suave);
+}
+
+.pi-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.6rem 0.6rem;
+}
+
+.pi-lista li + li {
+  border-top: 1px solid var(--pi-borda);
+}
+
+.pi-opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0.75rem;
+  border-radius: 16px;
+  color: var(--pi-creme);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.pi-opcao:hover {
+  background: rgba(193, 211, 227, 0.08);
+}
+
+.pi-opcao:focus-visible {
+  outline: 2px solid var(--pi-azul);
+  outline-offset: -2px;
+}
+
+.pi-opcao__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(193, 211, 227, 0.12);
+  color: var(--pi-azul);
+  transition: background 0.15s, color 0.15s;
+}
+
+.pi-opcao:hover .pi-opcao__icone,
+.pi-opcao:focus-visible .pi-opcao__icone {
+  background: var(--pi-azul);
+  color: var(--pi-marinho);
+}
+
+.pi-opcao__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pi-opcao__nome {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pi-opcao__desc {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--pi-creme-suave);
+}
+
+.pi-opcao__seta {
+  flex: none;
+  color: rgba(255, 250, 240, 0.5);
+  transition: transform 0.15s, color 0.15s;
+}
+
+.pi-opcao:hover .pi-opcao__seta {
+  color: var(--pi-azul);
+  transform: translateX(3px);
+}
+
+@media (max-width: 860px) {
+  .pi-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pi {
+    --pi-raio: 20px;
+  }
+
+  .pi-abertura__simbolo {
+    width: 150px;
+    right: -2.5rem;
+  }
+
+  .pi-areas__dica {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-opcao,
+  .pi-opcao__icone,
+  .pi-opcao__seta {
+    transition: none;
+  }
+}

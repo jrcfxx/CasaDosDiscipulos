@@ -1,16 +1,16 @@
 /**
  * ModulosEscolaDiscipulosAdmin Styles
  * Branding: Casa dos Discípulos
- * Cores: #2a2f2f (primária), #ee9a18 (secundária), #d3eaff (primária), #2b2f30 (primária), #ebebeb (primária), #c1d3e4 (secundária)
+ * Cores: #2a2f2f (primária), #ef9919 (secundária), #c1d3e3 (primária), #2b2f30 (primária), #ebebeb (primária), #c1d3e3 (secundária)
  */
 
 :root {
-  --primary-dark: #d3eaff;
-  --primary-teal: #d3eaff;
-  --primary-gray: #fffaee;
+  --primary-dark: #c1d3e3;
+  --primary-teal: #c1d3e3;
+  --primary-gray: #fffaf0;
   --primary-light: #3d4545;
-  --secondary-gold: #d3eaff;
-  --secondary-cyan: #c1d3e4;
+  --secondary-gold: #c1d3e3;
+  --secondary-cyan: #c1d3e3;
 }
 
 .container {
@@ -44,13 +44,13 @@ main.container {
   transform: translateX(-50%);
   width: 80px;
   height: 3px;
-  background: linear-gradient(90deg, #d3eaff, #d3eaff);
+  background: linear-gradient(90deg, #c1d3e3, #c1d3e3);
   border-radius: 2px;
 }
 
 .loading-message {
   text-align: center;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 1.1rem;
   padding: 2rem;
 }
@@ -82,7 +82,7 @@ main.container {
 
 .badge-active {
   background: #3d4545;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .badge-inactive {
@@ -93,7 +93,7 @@ main.container {
 .btn-edit {
   padding: 0.75rem 1.5rem;
   background: #434b4b;
-  color: #fffaee;
+  color: #fffaf0;
   border: none;
   border-radius: 10px;
   font-family: var(--font-primary);
@@ -103,7 +103,7 @@ main.container {
 }
 
 .btn-edit:hover {
-  background: #d3eaff;
+  background: #c1d3e3;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
@@ -119,7 +119,7 @@ main.container {
   background: #353b3b;
   border-radius: 12px;
   transition: all 0.3s;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   overflow: hidden;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -132,7 +132,7 @@ main.container {
 }
 
 .campo-label {
-  color: #fffaee;
+  color: #fffaf0;
   font-weight: 600;
   font-size: 1rem;
   margin-bottom: 0.75rem;
@@ -141,7 +141,7 @@ main.container {
 }
 
 .campo-conteudo {
-  color: #d3eaff;
+  color: #c1d3e3;
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -173,7 +173,7 @@ main.container {
 .upload-preview-campo img {
   display: block;
   margin-bottom: 0.5rem;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
 }
 
 .upload-preview-campo a {
@@ -181,7 +181,7 @@ main.container {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   text-decoration: none;
   border-radius: 8px;
@@ -191,7 +191,7 @@ main.container {
 }
 
 .upload-preview-campo a:hover {
-  background: #d3eaff;
+  background: #c1d3e3;
   transform: translateY(-1px);
 }
 
@@ -209,9 +209,9 @@ main.container {
   background: linear-gradient(
     135deg,
     #434b4b 0%,
-    #d3eaff 100%
+    #c1d3e3 100%
   );
-  color: #fffaee;
+  color: #fffaf0;
   text-align: center;
   border-radius: 16px 16px 0 0;
   margin-bottom: 0.5rem;
@@ -229,7 +229,7 @@ main.container {
   background: linear-gradient(
     45deg,
     transparent 30%,
-    rgba(211, 234, 255, 0.1) 50%,
+    rgba(193, 211, 227, 0.1) 50%,
     transparent 70%
   );
   animation: shimmer 3s infinite;
@@ -281,23 +281,23 @@ main.container {
 .ranking-minha-posicao {
   padding: 1rem 1rem 0.75rem;
   margin: 0 0.75rem;
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.08) 0%, rgba(211, 234, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.08) 0%, rgba(193, 211, 227, 0.08) 100%);
   border-radius: 12px;
-  border-left: 4px solid #d3eaff;
+  border-left: 4px solid #c1d3e3;
 }
 .ranking-posicao-numero {
   font-size: 0.9rem;
   margin: 0 0 0.4rem 0;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 .ranking-posicao-numero strong {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 .ranking-mensagem-motivacional {
   font-size: 0.9rem;
   line-height: 1.4;
   margin: 0;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ranking-list {
@@ -326,9 +326,9 @@ main.container {
 
 /* Top 3 com destaque especial */
 .rank-item.top-1 {
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.13) 0%, #353b3b 100%);
-  border-left: 4px solid #d3eaff;
-  box-shadow: 0 4px 12px rgba(211, 234, 255, 0.2);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.13) 0%, #353b3b 100%);
+  border-left: 4px solid #c1d3e3;
+  box-shadow: 0 4px 12px rgba(193, 211, 227, 0.2);
   position: relative;
   overflow: hidden;
 }
@@ -343,7 +343,7 @@ main.container {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(211, 234, 255, 0.18),
+    rgba(193, 211, 227, 0.18),
     transparent
   );
   animation: slideGlow 2s infinite;
@@ -359,13 +359,13 @@ main.container {
 }
 
 .rank-item.top-1:hover {
-  box-shadow: 0 6px 20px rgba(211, 234, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(193, 211, 227, 0.3);
   transform: translateX(-8px) scale(1.03);
 }
 
 .rank-item.top-2 {
   background: linear-gradient(135deg, #3d4545 0%, #353b3b 100%);
-  border-left: 4px solid rgba(255, 250, 238, 0.14);
+  border-left: 4px solid rgba(255, 250, 240, 0.14);
   box-shadow: 0 3px 10px rgba(192, 192, 192, 0.2);
 }
 
@@ -375,13 +375,13 @@ main.container {
 }
 
 .rank-item.top-3 {
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.13) 0%, #353b3b 100%);
-  border-left: 4px solid #d3eaff;
-  box-shadow: 0 3px 10px rgba(211, 234, 255, 0.2);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.13) 0%, #353b3b 100%);
+  border-left: 4px solid #c1d3e3;
+  box-shadow: 0 3px 10px rgba(193, 211, 227, 0.2);
 }
 
 .rank-item.top-3:hover {
-  box-shadow: 0 5px 14px rgba(211, 234, 255, 0.3);
+  box-shadow: 0 5px 14px rgba(193, 211, 227, 0.3);
   transform: translateX(-6px) scale(1.02);
 }
 
@@ -411,11 +411,11 @@ main.container {
 @keyframes trophyShine {
   0%,
   100% {
-    filter: drop-shadow(0 2px 8px rgba(211, 234, 255, 0.6))
+    filter: drop-shadow(0 2px 8px rgba(193, 211, 227, 0.6))
       drop-shadow(0 0 12px rgba(238, 154, 24, 0.4));
   }
   50% {
-    filter: drop-shadow(0 4px 12px rgba(211, 234, 255, 0.8))
+    filter: drop-shadow(0 4px 12px rgba(193, 211, 227, 0.8))
       drop-shadow(0 0 20px rgba(238, 154, 24, 0.6));
   }
 }
@@ -460,17 +460,17 @@ main.container {
 @keyframes shine {
   0%,
   100% {
-    filter: drop-shadow(0 2px 4px rgba(211, 234, 255, 0.4));
+    filter: drop-shadow(0 2px 4px rgba(193, 211, 227, 0.4));
   }
   50% {
-    filter: drop-shadow(0 4px 8px rgba(211, 234, 255, 0.6));
+    filter: drop-shadow(0 4px 8px rgba(193, 211, 227, 0.6));
   }
 }
 
 .rank-position {
   font-weight: 700;
   font-size: 1.1rem;
-  color: #fffaee;
+  color: #fffaf0;
   min-width: 35px;
   text-align: center;
 }
@@ -480,7 +480,7 @@ main.container {
   height: 40px;
   border-radius: 50%;
   background: #434b4b;
-  color: #fffaee;
+  color: #fffaf0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -507,30 +507,30 @@ main.container {
 }
 
 .rank-item.top-1 .rank-avatar.highlighted {
-  background: linear-gradient(135deg, #d3eaff 0%, #d3eaff 100%);
-  border: 3px solid #d3eaff;
-  box-shadow: 0 0 20px rgba(211, 234, 255, 0.3), 0 0 40px rgba(211, 234, 255, 0.3);
+  background: linear-gradient(135deg, #c1d3e3 0%, #c1d3e3 100%);
+  border: 3px solid #c1d3e3;
+  box-shadow: 0 0 20px rgba(193, 211, 227, 0.3), 0 0 40px rgba(193, 211, 227, 0.3);
   animation: avatarGlow 2s ease-in-out infinite;
 }
 
 @keyframes avatarGlow {
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(211, 234, 255, 0.3), 0 0 40px rgba(211, 234, 255, 0.3);
+    box-shadow: 0 0 20px rgba(193, 211, 227, 0.3), 0 0 40px rgba(193, 211, 227, 0.3);
   }
   50% {
-    box-shadow: 0 0 30px rgba(211, 234, 255, 0.3), 0 0 60px rgba(211, 234, 255, 0.3);
+    box-shadow: 0 0 30px rgba(193, 211, 227, 0.3), 0 0 60px rgba(193, 211, 227, 0.3);
   }
 }
 
 .rank-item.top-2 .rank-avatar.highlighted {
-  background: linear-gradient(135deg, rgba(255, 250, 238, 0.16) 0%, rgba(255, 250, 238, 0.16) 100%);
-  border: 2px solid rgba(255, 250, 238, 0.14);
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.16) 0%, rgba(255, 250, 240, 0.16) 100%);
+  border: 2px solid rgba(255, 250, 240, 0.14);
 }
 
 .rank-item.top-3 .rank-avatar.highlighted {
-  background: linear-gradient(135deg, #d3eaff 0%, #d3eaff 100%);
-  border: 2px solid #d3eaff;
+  background: linear-gradient(135deg, #c1d3e3 0%, #c1d3e3 100%);
+  border: 2px solid #c1d3e3;
 }
 
 .rank-info {
@@ -540,7 +540,7 @@ main.container {
 
 .rank-name {
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.95rem;
   margin: 0 0 0.25rem 0;
   overflow: hidden;
@@ -549,7 +549,7 @@ main.container {
 }
 
 .rank-points {
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 0.85rem;
   margin: 0;
   font-weight: 500;
@@ -564,23 +564,23 @@ main.container {
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #d3eaff;
-  background: rgba(211, 234, 255, 0.12);
-  border: 1px solid rgba(211, 234, 255, 0.45);
+  color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.12);
+  border: 1px solid rgba(193, 211, 227, 0.45);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .ranking-btn-dar-pontos:hover {
-  background: rgba(211, 234, 255, 0.18);
-  border-color: #d3eaff;
+  background: rgba(193, 211, 227, 0.18);
+  border-color: #c1d3e3;
 }
 
 .ranking-empty {
   text-align: center;
   padding: 2rem 1rem;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 @media (max-width: 768px) {

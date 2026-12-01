@@ -7,16 +7,16 @@
   /* ==================== BRANDING ==================== */
 
   /* Primárias */
-  --color-primary-dark: #00346d;
-  --color-primary-teal: #d3eaff;
+  --color-primary-dark: #00326c;
+  --color-primary-teal: #c1d3e3;
 
   /* Secundárias — apenas detalhes/destaques (nunca juntas) */
-  --color-accent-yellow: #ee9a18;
-  --color-accent-cyan: #c1d3e4;
+  --color-accent-yellow: #ef9919;
+  --color-accent-cyan: #c1d3e3;
 
   /* Neutras */
   --color-neutral-dark: #2a2f2f;
-  --color-neutral-light: #fffaee;
+  --color-neutral-light: #fffaf0;
 
   /* Aliases usados no app legado */
   --primary-dark: var(--color-primary-dark);
@@ -32,7 +32,7 @@
   --color-text-light: var(--color-neutral-light);
   --color-text-dark: var(--color-neutral-dark);
   --color-header-bg: var(--color-neutral-dark);
-  --color-box-background: #fffaee;
+  --color-box-background: #fffaf0;
 
   /* ==================== SEMÂNTICAS ==================== */
 
@@ -49,7 +49,7 @@
   --color-error-700: #96281f;
 
   --color-warning-50: #fff4e0;
-  --color-warning-500: #ee9a18;
+  --color-warning-500: #ef9919;
   --color-warning-600: #d4850f;
   --color-warning-700: #a8650a;
 
@@ -59,7 +59,7 @@
   --color-info-700: #00234a;
 
   /* Neutros da marca: do grafite #2b2f30 ao off-white #ebebeb (sem o cinza azulado genérico) */
-  --n-0: #fffaee;
+  --n-0: #fffaf0;
   --n-50: #f6f7f7;
   --n-100: #ebebeb;
   --n-200: #dcdfdf;
@@ -72,22 +72,22 @@
   --n-900: #1b1e1f;
   --n-950: #2f3535;
 
-  /* Tons da marca (petróleo #2a2f2f e teal #d3eaff) */
+  /* Tons da marca (petróleo #2a2f2f e teal #c1d3e3) */
   --teal-50: #f2f8ff;
   --teal-100: #e6f2ff;
-  --teal-200: #d3eaff;
-  --teal-300: #c1d3e4;
+  --teal-200: #c1d3e3;
+  --teal-300: #c1d3e3;
   --teal-400: #8fb4dc;
   --teal-500: #5b8fc9;
   --teal-600: #2f66a8;
   --teal-700: #164c8a;
-  --teal-800: #00346d;
+  --teal-800: #00326c;
   --teal-900: #00234a;
 
   /* Amarelo (secundária: só detalhes) */
   --gold-50: #fff4e0;
   --gold-100: #fde0b0;
-  --gold-500: #ee9a18;
+  --gold-500: #ef9919;
   --gold-700: #8a5600;
 
   /* Neutros auxiliares (UI) — apontam para a escala da marca */
@@ -112,14 +112,14 @@
   --color-border-strong: rgba(235, 235, 235, 0.22);
 
   /* Superfícies claras (painéis de trabalho sobre o fundo escuro) */
-  --surface-light: #fffaee;
+  --surface-light: #fffaf0;
   --surface-light-2: var(--n-50);
   --border-light: var(--n-200);
   --text-on-light: var(--n-800);
   --text-on-light-muted: var(--n-500);
 
   /* Foco acessível no tom da marca */
-  --focus-ring: 0 0 0 3px rgba(211, 234, 255, 0.35);
+  --focus-ring: 0 0 0 3px rgba(193, 211, 227, 0.35);
 
   /* ==================== ESPAÇAMENTOS ==================== */
   --spacing-xs: 0.25rem;

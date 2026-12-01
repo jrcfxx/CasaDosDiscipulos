@@ -9,7 +9,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   border: none;
   cursor: pointer;
@@ -27,7 +27,7 @@
 }
 
 .a11y-bar__trigger:focus-visible {
-  outline: 3px solid rgba(255, 250, 238, 0.14);
+  outline: 3px solid rgba(255, 250, 240, 0.14);
   outline-offset: 2px;
 }
 
@@ -55,7 +55,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   margin-bottom: 0.5rem;
 }
 
@@ -67,7 +67,7 @@
 
 .a11y-bar__opt {
   padding: 0.4rem 0.75rem;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   border-radius: var(--border-radius-sm, 0.25rem);
   cursor: pointer;
@@ -77,17 +77,17 @@
 
 .a11y-bar__opt:hover {
   background: #3d4545;
-  border-color: rgba(255, 250, 238, 0.14);
+  border-color: rgba(255, 250, 240, 0.14);
 }
 
 .a11y-bar__opt.active {
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
 }
 
 .a11y-bar__opt:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 1px;
 }
 

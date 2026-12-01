@@ -1,47 +1,40 @@
 import React from "react";
 import PortalInicio, { type GrupoPortal } from "../components/portal/PortalInicio";
-import imgEscala from "../assets/DSC00436.jpg";
-import imgFalaAi from "../assets/oracao-cabeca-baixa.jpg";
-import imgCelulas from "../assets/DSC00719.jpg";
-import imgLicoes from "../assets/IMG_5684.jpg";
-import imgFormularios from "../assets/DSC00438.jpg";
-import imgModulos from "../assets/IMG_6568.jpg";
-import imgQuiz from "../assets/IMG_6936.jpg";
-import imgEventos from "../assets/casal.jpg";
-import imgStaff from "../assets/tres_mulheres.jpeg";
-import imgUsuarios from "../assets/equipe_casa.jpg";
-import imgSeguranca from "../assets/casal_leitura.jpeg";
 
 const GRUPOS: GrupoPortal[] = [
   {
     titulo: "Na Casa",
+    resumo: "Escala dos cultos, devocional e organograma.",
     atalhos: [
-      { to: "/usuario/escala", titulo: "Escala", descricao: "Monte a escala e confira cada culto", foto: imgEscala },
-      { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", foto: imgFalaAi },
-      { to: "/admin/staff", titulo: "Staff e Estrutura", descricao: "Editar o organograma da Casa", foto: imgStaff },
+      { to: "/usuario/escala", titulo: "Escala", descricao: "Monte a escala e confira cada culto", icone: "calendario" },
+      { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", icone: "conversa" },
+      { to: "/admin/staff", titulo: "Staff e Estrutura", descricao: "Editar o organograma da Casa", icone: "coordenacao" },
     ],
   },
   {
     titulo: "Secretaria das Células",
+    resumo: "Grupos, material dos encontros e relatórios.",
     atalhos: [
-      { to: "/admin/celulas", titulo: "Células", descricao: "Grupos, lideranças e endereços", foto: imgCelulas },
-      { to: "/admin/licoes", titulo: "Lições", descricao: "Conteúdo para as células", foto: imgLicoes },
-      { to: "/admin/formularios", titulo: "Formulários", descricao: "Relatórios e acompanhamento", foto: imgFormularios },
+      { to: "/admin/celulas", titulo: "Células", descricao: "Grupos, lideranças e endereços", icone: "casa" },
+      { to: "/admin/licoes", titulo: "Lições", descricao: "Material para os encontros", icone: "livro" },
+      { to: "/admin/formularios", titulo: "Formulários", descricao: "Relatórios e acompanhamento", icone: "lista" },
     ],
   },
   {
     titulo: "Escola de Discípulos",
+    resumo: "A trilha de formação e as perguntas de cada módulo.",
     atalhos: [
-      { to: "/admin/modulos", titulo: "Módulos", descricao: "Formação e conteúdo", foto: imgModulos },
-      { to: "/admin/quizzes", titulo: "Quizzes", descricao: "Perguntas dos módulos", foto: imgQuiz },
+      { to: "/admin/modulos", titulo: "Módulos", descricao: "Aulas, ordem da trilha e níveis", icone: "formatura" },
+      { to: "/admin/quizzes", titulo: "Quizzes", descricao: "Perguntas dos módulos", icone: "concluido" },
     ],
   },
   {
     titulo: "Administração",
+    resumo: "O que a Casa publica e quem tem acesso.",
     atalhos: [
-      { to: "/admin/eventos", titulo: "Eventos", descricao: "Agenda e carrossel do site", foto: imgEventos },
-      { to: "/admin/usuarios", titulo: "Usuários", descricao: "Contas, permissões e senhas", foto: imgUsuarios },
-      { to: "/admin/seguranca", titulo: "Segurança", descricao: "Acessos, aparelhos e bloqueios", foto: imgSeguranca },
+      { to: "/admin/eventos", titulo: "Eventos", descricao: "Agenda e destaques do site", icone: "estrela" },
+      { to: "/admin/usuarios", titulo: "Usuários", descricao: "Contas, níveis, ministérios e senhas", icone: "equipe" },
+      { to: "/admin/seguranca", titulo: "Segurança", descricao: "Acessos, aparelhos e bloqueios", icone: "escudo" },
     ],
   },
 ];
@@ -49,7 +42,7 @@ const GRUPOS: GrupoPortal[] = [
 const PortalDoDiscipuloAdmin: React.FC = () => (
   <PortalInicio
     area="Área administrativa"
-    descricao="Espaço de formação, comunhão e crescimento. Daqui você cuida de tudo o que a Casa publica e organiza."
+    descricao="Daqui você cuida de tudo o que a Casa publica e organiza: escala, células, formação e pessoas."
     grupos={GRUPOS}
   />
 );

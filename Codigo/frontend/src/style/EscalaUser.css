@@ -28,7 +28,7 @@
 
 .ev-titulo {
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 /* Modal do evento selecionado - Dashboard visual */
@@ -48,9 +48,9 @@
   max-width: 980px;
   max-height: calc(100vh - 3rem);
   overflow-y: auto;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.54), 0 0 0 1px rgba(211, 234, 255, 0.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.54), 0 0 0 1px rgba(193, 211, 227, 0.18);
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .escala-dashboard-header {
@@ -67,7 +67,7 @@
 }
 
 .escala-dashboard-titulo h2 {
-  color: #fffaee;
+  color: #fffaf0;
   font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   font-weight: 700;
   margin: 0 0 0.4rem 0;
@@ -79,7 +79,7 @@
 .escala-dashboard-data {
   display: block;
   font-size: 0.92rem;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-weight: 500;
   margin-bottom: 0.45rem;
 }
@@ -91,9 +91,9 @@
 }
 
 .btn-fechar-dashboard {
-  background: rgba(255, 250, 238, 0.055);
-  border: 1px solid rgba(255, 250, 238, 0.12);
-  color: rgba(255, 250, 238, 0.84);
+  background: rgba(255, 250, 240, 0.055);
+  border: 1px solid rgba(255, 250, 240, 0.12);
+  color: rgba(255, 250, 240, 0.84);
   font-size: 1.35rem;
   line-height: 1;
   width: 36px;
@@ -116,7 +116,7 @@
 
 .escala-dashboard-desc {
   font-size: 0.9rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   margin: 0 0 1.15rem 0;
   line-height: 1.55;
 }
@@ -126,7 +126,7 @@
 .escala-dashboard-titulo-secao {
   font-size: 0.75rem;
   font-weight: 700;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.85rem;
@@ -138,7 +138,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d3eaff, #d3eaff);
+  background: linear-gradient(135deg, #c1d3e3, #c1d3e3);
   color: #1d2226;
   font-size: 0.75rem;
   font-weight: 700;
@@ -157,7 +157,7 @@
 
 .modal-atribuicao-contexto {
   font-size: 0.9rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   margin: -0.5rem 0 1rem 0;
 }
 
@@ -165,15 +165,15 @@
   width: 100%;
   padding: 0.75rem;
   background: #3d4545;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 6px;
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 1rem;
 }
 
 .modal-atribuicao select:focus {
   outline: none;
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
 }
 
 .ministerios-checkboxes{
@@ -210,12 +210,12 @@
   max-width: 580px;
   max-height: calc(100vh - 2.5rem);
   overflow-y: auto;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.495), 0 0 0 1px rgba(211, 234, 255, 0.16);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.495), 0 0 0 1px rgba(193, 211, 227, 0.16);
   animation: modalSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
   color-scheme: dark;
   scrollbar-width: thin;
-  scrollbar-color: rgba(211, 234, 255, 0.4) transparent;
+  scrollbar-color: rgba(193, 211, 227, 0.4) transparent;
 }
 
 .modal-escala-evento::-webkit-scrollbar {
@@ -223,7 +223,7 @@
 }
 
 .modal-escala-evento::-webkit-scrollbar-thumb {
-  background: rgba(211, 234, 255, 0.16);
+  background: rgba(193, 211, 227, 0.16);
   border-radius: 999px;
 }
 
@@ -248,8 +248,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem 1.5rem 1.1rem;
-  border-bottom: 1px solid rgba(255, 250, 238, 0.12);
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.115) 0%, transparent 55%);
+  border-bottom: 1px solid rgba(255, 250, 240, 0.12);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.115) 0%, transparent 55%);
   border-radius: 18px 18px 0 0;
   position: sticky;
   top: 0;
@@ -269,15 +269,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(211, 234, 255, 0.16);
-  border: 1px solid rgba(211, 234, 255, 0.45);
+  background: rgba(193, 211, 227, 0.16);
+  border: 1px solid rgba(193, 211, 227, 0.45);
   border-radius: 13px;
   font-size: 1.35rem;
   flex-shrink: 0;
 }
 
 .modal-evento-title {
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 0.2rem 0;
@@ -287,7 +287,7 @@
 
 .modal-evento-subtitle {
   font-size: 0.82rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   margin: 0;
   line-height: 1.4;
 }
@@ -298,10 +298,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 250, 238, 0.055);
-  border: 1px solid rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.055);
+  border: 1px solid rgba(255, 250, 240, 0.12);
   border-radius: 10px;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
@@ -340,7 +340,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   margin-bottom: 0.45rem;
   letter-spacing: 0.01em;
 }
@@ -360,7 +360,7 @@
 .form-group-count {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .modal-escala-evento .form-group input[type="text"],
@@ -369,9 +369,9 @@
   width: 100%;
   padding: 0.75rem 0.9rem;
   background: rgba(12, 15, 16, 0.96);
-  border: 1px solid rgba(255, 250, 238, 0.216);
+  border: 1px solid rgba(255, 250, 240, 0.216);
   border-radius: 11px;
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.92rem;
   font-family: inherit;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -380,19 +380,19 @@
 
 .modal-escala-evento .form-group input::placeholder,
 .modal-escala-evento .form-group textarea::placeholder {
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .modal-escala-evento .form-group input:hover:not(:focus),
 .modal-escala-evento .form-group textarea:hover:not(:focus) {
-  border-color: rgba(211, 234, 255, 0.45);
+  border-color: rgba(193, 211, 227, 0.45);
 }
 
 .modal-escala-evento .form-group input:focus,
 .modal-escala-evento .form-group textarea:focus {
   outline: none;
-  border-color: #d3eaff;
-  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.2);
+  border-color: #c1d3e3;
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.2);
   background: rgba(12, 15, 16, 0.96);
 }
 
@@ -409,7 +409,7 @@
 }
 
 .modal-escala-evento .form-group input[type="datetime-local"]::-webkit-datetime-edit {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .modal-escala-evento .ministerios-checkboxes {
@@ -426,8 +426,8 @@
   min-width: 0;
   min-height: 42px;
   padding: 0.45rem 0.6rem;
-  background: rgba(255, 250, 238, 0.04);
-  border: 1px solid rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.04);
+  border: 1px solid rgba(255, 250, 240, 0.12);
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
@@ -435,19 +435,19 @@
   position: relative;
   box-sizing: border-box;
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
   letter-spacing: normal;
 }
 
 .modal-escala-evento .ministerio-chip:hover {
-  border-color: rgba(211, 234, 255, 0.45);
-  background: rgba(211, 234, 255, 0.092);
+  border-color: rgba(193, 211, 227, 0.45);
+  background: rgba(193, 211, 227, 0.092);
 }
 
 .modal-escala-evento .ministerio-chip.selecionado {
-  background: rgba(211, 234, 255, 0.16);
-  border-color: rgba(211, 234, 255, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(211, 234, 255, 0.15);
+  background: rgba(193, 211, 227, 0.16);
+  border-color: rgba(193, 211, 227, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(193, 211, 227, 0.15);
 }
 
 .modal-escala-evento .ministerio-chip input[type="checkbox"] {
@@ -470,7 +470,7 @@
   height: 18px;
   min-width: 18px;
   border-radius: 6px;
-  border: 1.5px solid rgba(255, 250, 238, 0.28);
+  border: 1.5px solid rgba(255, 250, 240, 0.28);
   background: transparent;
   position: relative;
   display: inline-block;
@@ -479,8 +479,8 @@
 }
 
 .modal-escala-evento .ministerio-chip.selecionado .ministerio-chip__mark {
-  background: #d3eaff;
-  border-color: #d3eaff;
+  background: #c1d3e3;
+  border-color: #c1d3e3;
 }
 
 .modal-escala-evento .ministerio-chip.selecionado .ministerio-chip__mark::after {
@@ -490,7 +490,7 @@
   top: 1.5px;
   width: 5px;
   height: 9px;
-  border: solid rgba(255, 250, 238, 0.28);
+  border: solid rgba(255, 250, 240, 0.28);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -500,7 +500,7 @@
   min-width: 0;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
   line-height: 1.25;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -512,7 +512,7 @@
 }
 
 .modal-escala-evento .ministerio-chip.selecionado .ministerio-chip__nome {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .evento-ativo-toggle {
@@ -522,16 +522,16 @@
   margin: 0.35rem 0 0;
   padding: 0.85rem 0.95rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 250, 238, 0.12);
-  background: rgba(255, 250, 238, 0.04);
+  border: 1px solid rgba(255, 250, 240, 0.12);
+  background: rgba(255, 250, 240, 0.04);
   cursor: pointer;
   user-select: none;
   position: relative;
 }
 
 .evento-ativo-toggle.ligado {
-  border-color: rgba(211, 234, 255, 0.45);
-  background: rgba(211, 234, 255, 0.115);
+  border-color: rgba(193, 211, 227, 0.45);
+  background: rgba(193, 211, 227, 0.115);
 }
 
 .evento-ativo-toggle input {
@@ -565,7 +565,7 @@
 }
 
 .evento-ativo-toggle.ligado .evento-ativo-toggle__switch {
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .evento-ativo-toggle.ligado .evento-ativo-toggle__switch::after {
@@ -581,13 +581,13 @@
 
 .evento-ativo-toggle__texto strong {
   font-size: 0.88rem;
-  color: #fffaee;
+  color: #fffaf0;
   font-weight: 600;
 }
 
 .evento-ativo-toggle__texto small {
   font-size: 0.72rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .modal-evento-actions {
@@ -595,7 +595,7 @@
   gap: 0.75rem;
   margin-top: 1.35rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(255, 250, 238, 0.12);
+  border-top: 1px solid rgba(255, 250, 240, 0.12);
 }
 
 .modal-evento-actions button {
@@ -610,25 +610,25 @@
 }
 
 .btn-evento-cancelar {
-  background: rgba(255, 250, 238, 0.1);
-  color: rgba(255, 250, 238, 0.84);
-  border: 1px solid rgba(255, 250, 238, 0.264);
+  background: rgba(255, 250, 240, 0.1);
+  color: rgba(255, 250, 240, 0.84);
+  border: 1px solid rgba(255, 250, 240, 0.264);
 }
 
 .btn-evento-cancelar:hover {
-  background: rgba(255, 250, 238, 0.1);
-  color: #fffaee;
+  background: rgba(255, 250, 240, 0.1);
+  color: #fffaf0;
 }
 
 .btn-evento-salvar {
-  background: linear-gradient(135deg, #d3eaff 0%, #d3eaff 100%);
+  background: linear-gradient(135deg, #c1d3e3 0%, #c1d3e3 100%);
   color: #1a1a1a;
   border: none;
 }
 
 .btn-evento-salvar:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(211, 234, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(193, 211, 227, 0.3);
 }
 
 @media (max-width: 560px) {
@@ -696,7 +696,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 250, 238, 0.12);
+  border-bottom: 1px solid rgba(255, 250, 240, 0.12);
   flex-shrink: 0;
 }
 
@@ -708,7 +708,7 @@
   padding: 0.4rem;
   border: none;
   border-radius: 6px;
-  background: rgba(211, 234, 255, 0.16);
+  background: rgba(193, 211, 227, 0.16);
   color: inherit;
   cursor: default;
   text-align: left;
@@ -734,8 +734,8 @@
 }
 
 .escala-area-card {
-  background: rgba(255, 250, 238, 0.04);
-  border: 1px solid rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.04);
+  border: 1px solid rgba(255, 250, 240, 0.12);
   border-radius: 14px;
   padding: 0.95rem;
   display: flex;
@@ -746,9 +746,9 @@
 }
 
 .escala-area-card.drop-over {
-  border-color: #d3eaff;
-  background: rgba(211, 234, 255, 0.104);
-  box-shadow: inset 0 0 0 1px rgba(211, 234, 255, 0.25);
+  border-color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.104);
+  box-shadow: inset 0 0 0 1px rgba(193, 211, 227, 0.25);
 }
 
 .escala-area-card.somente-leitura {
@@ -776,7 +776,7 @@
   flex: 1;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
   font-family: inherit;
   letter-spacing: 0.01em;
 }
@@ -784,9 +784,9 @@
 .area-count {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #d3eaff;
-  background: rgba(211, 234, 255, 0.16);
-  border: 1px solid rgba(211, 234, 255, 0.45);
+  color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.16);
+  border: 1px solid rgba(193, 211, 227, 0.45);
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
   min-width: 1.5rem;
@@ -810,8 +810,8 @@
   gap: 0.45rem;
   padding: 0.55rem 0.5rem;
   border-radius: 10px;
-  background: rgba(255, 250, 238, 0.04);
-  border: 1px solid rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.04);
+  border: 1px solid rgba(255, 250, 240, 0.12);
   min-width: 0;
 }
 
@@ -834,7 +834,7 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   cursor: grab;
   padding: 0;
 }
@@ -844,8 +844,8 @@
 }
 
 .pessoa-drag:hover {
-  color: rgba(255, 250, 238, 0.84);
-  background: rgba(255, 250, 238, 0.066);
+  color: rgba(255, 250, 240, 0.84);
+  background: rgba(255, 250, 240, 0.066);
 }
 
 .pessoa-avatar {
@@ -860,7 +860,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   color: #1d2226;
-  background: linear-gradient(135deg, #d3eaff, #d3eaff);
+  background: linear-gradient(135deg, #c1d3e3, #c1d3e3);
   font-family: inherit;
 }
 
@@ -876,7 +876,7 @@
   display: block;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
   line-height: 1.3;
   font-family: inherit;
   overflow: hidden;
@@ -900,16 +900,16 @@
   justify-content: center;
   border: none;
   border-radius: 8px;
-  background: rgba(255, 250, 238, 0.066);
-  color: rgba(255, 250, 238, 0.84);
+  background: rgba(255, 250, 240, 0.066);
+  color: rgba(255, 250, 240, 0.84);
   cursor: pointer;
   padding: 0;
   transition: background 0.15s, color 0.15s;
 }
 
 .pessoa-acao:hover {
-  background: rgba(211, 234, 255, 0.16);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.16);
+  color: #c1d3e3;
 }
 
 .pessoa-acao--perigo:hover {
@@ -921,7 +921,7 @@
   opacity: 0.55;
   font-size: 0.82rem;
   padding: 0.65rem 0.35rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-style: italic;
   list-style: none;
 }
@@ -929,9 +929,9 @@
 .btn-escalar-area {
   width: 100%;
   margin-top: auto;
-  border: 1px dashed rgba(211, 234, 255, 0.45);
-  background: rgba(211, 234, 255, 0.092);
-  color: #d3eaff;
+  border: 1px dashed rgba(193, 211, 227, 0.45);
+  background: rgba(193, 211, 227, 0.092);
+  color: #c1d3e3;
   border-radius: 10px;
   padding: 0.55rem 0.75rem;
   cursor: pointer;
@@ -942,9 +942,9 @@
 }
 
 .btn-escalar-area:hover {
-  background: rgba(211, 234, 255, 0.16);
+  background: rgba(193, 211, 227, 0.16);
   border-style: solid;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .escala-area-card .detalhes-resumo {
@@ -952,8 +952,8 @@
 }
 
 .escala-area-card .detalhes-resumo-item {
-  color: #d3eaff;
-  background: rgba(211, 234, 255, 0.16);
+  color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.16);
   border-radius: 999px;
   padding: 0.15rem 0.45rem;
   font-size: 0.7rem;
@@ -971,7 +971,7 @@
   cursor: grabbing;
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #2b2f30;
   font-weight: 700;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.315);
@@ -989,24 +989,24 @@
 
 /* Só o SELO recebe cor de status (antes a regra pintava também os cards inteiros dos eventos) */
 .status-badge.status-rascunho {
-  background: rgba(211, 234, 255, 0.18);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.18);
+  color: #c1d3e3;
 }
 
 .status-badge.status-publicada {
-  background: rgba(211, 234, 255, 0.16);
+  background: rgba(193, 211, 227, 0.16);
 }
 
 .status-badge.status-concluida {
-  background: rgba(255, 250, 238, 0.1);
+  background: rgba(255, 250, 240, 0.1);
 }
 
 .quadro-slot {
   margin-top: 0.65rem;
   padding: 0.6rem;
   border-radius: 10px;
-  border: 1px dashed rgba(255, 250, 238, 0.144);
-  background: rgba(255, 250, 238, 0.04);
+  border: 1px dashed rgba(255, 250, 240, 0.144);
+  background: rgba(255, 250, 240, 0.04);
   transition: border-color 0.15s, background 0.15s;
 }
 
@@ -1034,7 +1034,7 @@ ano) ==================== */
 /* Rascunho: borda tracejada e itálico {
   font-style: italic;
   opacity: 0.8;
-  outline: 1px dashed rgba(211, 234, 255, 0.55);
+  outline: 1px dashed rgba(193, 211, 227, 0.55);
   outline-offset: -1px;
 }
 
@@ -1049,7 +1049,7 @@ ano) ==================== */
 /* Selo de rascunho nos cards (semana) */
 
 .semana-evento.status-rascunho {
-  border: 1px dashed rgba(211, 234, 255, 0.55);
+  border: 1px dashed rgba(193, 211, 227, 0.55);
 }
 
 /* Mês detalhado: hoje e passado */
@@ -1067,9 +1067,9 @@ ano) ==================== */
   margin-top: 0.6rem;
   padding: 0.5rem 0.55rem 0.55rem;
   border-radius: 10px;
-  border: 1px solid rgba(255, 250, 238, 0.12);
-  border-left: 3px solid rgba(211, 234, 255, 0.55);
-  background: rgba(255, 250, 238, 0.04);
+  border: 1px solid rgba(255, 250, 240, 0.12);
+  border-left: 3px solid rgba(193, 211, 227, 0.55);
+  background: rgba(255, 250, 240, 0.04);
   min-width: 0;
 }
 

@@ -2,12 +2,6 @@ import React from "react";
 import { useAuth } from "../hooks/useAuth";
 import PortalInicio, { type GrupoPortal } from "../components/portal/PortalInicio";
 import InicioPersonalizado from "../components/portal/InicioPersonalizado";
-import imgEscala from "../assets/DSC00436.jpg";
-import imgFalaAi from "../assets/oracao-cabeca-baixa.jpg";
-import imgLicoes from "../assets/IMG_5684.jpg";
-import imgFormularios from "../assets/DSC00438.jpg";
-import imgModulos from "../assets/IMG_6568.jpg";
-import imgStaff from "../assets/tres_mulheres.jpeg";
 
 const PortalDoDiscipuloUser: React.FC = () => {
   const { isLiderCelula, isLiderMinisterio } = useAuth();
@@ -15,35 +9,41 @@ const PortalDoDiscipuloUser: React.FC = () => {
   const grupos: GrupoPortal[] = [
     {
       titulo: "Na Casa",
+      resumo: "O dia a dia da igreja: onde você serve e a palavra do dia.",
       atalhos: [
-        { to: "/usuario/escala", titulo: "Escala", descricao: isLiderMinisterio ? "Monte a escala e veja onde você serve" : "Onde você serve e quem serve junto", foto: imgEscala },
-        { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", foto: imgFalaAi },
-        { to: "/usuario/staff", titulo: "Staff e Estrutura", descricao: "Quem serve em cada área", foto: imgStaff },
+        {
+          to: "/usuario/escala",
+          titulo: "Escala",
+          descricao: isLiderMinisterio ? "Monte a escala e veja onde você serve" : "Onde você serve e quem serve junto",
+          icone: "calendario",
+        },
+        { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", icone: "conversa" },
+        { to: "/usuario/staff", titulo: "Staff e Estrutura", descricao: "Quem serve em cada área", icone: "coordenacao" },
       ],
     },
     ...(isLiderCelula
       ? [
           {
             titulo: "Secretaria das Células",
+            resumo: "Para quem lidera uma célula.",
             atalhos: [
-              { to: "/usuario/licoes", titulo: "Lições", descricao: "Conteúdo para as células", foto: imgLicoes },
-              { to: "/usuario/formularios", titulo: "Formulários", descricao: "Relatórios e acompanhamento", foto: imgFormularios },
+              { to: "/usuario/licoes", titulo: "Lições", descricao: "Material para os encontros", icone: "livro" as const },
+              { to: "/usuario/formularios", titulo: "Formulários", descricao: "Relatórios e acompanhamento", icone: "lista" as const },
             ],
           },
         ]
       : []),
     {
       titulo: "Escola de Discípulos",
-      atalhos: [
-        { to: "/usuario/modulos", titulo: "Módulos", descricao: "Formação e crescimento com quizzes", foto: imgModulos },
-      ],
+      resumo: "Sua formação na Casa, módulo por módulo.",
+      atalhos: [{ to: "/usuario/modulos", titulo: "Minha trilha", descricao: "Seus módulos, aulas e progresso", icone: "formatura" }],
     },
   ];
 
   return (
     <PortalInicio
       area="Área do discípulo"
-      descricao="Seu espaço de formação, comunhão e crescimento."
+      descricao="Seu espaço de formação, comunhão e crescimento na Casa."
       grupos={grupos}
       antesDosGrupos={<InicioPersonalizado />}
     />

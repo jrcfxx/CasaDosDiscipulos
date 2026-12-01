@@ -20,7 +20,7 @@
   border: none;
   border-radius: var(--radius-sm, 6px);
   background: transparent;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-family: inherit;
   font-size: var(--font-size-xs, 0.8rem);
   font-weight: var(--font-weight-semibold, 600);
@@ -28,11 +28,11 @@
 }
 
 .campo-senha__alternar:hover:not(:disabled) {
-  background: rgba(211, 234, 255, 0.1);
+  background: rgba(193, 211, 227, 0.1);
 }
 
 .campo-senha__alternar:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 1px;
 }
 

@@ -5,9 +5,8 @@
   gap: 1.25rem;
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   border-radius: var(--pt-raio, 28px);
-  background:
-    radial-gradient(ellipse 50% 70% at 100% 0%, rgba(211, 234, 255, 0.1), transparent 70%),
-    #2f3535;
+  border: 1px solid rgba(255, 250, 240, 0.1);
+  background: #323838;
 }
 
 .inicio__saudacao h2 {
@@ -17,7 +16,7 @@
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .inicio__meta {
@@ -27,14 +26,14 @@
   gap: 0.5rem 0.9rem;
   margin: 0;
   font-size: 0.9rem;
-  color: rgba(255, 250, 238, 0.76);
+  color: rgba(255, 250, 240, 0.76);
 }
 
 .inicio__selo {
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  background: rgba(211, 234, 255, 0.14);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.14);
+  color: #c1d3e3;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -42,7 +41,7 @@
 }
 
 .inicio__aviso {
-  color: #d3eaff;
+  color: #c1d3e3;
   font-weight: 600;
 }
 
@@ -59,7 +58,7 @@
   min-height: 190px;
   padding: 1.35rem 1.4rem;
   border-radius: 22px;
-  background: #3d4545;
+  background: #2a2f2f;
 }
 
 .inicio-card__rotulo {
@@ -68,7 +67,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .inicio-card__destaque {
@@ -76,7 +75,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .inicio-card__texto,
@@ -84,7 +83,7 @@
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: rgba(255, 250, 238, 0.72);
+  color: rgba(255, 250, 240, 0.72);
 }
 
 .inicio-card__extra {
@@ -99,34 +98,34 @@
   min-height: 38px;
   padding: 0 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 250, 238, 0.3);
+  border: 1px solid rgba(255, 250, 240, 0.3);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #fffaee;
+  color: #fffaf0;
   text-decoration: none;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .inicio-card__link:hover {
-  background: #fffaee;
-  border-color: #fffaee;
+  background: #fffaf0;
+  border-color: #fffaf0;
   color: #1d2226;
 }
 
 .inicio-card__link:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 3px;
 }
 
 /* Palavra do dia em destaque areia */
 .inicio-card--palavra {
-  background: linear-gradient(135deg, #e6f2ff 0%, #c1d3e4 55%, #a9c4e4 100%);
+  background: #c1d3e3;
 }
 
 .inicio-card--palavra .inicio-card__rotulo {
-  color: #00346d;
+  color: #00326c;
 }
 
 .inicio-card--palavra .inicio-card__texto,
@@ -145,7 +144,7 @@
 
 .inicio-card--palavra .inicio-card__link:hover {
   background: #1d2226;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .inicio-card--palavra .inicio-card__link:focus-visible {
@@ -180,7 +179,7 @@
   flex: 1;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.12);
   overflow: hidden;
 }
 
@@ -188,19 +187,19 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #d3eaff;
+  background: #c1d3e3;
   transition: width 0.4s ease;
 }
 
 .inicio-progresso__texto {
   font-size: 0.8rem;
-  color: rgba(255, 250, 238, 0.72);
+  color: rgba(255, 250, 240, 0.72);
   white-space: nowrap;
 }
 
 /* Carregando */
 .inicio__esqueleto {
-  background: linear-gradient(90deg, rgba(255, 250, 238, 0.04), rgba(255, 250, 238, 0.09), rgba(255, 250, 238, 0.04));
+  background: linear-gradient(90deg, rgba(255, 250, 240, 0.04), rgba(255, 250, 240, 0.09), rgba(255, 250, 240, 0.04));
   background-size: 200% 100%;
   animation: inicio-brilho 1.2s ease-in-out infinite;
 }

@@ -124,16 +124,16 @@ export default function RankingCard({
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
             <defs>
               <linearGradient id="headerGoldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#d3eaff" />
-                <stop offset="50%" stopColor="#d3eaff" />
-                <stop offset="100%" stopColor="#d3eaff" />
+                <stop offset="0%" stopColor="#c1d3e3" />
+                <stop offset="50%" stopColor="#c1d3e3" />
+                <stop offset="100%" stopColor="#c1d3e3" />
               </linearGradient>
             </defs>
-            <circle cx="20" cy="20" r="18" fill="rgba(211, 234, 255, 0.2)" />
+            <circle cx="20" cy="20" r="18" fill="rgba(193, 211, 227, 0.2)" />
             <path
               d="M15 15 L20 10 L25 15 L23 25 L17 25 Z"
               fill="url(#headerGoldGradient)"
-              stroke="#d3eaff"
+              stroke="#c1d3e3"
               strokeWidth="2"
             />
             <circle cx="20" cy="17" r="3" fill="#FFF" opacity="0.5" />

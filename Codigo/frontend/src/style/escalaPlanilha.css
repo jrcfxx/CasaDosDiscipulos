@@ -1,12 +1,12 @@
 /* ==================== Escala em planilha ==================== */
 .pl {
-  --pl-teal: var(--sc-teal, #00346d);
-  --pl-teal-escuro: var(--sc-teal-escuro, #00346d);
-  --pl-escuro: var(--sc-escuro, #00346d);
-  --pl-borda: rgba(255, 250, 238, 0.12);
-  --pl-borda-forte: rgba(255, 250, 238, 0.28);
-  --pl-suave: rgba(255, 250, 238, 0.66);
-  --pl-dourado: var(--sc-dourado, #ee9a18);
+  --pl-teal: var(--sc-teal, #00326c);
+  --pl-teal-escuro: var(--sc-teal-escuro, #00326c);
+  --pl-escuro: var(--sc-escuro, #00326c);
+  --pl-borda: rgba(255, 250, 240, 0.12);
+  --pl-borda-forte: rgba(255, 250, 240, 0.28);
+  --pl-suave: rgba(255, 250, 240, 0.66);
+  --pl-dourado: var(--sc-dourado, #ef9919);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -104,7 +104,7 @@
   width: 100%;
   min-width: max-content;
   font-size: 0.88rem;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .pl-tabela th,
@@ -137,7 +137,7 @@
 .pl-grupos th {
   background: #262d2e;
   font-size: 0.72rem;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .pl-grupos .pl-grupos__unica {
@@ -234,8 +234,8 @@
   margin-left: 0.3rem;
   padding: 0 0.35rem;
   border-radius: 999px;
-  background: rgba(211, 234, 255, 0.13);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.13);
+  color: #c1d3e3;
   font-style: normal;
   font-weight: 700;
   font-size: 0.66rem;
@@ -253,7 +253,7 @@
 
 .pl-linha--passada td,
 .pl-linha--passada .pl-data {
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .pl-linha--passada .pl-data {
@@ -291,7 +291,7 @@
 }
 
 .pl-na {
-  color: rgba(255, 250, 238, 0.35);
+  color: rgba(255, 250, 240, 0.35);
   font-size: 1rem;
 }
 
@@ -311,8 +311,8 @@
 }
 
 .pl-cel--drop-cheio {
-  background: rgba(211, 234, 255, 0.13) !important;
-  box-shadow: inset 0 0 0 2px rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.13) !important;
+  box-shadow: inset 0 0 0 2px rgba(193, 211, 227, 0.3);
 }
 
 .pl-cel--salvando::after {
@@ -356,7 +356,7 @@
 }
 
 .pl-nome--arrastavel:hover {
-  background: rgba(211, 234, 255, 0.13);
+  background: rgba(193, 211, 227, 0.13);
 }
 
 .pl-nome--origem {
@@ -378,7 +378,7 @@
 }
 
 .pl-vazio {
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
   font-weight: 700;
   opacity: 0;
 }
@@ -396,7 +396,7 @@
   width: 280px;
   max-width: calc(100vw - 16px);
   background: #353b3b;
-  border: 1px solid var(--sc-borda, rgba(255, 250, 238, 0.14));
+  border: 1px solid var(--sc-borda, rgba(255, 250, 240, 0.14));
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
   padding: 0.6rem;
@@ -404,7 +404,7 @@
   flex-direction: column;
   gap: 0.45rem;
   font-size: 0.88rem;
-  color: #fffaee;
+  color: #fffaf0;
   animation: pl-surgir 0.12s ease-out;
 }
 
@@ -426,12 +426,12 @@
 }
 
 .pl-editor__topo strong {
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.95rem;
 }
 
 .pl-editor__topo span {
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-size: 0.78rem;
 }
 
@@ -441,7 +441,7 @@
 }
 
 .pl-editor__lotado {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .pl-editor__atuais {
@@ -458,7 +458,7 @@
   align-items: center;
   gap: 0.2rem;
   background: #3d4545;
-  color: #fffaee;
+  color: #fffaf0;
   border-radius: 999px;
   padding: 0.15rem 0.2rem 0.15rem 0.6rem;
   font-weight: 600;
@@ -471,7 +471,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -486,14 +486,14 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0.5rem 0.6rem;
-  border: 1.5px solid #d3eaff;
+  border: 1.5px solid #c1d3e3;
   border-radius: 8px;
   font: inherit;
   outline: none;
 }
 
 .pl-editor__busca:focus {
-  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.18);
 }
 
 .pl-editor__lista {
@@ -524,8 +524,8 @@
 
 .pl-op__ja {
   font-size: 0.72rem;
-  color: #d3eaff;
-  background: rgba(211, 234, 255, 0.13);
+  color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.13);
   border-radius: 999px;
   padding: 0.05rem 0.4rem;
   white-space: nowrap;
@@ -539,30 +539,30 @@
   height: 12px;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 2px solid #d3eaff;
+  border: 2px solid #c1d3e3;
   border-right-color: transparent;
   animation: pl-girar 0.7s linear infinite;
 }
 
 .pl-editor__info {
   padding: 0.6rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-size: 0.82rem;
 }
 
 .pl-editor__dica {
   margin: 0;
   padding-top: 0.35rem;
-  border-top: 1px solid rgba(255, 250, 238, 0.14);
+  border-top: 1px solid rgba(255, 250, 240, 0.14);
   font-size: 0.72rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .pl-editor__dica kbd {
   font: inherit;
   font-weight: 700;
   padding: 0 0.25rem;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-bottom-width: 2px;
   border-radius: 4px;
   background: #3d4545;

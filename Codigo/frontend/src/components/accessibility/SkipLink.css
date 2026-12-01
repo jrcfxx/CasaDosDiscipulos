@@ -4,7 +4,7 @@
   top: 0;
   z-index: 9999;
   padding: 0.75rem 1.25rem;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   font-weight: 600;
   text-decoration: none;
@@ -16,6 +16,6 @@
 .skip-link:focus {
   left: 0.5rem;
   top: 0.5rem;
-  outline: 3px solid rgba(255, 250, 238, 0.14);
+  outline: 3px solid rgba(255, 250, 240, 0.14);
   outline-offset: 2px;
 }

@@ -56,15 +56,15 @@
 }
 
 .header-home__link:hover {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .header-home__btn-login {
   padding: 0.5rem 1.25rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #fffaee;
-  background: #d3eaff;
+  color: #fffaf0;
+  background: #c1d3e3;
   border: none;
   border-radius: 50px;
   cursor: pointer;
@@ -91,7 +91,7 @@
   border-radius: 12px;
   border: 1px solid rgba(235, 235, 235, 0.22);
   background: rgba(0, 0, 0, 0.35);
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
@@ -292,7 +292,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #d3eaff;
+  color: #c1d3e3;
   margin: 0 0 0.75rem 0;
   text-transform: uppercase;
 }
@@ -312,14 +312,14 @@
 .footer-contribua-link {
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: #d3eaff;
+  color: #c1d3e3;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s;
 }
 
 .footer-contribua-link:hover {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .footer-bottom {
@@ -354,7 +354,7 @@
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  color: #fffaee;
+  color: #fffaf0;
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -368,12 +368,12 @@
 .footer-icon {
   width: 16px;
   height: 16px;
-  color: #fffaee;
+  color: #fffaf0;
   transition: color 0.3s ease;
 }
 
 .footer-social-link:hover .footer-icon {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 /* Footer Responsive */

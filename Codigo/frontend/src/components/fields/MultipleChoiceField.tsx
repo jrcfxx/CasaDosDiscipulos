@@ -170,22 +170,22 @@ const MultipleChoiceField: React.FC<SelectFieldProps> = ({
 
         .alternativa-label {
           font-weight: 600;
-          color: #d3eaff;
+          color: #c1d3e3;
           font-size: 0.95rem;
         }
 
         .alternativa-input {
           flex: 1;
           padding: 0.65rem;
-          border: 1px solid rgba(211, 234, 255, 0.35);
+          border: 1px solid rgba(193, 211, 227, 0.35);
           border-radius: 8px;
           font-size: 0.95rem;
         }
 
         .alternativa-input:focus {
           outline: none;
-          border-color: #d3eaff;
-          box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.1);
+          border-color: #c1d3e3;
+          box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.1);
         }
 
         .btn-remove-alternativa {
@@ -205,14 +205,14 @@ const MultipleChoiceField: React.FC<SelectFieldProps> = ({
         }
 
         .btn-remove-alternativa:disabled {
-          background: rgba(255, 250, 238, 0.16);
+          background: rgba(255, 250, 240, 0.16);
           cursor: not-allowed;
           opacity: 0.5;
         }
 
         .btn-add-alternativa {
           padding: 0.75rem 1.25rem;
-          background: #d3eaff;
+          background: #c1d3e3;
           color: #1d2226;
           border: none;
           border-radius: 8px;
@@ -224,13 +224,13 @@ const MultipleChoiceField: React.FC<SelectFieldProps> = ({
         }
 
         .btn-add-alternativa:hover:not(:disabled) {
-          background: #d3eaff;
+          background: #c1d3e3;
           transform: translateY(-2px);
-          box-shadow: 0 4px 8px rgba(211, 234, 255, 0.2);
+          box-shadow: 0 4px 8px rgba(193, 211, 227, 0.2);
         }
 
         .btn-add-alternativa:disabled {
-          background: rgba(211, 234, 255, 0.13);
+          background: rgba(193, 211, 227, 0.13);
           cursor: not-allowed;
         }
       `}</style>

@@ -4,11 +4,11 @@
  * tons pastel da Casa (creme, dourado champanhe e um verde-sálvia para as atividades).
  */
 .tf {
-  --tf-texto: #fffaee;
-  --tf-suave: rgba(255, 250, 238, 0.72);
-  --tf-ouro: #d3eaff;
+  --tf-texto: #fffaf0;
+  --tf-suave: rgba(255, 250, 240, 0.72);
+  --tf-ouro: #c1d3e3;
   --tf-salvia: #b5cfb9;
-  --tf-borda: rgba(255, 250, 238, 0.12);
+  --tf-borda: rgba(255, 250, 240, 0.12);
 
   color: var(--tf-texto);
   font-size: 1rem;
@@ -33,7 +33,7 @@
 
 .tf strong {
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .tf a {
@@ -89,7 +89,7 @@
   padding: 1rem 1.2rem 1rem 1.3rem;
   border-left: 3px solid var(--tf-ouro);
   border-radius: 0 14px 14px 0;
-  background: rgba(211, 234, 255, 0.07);
+  background: rgba(193, 211, 227, 0.07);
 }
 
 .tf-citacao blockquote {
@@ -97,7 +97,7 @@
   font-size: 1.04rem;
   font-style: italic;
   line-height: 1.7;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .tf-citacao blockquote em {
@@ -230,8 +230,8 @@
 }
 
 .tf-caixa--resumo {
-  border: 1px solid rgba(211, 234, 255, 0.35);
-  background: linear-gradient(180deg, rgba(211, 234, 255, 0.12), rgba(211, 234, 255, 0.05));
+  border: 1px solid rgba(193, 211, 227, 0.35);
+  background: linear-gradient(180deg, rgba(193, 211, 227, 0.12), rgba(193, 211, 227, 0.05));
 }
 
 .tf-caixa--resumo .tf-caixa__rotulo {

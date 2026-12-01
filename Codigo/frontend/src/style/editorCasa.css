@@ -22,19 +22,19 @@
   padding: 0.9rem 0.5rem;
   border-radius: 12px;
   background: #3d4545;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   text-align: center;
 }
 
 .ec-numeros strong {
   font-size: 1.5rem;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-variant-numeric: tabular-nums;
 }
 
 .ec-numeros span {
   font-size: 0.78rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ec-lembrete {
@@ -44,9 +44,9 @@
   margin: 0 0 1.25rem;
   padding: 0.7rem 0.85rem;
   border-radius: 10px;
-  background: rgba(211, 234, 255, 0.13);
-  border: 1px solid rgba(211, 234, 255, 0.35);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.13);
+  border: 1px solid rgba(193, 211, 227, 0.35);
+  color: #c1d3e3;
   font-size: 0.84rem;
   line-height: 1.45;
 }
@@ -54,7 +54,7 @@
 .ec-lembrete .icone {
   flex-shrink: 0;
   margin-top: 0.1rem;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-previa {
@@ -70,11 +70,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  border-left-color: rgba(255, 250, 238, 0.14);
+  border-left-color: rgba(255, 250, 240, 0.14);
 }
 
 .ec-previa .campo-card--pergunta {
-  border-left-color: #d3eaff;
+  border-left-color: #c1d3e3;
 }
 
 /* Selo do tipo (painel e editor) */
@@ -91,18 +91,18 @@
 }
 
 .ec-selo--pergunta {
-  background: rgba(211, 234, 255, 0.12);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.12);
+  color: #c1d3e3;
 }
 
 .ec-selo--apoio {
   background: #3d4545;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 /* ======================================================================
    Editor da Secretaria (quiz e formulários; modal no fim do <body>, por cima de tudo)
-   Claro e limpo, com a faixa escura da Casa no topo: teal #d3eaff, dourado #ee9a18
+   Claro e limpo, com a faixa escura da Casa no topo: teal #c1d3e3, dourado #ef9919
    ====================================================================== */
 .ec-fundo {
   position: fixed;
@@ -137,7 +137,7 @@
   gap: 1rem;
   padding: 1.25rem 1.6rem 1.1rem;
   background: linear-gradient(135deg, #2f3535 0%, #434b4b 100%);
-  border-bottom: 3px solid #d3eaff;
+  border-bottom: 3px solid #c1d3e3;
   color: #ebebeb;
 }
 
@@ -147,14 +147,14 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-editor__topo h2 {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-fechar {
@@ -165,9 +165,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: rgba(12, 15, 16, 0.06);
-  color: #fffaee;
+  color: #fffaf0;
   cursor: pointer;
 }
 
@@ -193,7 +193,7 @@
 /* Passo a passo */
 .ec-passos {
   background: #353b3b;
-  border: 1px solid rgba(211, 234, 255, 0.35);
+  border: 1px solid rgba(193, 211, 227, 0.35);
   border-radius: 14px;
   padding: 0.8rem 1rem;
 }
@@ -204,7 +204,7 @@
   gap: 0.45rem;
   cursor: pointer;
   font-weight: 700;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 0.9rem;
 }
 
@@ -228,7 +228,7 @@
   flex-direction: column;
   gap: 0.2rem;
   font-size: 0.8rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   line-height: 1.4;
 }
 
@@ -240,7 +240,7 @@
   width: 1.45rem;
   height: 1.45rem;
   border-radius: 50%;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   font-weight: 700;
   font-size: 0.78rem;
@@ -250,7 +250,7 @@
 }
 
 .ec-passos li strong {
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.84rem;
 }
 
@@ -261,7 +261,7 @@
 /* Seções */
 .ec-secao {
   background: #353b3b;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 14px;
   padding: 1.1rem 1.2rem 1.2rem;
   display: flex;
@@ -284,7 +284,7 @@
   gap: 0.55rem;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-secao__num {
@@ -292,7 +292,7 @@
   height: 1.6rem;
   border-radius: 8px;
   background: #434b4b;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -301,15 +301,15 @@
 
 .ec-resumo {
   font-size: 0.82rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   background: #3d4545;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 999px;
   padding: 0.25rem 0.75rem;
 }
 
 .ec-resumo strong {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-campo {
@@ -324,7 +324,7 @@
   gap: 0.45rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-opcional,
@@ -337,12 +337,12 @@
 
 .ec-opcional {
   background: #3d4545;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ec-obrigatorio {
-  background: rgba(211, 234, 255, 0.13);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.13);
+  color: #c1d3e3;
 }
 
 .ec-dica,
@@ -350,12 +350,12 @@
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.45;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ec-dica .icone {
   vertical-align: -2px;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-input {
@@ -363,9 +363,9 @@
   box-sizing: border-box;
   padding: 0.7rem 0.85rem;
   border-radius: 10px;
-  border: 1.5px solid rgba(255, 250, 238, 0.14);
+  border: 1.5px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
-  color: #fffaee;
+  color: #fffaf0;
   font-family: inherit;
   font-size: 0.92rem;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -373,8 +373,8 @@
 
 .ec-input:focus {
   outline: none;
-  border-color: #d3eaff;
-  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.15);
+  border-color: #c1d3e3;
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.15);
 }
 
 .ec-input--area {
@@ -394,7 +394,7 @@
   gap: 0.75rem;
   padding: 0.8rem 0.9rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #3d4545;
   cursor: pointer;
   position: relative;
@@ -414,7 +414,7 @@
   height: 24px;
   margin-top: 0.1rem;
   border-radius: 999px;
-  background: rgba(255, 250, 238, 0.16);
+  background: rgba(255, 250, 240, 0.16);
   transition: background 0.18s;
 }
 
@@ -432,7 +432,7 @@
 }
 
 .ec-chave input:checked + .ec-chave__trilho {
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .ec-chave input:checked + .ec-chave__trilho::after {
@@ -440,7 +440,7 @@
 }
 
 .ec-chave input:focus-visible + .ec-chave__trilho {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -452,12 +452,12 @@
 
 .ec-chave__texto strong {
   font-size: 0.88rem;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-chave__texto small {
   font-size: 0.76rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 /* Lista de perguntas (arrastável) */
@@ -467,15 +467,15 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1.6rem 1rem;
-  border: 1.5px dashed rgba(255, 250, 238, 0.14);
+  border: 1.5px dashed rgba(255, 250, 240, 0.14);
   border-radius: 12px;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   text-align: center;
   font-size: 0.88rem;
 }
 
 .ec-vazio .icone {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-vazio p {
@@ -493,8 +493,8 @@
 
 .ec-item {
   background: #353b3b;
-  border: 1px solid rgba(255, 250, 238, 0.14);
-  border-left: 4px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  border-left: 4px solid rgba(255, 250, 240, 0.14);
   border-radius: 12px;
   padding: 0.8rem 0.95rem 0.95rem;
   display: flex;
@@ -504,14 +504,14 @@
 }
 
 .ec-item--pergunta {
-  border-left-color: #d3eaff;
+  border-left-color: #c1d3e3;
 }
 
 .ec-item--arrastando {
   position: relative;
   z-index: 5;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
 }
 
 .ec-item__topo {
@@ -527,9 +527,9 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #3d4545;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   cursor: grab;
   touch-action: none;
 }
@@ -543,7 +543,7 @@
 .ec-tipo:focus-visible,
 .ec-btn:focus-visible,
 .ec-fechar:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -553,7 +553,7 @@
   padding: 0 0.3rem;
   border-radius: 8px;
   background: #434b4b;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-weight: 700;
   font-size: 0.8rem;
   display: flex;
@@ -563,7 +563,7 @@
 
 .ec-item--apoio .ec-item__numero {
   background: #3d4545;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .ec-item__remover {
@@ -593,7 +593,7 @@
 
 .ec-editor .field-wrapper label,
 .ec-editor .field-wrapper .form-label {
-  color: #fffaee !important;
+  color: #fffaf0 !important;
   font-weight: 600;
 }
 
@@ -604,21 +604,21 @@
 .ec-editor .field-wrapper .form-textarea,
 .ec-editor .field-wrapper .form-select {
   background: #353b3b !important;
-  color: #fffaee !important;
-  border: 1.5px solid rgba(255, 250, 238, 0.14) !important;
+  color: #fffaf0 !important;
+  border: 1.5px solid rgba(255, 250, 240, 0.14) !important;
   border-radius: 10px;
 }
 
 .ec-editor .field-wrapper input[type="radio"],
 .ec-editor .field-wrapper input[type="checkbox"] {
-  accent-color: #d3eaff;
+  accent-color: #c1d3e3;
 }
 
 .ec-editor .field-wrapper input:focus,
 .ec-editor .field-wrapper textarea:focus,
 .ec-editor .field-wrapper select:focus {
-  border-color: #d3eaff !important;
-  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.12) !important;
+  border-color: #c1d3e3 !important;
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.12) !important;
   outline: none;
 }
 
@@ -629,14 +629,14 @@
   gap: 0.6rem;
   margin-top: 0.3rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 250, 238, 0.14);
+  border-top: 1px solid rgba(255, 250, 240, 0.14);
 }
 
 .ec-adicionar__titulo {
   margin: 0.3rem 0 0;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -645,7 +645,7 @@
 .ec-adicionar__titulo span {
   font-size: 0.7rem;
   font-weight: 600;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   background: #3d4545;
   border-radius: 999px;
   padding: 0.08rem 0.5rem;
@@ -663,9 +663,9 @@
   gap: 0.6rem;
   padding: 0.65rem 0.75rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
-  color: #fffaee;
+  color: #fffaf0;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -673,18 +673,18 @@
 }
 
 .ec-tipo:hover {
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
   background: #3d4545;
   transform: translateY(-1px);
 }
 
 .ec-tipo .icone {
   flex-shrink: 0;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .ec-tipo--pergunta .icone {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .ec-tipo span {
@@ -699,7 +699,7 @@
 
 .ec-tipo small {
   font-size: 0.72rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 /* Rodapé fixo do editor */
@@ -710,13 +710,13 @@
   gap: 1rem;
   padding: 0.9rem 1.6rem;
   background: #353b3b;
-  border-top: 1px solid rgba(255, 250, 238, 0.14);
+  border-top: 1px solid rgba(255, 250, 240, 0.14);
 }
 
 .ec-rodape-info {
   margin: 0;
   font-size: 0.82rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ec-erro {
@@ -756,22 +756,22 @@
 }
 
 .ec-btn--primario {
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
 }
 
 .ec-btn--primario:hover:not(:disabled) {
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .ec-btn--fantasma {
   background: #353b3b;
-  color: #fffaee;
-  border-color: rgba(255, 250, 238, 0.14);
+  color: #fffaf0;
+  border-color: rgba(255, 250, 240, 0.14);
 }
 
 .ec-btn--fantasma:hover:not(:disabled) {
-  border-color: rgba(255, 250, 238, 0.3);
+  border-color: rgba(255, 250, 240, 0.3);
 }
 
 .ec-btn:disabled {
@@ -851,11 +851,11 @@
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #3d4545;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
   cursor: pointer;
   user-select: none;
 }
@@ -864,14 +864,14 @@
   width: 15px;
   height: 15px;
   margin: 0;
-  accent-color: #d3eaff;
+  accent-color: #c1d3e3;
   cursor: pointer;
 }
 
 .ec-obrig:has(input:checked) {
-  border-color: rgba(211, 234, 255, 0.45);
-  background: rgba(211, 234, 255, 0.08);
-  color: #d3eaff;
+  border-color: rgba(193, 211, 227, 0.45);
+  background: rgba(193, 211, 227, 0.08);
+  color: #c1d3e3;
 }
 
 .ec-obrig + .ec-item__remover {
@@ -880,7 +880,7 @@
 
 .ec-item__previa {
   border-radius: 10px;
-  border: 1px dashed rgba(255, 250, 238, 0.14);
+  border: 1px dashed rgba(255, 250, 240, 0.14);
   background: #3d4545;
   padding: 0.55rem 0.7rem 0.7rem;
 }
@@ -892,7 +892,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 /* Na prévia nada é clicável: é só para ver como fica */
@@ -943,7 +943,7 @@
   margin: 0;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-editor--pagina .ec-editor__rolagem {
@@ -977,7 +977,7 @@
   gap: 0.6rem;
   padding: 0.8rem 0.9rem;
   border-radius: 12px;
-  border: 1.5px solid rgba(255, 250, 238, 0.14);
+  border: 1.5px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
@@ -985,7 +985,7 @@
 
 .ec-opcao input {
   margin-top: 0.2rem;
-  accent-color: #d3eaff;
+  accent-color: #c1d3e3;
   width: 16px;
   height: 16px;
   flex-shrink: 0;
@@ -999,22 +999,22 @@
 
 .ec-opcao strong {
   font-size: 0.9rem;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-opcao small {
   font-size: 0.76rem;
   line-height: 1.4;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .ec-opcao--marcada {
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
   background: #3d4545;
 }
 
 .ec-opcao:focus-within {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -1031,27 +1031,27 @@
   gap: 0.45rem;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   font-size: 0.82rem;
-  color: #fffaee;
+  color: #fffaf0;
   cursor: pointer;
 }
 
 .ec-check input {
   margin: 0;
-  accent-color: #d3eaff;
+  accent-color: #c1d3e3;
 }
 
 .ec-check--marcado {
-  border-color: rgba(211, 234, 255, 0.5);
-  background: rgba(211, 234, 255, 0.08);
-  color: #d3eaff;
+  border-color: rgba(193, 211, 227, 0.5);
+  background: rgba(193, 211, 227, 0.08);
+  color: #c1d3e3;
   font-weight: 600;
 }
 
 .ec-check:focus-within {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -1095,7 +1095,7 @@
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.45;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .cp__lista {
@@ -1113,13 +1113,13 @@
   gap: 0.5rem;
   padding: 0.4rem 0.45rem 0.4rem 0.4rem;
   border-radius: 12px;
-  border: 1.5px solid rgba(255, 250, 238, 0.14);
+  border: 1.5px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .cp__alt:focus-within {
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
 }
 
 .cp__alt--certa {
@@ -1138,12 +1138,12 @@
   font-weight: 700;
   font-size: 0.85rem;
   background: #3d4545;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .cp__alt--certa .cp__letra {
   background: #2f9e6e;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .ec-editor .field-wrapper .cp__input,
@@ -1157,7 +1157,7 @@
   padding: 0.45rem 0.25rem !important;
   font-family: inherit;
   font-size: 0.9rem;
-  color: #fffaee !important;
+  color: #fffaf0 !important;
 }
 
 .cp__input:focus {
@@ -1165,7 +1165,7 @@
 }
 
 .cp__input::placeholder {
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .cp__certa {
@@ -1175,9 +1175,9 @@
   gap: 0.3rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
   font-family: inherit;
   font-size: 0.76rem;
   font-weight: 600;
@@ -1194,11 +1194,11 @@
 .cp__certa--sim {
   background: #2f9e6e;
   border-color: #2f9e6e;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .cp__certa--sim:hover {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .cp__remover {
@@ -1211,7 +1211,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
   cursor: pointer;
 }
 
@@ -1228,7 +1228,7 @@
 .cp__certa:focus-visible,
 .cp__remover:focus-visible,
 .cp__adicionar:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -1241,9 +1241,9 @@
 }
 
 .cp__adicionar {
-  border: 1.5px dashed rgba(255, 250, 238, 0.14);
+  border: 1.5px dashed rgba(255, 250, 240, 0.14);
   background: transparent;
-  color: #d3eaff;
+  color: #c1d3e3;
   border-radius: 10px;
   padding: 0.45rem 0.85rem;
   font-family: inherit;
@@ -1253,7 +1253,7 @@
 }
 
 .cp__adicionar:hover {
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
   background: #3d4545;
 }
 
@@ -1263,7 +1263,7 @@
   gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .cp__status--ok {
@@ -1284,10 +1284,10 @@
   gap: 0.6rem;
   padding: 0.8rem 0.9rem;
   border-radius: 12px;
-  border: 1.5px solid rgba(255, 250, 238, 0.14);
+  border: 1.5px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   cursor: pointer;
-  color: #fffaee;
+  color: #fffaf0;
   transition: border-color 0.15s, background 0.15s;
 }
 
@@ -1300,7 +1300,7 @@
 
 .cp__vf-opcao .icone {
   flex-shrink: 0;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .cp__vf-opcao span {
@@ -1314,11 +1314,11 @@
 
 .cp__vf-opcao small {
   font-size: 0.72rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .cp__vf-opcao:focus-within {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
 }
 
@@ -1333,7 +1333,7 @@
 
 .cp__vf-opcao--marcada.cp__vf-opcao--false {
   border-color: #f08278;
-  background: rgba(211, 234, 255, 0.13);
+  background: rgba(193, 211, 227, 0.13);
 }
 
 .cp__vf-opcao--marcada.cp__vf-opcao--false .icone {
@@ -1348,14 +1348,14 @@
   padding: 0.75rem 0.85rem;
   border-radius: 12px;
   background: #3d4545;
-  border: 1px solid rgba(211, 234, 255, 0.35);
-  color: #fffaee;
+  border: 1px solid rgba(193, 211, 227, 0.35);
+  color: #fffaf0;
 }
 
 .cp__aviso .icone {
   flex-shrink: 0;
   margin-top: 0.1rem;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .cp__aviso p {
@@ -1366,7 +1366,7 @@
 
 .cp__previa {
   border-radius: 12px;
-  border: 1px dashed rgba(255, 250, 238, 0.14);
+  border: 1px dashed rgba(255, 250, 240, 0.14);
   background: #3d4545;
   padding: 0.55rem 0.7rem 0.7rem;
 }
@@ -1378,17 +1378,17 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .cp__previa-caixa {
   min-height: 70px;
   border-radius: 10px;
-  border: 1.5px solid rgba(255, 250, 238, 0.14);
+  border: 1.5px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   padding: 0.6rem 0.75rem;
   font-size: 0.85rem;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 @media (max-width: 560px) {

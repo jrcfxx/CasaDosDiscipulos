@@ -14,10 +14,10 @@
   --esc-borda-forte: var(--color-border-strong, rgba(235, 235, 235, 0.22));
   --esc-texto: var(--color-neutral-light, #ebebeb);
   --esc-suave: var(--color-text-muted, #a8acad);
-  --esc-teal: var(--teal-500, #d3eaff);
-  --esc-teal-claro: var(--teal-300, #c1d3e4);
+  --esc-teal: var(--teal-500, #c1d3e3);
+  --esc-teal-claro: var(--teal-300, #c1d3e3);
   --esc-petroleo: var(--teal-800, #2a2f2f);
-  --esc-ouro: var(--gold-500, #ee9a18);
+  --esc-ouro: var(--gold-500, #ef9919);
   --esc-raio: 12px;
 }
 
@@ -45,7 +45,7 @@
 
 .escala-page .esc-btn:hover:not(:disabled) {
   border-color: var(--esc-teal-claro);
-  background: rgba(211, 234, 255, 0.138);
+  background: rgba(193, 211, 227, 0.138);
 }
 
 .escala-page .esc-btn:disabled {
@@ -58,14 +58,14 @@
 }
 
 .escala-page .esc-btn--primario {
-  background: #d3eaff;
+  background: #c1d3e3;
   border-color: var(--esc-teal);
   color: #1d2226;
 }
 
 .escala-page .esc-btn--primario:hover:not(:disabled) {
-  background: #d3eaff;
-  border-color: #d3eaff;
+  background: #c1d3e3;
+  border-color: #c1d3e3;
 }
 
 .escala-page .esc-icone {
@@ -84,7 +84,7 @@
 
 .escala-page .esc-icone:hover {
   border-color: var(--esc-teal-claro);
-  background: rgba(211, 234, 255, 0.138);
+  background: rgba(193, 211, 227, 0.138);
 }
 
 /* ==================== Barra de ferramentas ==================== */
@@ -158,7 +158,7 @@
 
 .escala-page .esc-segmentado button.ativo {
   background: var(--esc-sup-2);
-  color: #fffaee;
+  color: #fffaf0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.36), inset 0 0 0 1px var(--esc-borda-forte);
 }
 
@@ -206,13 +206,13 @@
 }
 
 .escala-page .esc-chip--rascunho {
-  color: #d3eaff;
-  border-color: rgba(211, 234, 255, 0.45);
-  background: rgba(211, 234, 255, 0.13);
+  color: #c1d3e3;
+  border-color: rgba(193, 211, 227, 0.45);
+  background: rgba(193, 211, 227, 0.13);
 }
 
 .escala-page .esc-chip--cancelada {
-  color: #d3eaff;
+  color: #c1d3e3;
   border-color: rgba(240, 130, 120, 0.5);
 }
 
@@ -280,7 +280,7 @@
 
 .escala-page .esc-menu__item:hover:not(:disabled),
 .escala-page .esc-menu__item:focus-visible {
-  background: rgba(211, 234, 255, 0.16);
+  background: rgba(193, 211, 227, 0.16);
 }
 
 .escala-page .esc-menu__item:disabled {
@@ -289,7 +289,7 @@
 }
 
 .escala-page .esc-menu__item.perigo {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .escala-page .esc-menu__item.perigo:hover {
@@ -370,7 +370,7 @@
 
 .escala-page .agenda-dia--hoje .agenda-dia__data {
   border-color: var(--esc-ouro);
-  box-shadow: 0 0 0 1px rgba(211, 234, 255, 0.3);
+  box-shadow: 0 0 0 1px rgba(193, 211, 227, 0.3);
 }
 
 .escala-page .agenda-dia--hoje .agenda-dia__semana,
@@ -450,7 +450,7 @@
   flex: 0 1 180px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 250, 238, 0.088);
+  background: rgba(255, 250, 240, 0.088);
   overflow: hidden;
 }
 
@@ -458,7 +458,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .escala-page .esc-barra > span.completo {
@@ -508,8 +508,8 @@
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #d3eaff;
-  background: rgba(211, 234, 255, 0.156);
+  color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.156);
 }
 
 .escala-page .agenda-evento__rodape {
@@ -524,7 +524,7 @@
   inset: 0;
   /* Acima do cabeçalho fixo (1000) e abaixo dos modais (10000) */
   z-index: 9000;
-  color: #fffaee;
+  color: #fffaf0;
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
 }
 
@@ -546,7 +546,7 @@
   overflow-y: auto;
   padding: 1rem;
   background: #353b3b;
-  border-left: 1px solid rgba(255, 250, 238, 0.264);
+  border-left: 1px solid rgba(255, 250, 240, 0.264);
   box-shadow: -24px 0 60px rgba(0, 0, 0, 0.45);
   animation: esc-entrar 0.2s ease-out;
 }
@@ -616,8 +616,8 @@ body:not(#_) .escala-page .escala-dashboard-titulo-secao {
 
 .escala-page .esc-btn.ativo {
   border-color: var(--esc-teal);
-  background: rgba(211, 234, 255, 0.16);
-  color: #fffaee;
+  background: rgba(193, 211, 227, 0.16);
+  color: #fffaf0;
 }
 
 

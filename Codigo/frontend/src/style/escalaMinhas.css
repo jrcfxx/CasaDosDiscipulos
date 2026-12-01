@@ -11,9 +11,9 @@
   gap: 1.5rem;
   padding: 1.5rem;
   border-radius: 20px;
-  color: #fffaee;
-  background: radial-gradient(circle at 100% 0%, rgba(211, 234, 255, 0.18), transparent 55%),
-    radial-gradient(circle at 0% 120%, rgba(211, 234, 255, 0.16), transparent 45%),
+  color: #fffaf0;
+  background: radial-gradient(circle at 100% 0%, rgba(193, 211, 227, 0.18), transparent 55%),
+    radial-gradient(circle at 0% 120%, rgba(193, 211, 227, 0.16), transparent 45%),
     linear-gradient(160deg, #2f3535 0%, #434b4b 100%);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
@@ -27,14 +27,14 @@
   padding: 1rem;
   border-radius: 16px;
   background: rgba(12, 15, 16, 0.06);
-  border: 1px solid rgba(211, 234, 255, 0.45);
+  border: 1px solid rgba(193, 211, 227, 0.45);
   text-align: center;
 }
 
 .mse-proximo__quando {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1a1a1a;
   font-size: 0.75rem;
   font-weight: 800;
@@ -65,7 +65,7 @@
 
 .mse-proximo__rotulo {
   margin: 0;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -76,7 +76,7 @@
   margin: 0;
   font-size: clamp(1.3rem, 2.4vw, 1.7rem);
   font-weight: 800;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-proximo__info {
@@ -97,7 +97,7 @@
 }
 
 .mse-proximo__info svg {
-  color: #d3eaff;
+  color: #c1d3e3;
   flex: none;
 }
 
@@ -113,7 +113,7 @@
   padding: 1rem;
   border-radius: 14px;
   background: rgba(12, 15, 16, 0.05);
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   min-width: 0;
 }
 
@@ -122,7 +122,7 @@
 }
 
 .mse-proximo .mse-pessoa {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-proximo .mse-pessoa__funcao {
@@ -130,7 +130,7 @@
 }
 
 .mse-proximo .mse-pessoa--eu {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-aviso {
@@ -140,8 +140,8 @@
   margin: 0;
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
-  background: rgba(211, 234, 255, 0.14);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.14);
+  color: #c1d3e3;
   font-size: 0.85rem;
 }
 
@@ -163,7 +163,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-equipe__pessoas {
@@ -181,7 +181,7 @@
   gap: 0.4rem;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-pessoa__avatar {
@@ -190,21 +190,21 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(145deg, #d3eaff, #434b4b);
-  color: #d3eaff;
+  background: linear-gradient(145deg, #c1d3e3, #434b4b);
+  color: #c1d3e3;
   font-size: 0.62rem;
   font-weight: 800;
-  box-shadow: 0 0 0 1.5px rgba(211, 234, 255, 0.3);
+  box-shadow: 0 0 0 1.5px rgba(193, 211, 227, 0.3);
 }
 
 .mse-pessoa--eu .mse-pessoa__avatar {
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1a1a1a;
 }
 
 .mse-pessoa__funcao {
   font-weight: 500;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 /* Depois */
@@ -215,13 +215,13 @@
   margin: 0 0 0.25rem;
   font-size: 1.15rem;
   font-weight: 800;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-titulo-secao span {
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .mse-mes {
@@ -234,7 +234,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-lista {
@@ -252,7 +252,7 @@
   gap: 1rem;
   padding: 1rem;
   background: #353b3b;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
@@ -266,14 +266,14 @@
   align-items: center;
   border-radius: 12px;
   background: #3d4545;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-item__semana {
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-item__dia {
@@ -296,17 +296,17 @@
   align-items: center;
   gap: 0.4rem;
   font-weight: 800;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-item__meta {
   font-size: 0.84rem;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .mse-item__funcao {
   font-size: 0.88rem;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-item__equipe {
@@ -317,11 +317,11 @@
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-item__equipe summary:focus-visible {
-  outline: 2px solid #d3eaff;
+  outline: 2px solid #c1d3e3;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -333,8 +333,8 @@
 .mse-selo {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: rgba(211, 234, 255, 0.13);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.13);
+  color: #c1d3e3;
   font-size: 0.68rem;
   font-weight: 800;
 }
@@ -348,9 +348,9 @@
   padding: 3rem 1.5rem;
   text-align: center;
   background: #353b3b;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 20px;
-  color: rgba(255, 250, 238, 0.84);
+  color: rgba(255, 250, 240, 0.84);
 }
 
 .mse-vazio__icone {
@@ -360,14 +360,14 @@
   place-items: center;
   border-radius: 50%;
   background: #3d4545;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .mse-vazio__titulo {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 800;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .mse-vazio__texto {

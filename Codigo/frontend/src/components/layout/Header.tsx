@@ -66,7 +66,7 @@ function gruposPortal(admin: boolean, liderCelula: boolean, liderMinisterio: boo
 
 const GESTAO: ItemMenu[] = [
   { to: "/admin/usuarios", nome: "Gerenciamento", descricao: "Usuários, níveis e ministérios", icone: "equipe" },
-  { to: "/admin/eventos", nome: "Eventos", descricao: "Agenda e inscrições", icone: "calendario" },
+  { to: "/admin/eventos", nome: "Eventos", descricao: "Agenda e destaques do site", icone: "estrela" },
   { to: "/admin/staff", nome: "Staff e Estrutura", descricao: "Organograma da Casa", icone: "coordenacao" },
   { to: "/admin/seguranca", nome: "Segurança", descricao: "Acessos, aparelhos e bloqueios", icone: "escudo" },
 ];
@@ -161,11 +161,18 @@ const Header: React.FC = () => {
 
   const linkItem = (i: ItemMenu, aoClicar?: () => void) => (
     <NavLink key={i.to} to={i.to} end className="cb-item" onClick={aoClicar}>
-      <span className="cb-item__icone" aria-hidden><Icone nome={i.icone} tamanho={18} /></span>
-      <span className="cb-item__texto">
-        <span className="cb-item__nome">{i.nome}</span>
-        <span className="cb-item__desc">{i.descricao}</span>
-      </span>
+      {({ isActive }) => (
+        <>
+          <span className="cb-item__icone" aria-hidden><Icone nome={i.icone} tamanho={18} /></span>
+          <span className="cb-item__texto">
+            <span className="cb-item__nome">
+              {i.nome}
+              {isActive && <span className="cb-item__aqui">Você está aqui</span>}
+            </span>
+            <span className="cb-item__desc">{i.descricao}</span>
+          </span>
+        </>
+      )}
     </NavLink>
   );
 
@@ -197,6 +204,17 @@ const Header: React.FC = () => {
             </button>
             {aberto === "portal" && (
               <div id={`${ids}-portal`} className="cb-painel cb-painel--portal">
+                {/* Coluna de apresentação em azul-marinho + áreas em colunas */}
+                <div className="cb-intro">
+                  <p className="cb-intro__etiqueta">
+                    <span className="cb-intro__ponto" aria-hidden />
+                    Portal do Discípulo
+                  </p>
+                  <p className="cb-intro__texto">Tudo o que você usa na Casa, num lugar só.</p>
+                  <Link to={portalInicio} className="cb-intro__botao">
+                    Início do Portal <Icone nome="proximo" tamanho={16} />
+                  </Link>
+                </div>
                 <div className="cb-painel__grupos">
                   {grupos.map((g) => (
                     <section key={g.titulo} className="cb-grupo" aria-label={g.titulo}>
@@ -205,10 +223,6 @@ const Header: React.FC = () => {
                     </section>
                   ))}
                 </div>
-                <Link to={portalInicio} className="cb-painel__rodape">
-                  <Icone nome="portal" tamanho={16} /> Ver todo o Portal
-                  <Icone nome="proximo" tamanho={16} />
-                </Link>
               </div>
             )}
           </div>

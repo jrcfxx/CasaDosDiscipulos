@@ -19,9 +19,9 @@
 }
 
 .header-notif-btn:hover {
-  background: rgba(211, 234, 255, 0.2);
-  border-color: rgba(211, 234, 255, 0.4);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.2);
+  border-color: rgba(193, 211, 227, 0.4);
+  color: #c1d3e3;
 }
 
 .header-notif-icon {
@@ -35,7 +35,7 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   font-size: 0.7rem;
   font-weight: 700;
@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(211, 234, 255, 0.4);
+  box-shadow: 0 2px 6px rgba(193, 211, 227, 0.4);
 }
 
 /* Container do dropdown */
@@ -78,7 +78,7 @@
   justify-content: space-between;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.08) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.08) 0%, transparent 50%);
 }
 
 .notif-dropdown-title {
@@ -91,7 +91,7 @@
 
 .notif-dropdown-marcar-todas {
   font-size: 0.8rem;
-  color: #d3eaff;
+  color: #c1d3e3;
   background: none;
   border: none;
   cursor: pointer;
@@ -101,8 +101,8 @@
 }
 
 .notif-dropdown-marcar-todas:hover {
-  background: rgba(211, 234, 255, 0.15);
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.15);
+  color: #c1d3e3;
 }
 
 .notif-dropdown-list {
@@ -129,8 +129,8 @@
 .notif-loading-spinner {
   width: 28px;
   height: 28px;
-  border: 3px solid rgba(211, 234, 255, 0.2);
-  border-top-color: #d3eaff;
+  border: 3px solid rgba(193, 211, 227, 0.2);
+  border-top-color: #c1d3e3;
   border-radius: 50%;
   animation: notifSpin 0.8s linear infinite;
   margin-bottom: 0.75rem;
@@ -164,11 +164,11 @@
 }
 
 .notif-item--unread {
-  background: rgba(211, 234, 255, 0.05);
+  background: rgba(193, 211, 227, 0.05);
 }
 
 .notif-item--unread:hover {
-  background: rgba(211, 234, 255, 0.1);
+  background: rgba(193, 211, 227, 0.1);
 }
 
 .notif-item-dot {
@@ -181,7 +181,7 @@
 }
 
 .notif-item-dot--unread {
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .notif-item-content {
@@ -210,7 +210,7 @@
 
 .notif-item-badge {
   font-size: 0.75rem;
-  color: #d3eaff;
+  color: #c1d3e3;
   flex-shrink: 0;
 }
 
@@ -260,7 +260,7 @@
   justify-content: space-between;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(135deg, rgba(211, 234, 255, 0.08) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(193, 211, 227, 0.08) 0%, transparent 50%);
 }
 
 .notif-modal-header h3 {
@@ -309,7 +309,7 @@
 .notif-evento-data {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ee9a18;
+  color: #ef9919;
   text-transform: capitalize;
 }
 
@@ -338,7 +338,7 @@
 .notif-evento-area-nome {
   font-size: 1rem;
   font-weight: 600;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .notif-evento-ministerios {
@@ -355,11 +355,11 @@
 
 .notif-chip {
   padding: 0.35rem 0.75rem;
-  background: rgba(211, 234, 255, 0.15);
-  border: 1px solid rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.15);
+  border: 1px solid rgba(193, 211, 227, 0.3);
   border-radius: 8px;
   font-size: 0.85rem;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .notif-modal-footer {
@@ -391,14 +391,14 @@
 }
 
 .notif-modal-btn-primary {
-  background: #d3eaff;
+  background: #c1d3e3;
   color: #1d2226;
   border: none;
 }
 
 .notif-modal-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(211, 234, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(193, 211, 227, 0.4);
 }
 
 .notif-modal-erro,

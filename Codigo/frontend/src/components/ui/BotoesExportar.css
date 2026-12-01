@@ -26,26 +26,26 @@
 
 /* Fundo escuro (linguagem escura da Casa) */
 .exportar-barra--escuro .exportar-btn {
-  border: 1px solid rgba(255, 250, 238, 0.25);
+  border: 1px solid rgba(255, 250, 240, 0.25);
   background: transparent;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .exportar-barra--escuro .exportar-btn:hover:not(:disabled) {
-  border-color: #d3eaff;
-  background: rgba(211, 234, 255, 0.1);
-  color: #d3eaff;
+  border-color: #c1d3e3;
+  background: rgba(193, 211, 227, 0.1);
+  color: #c1d3e3;
 }
 
 /* Painel claro (formulários) */
 .exportar-barra--claro .exportar-btn {
   border: 1px solid #d5dbdc;
-  background: #fffaee;
+  background: #fffaf0;
   color: #1f2425;
 }
 
 .exportar-barra--claro .exportar-btn:hover:not(:disabled) {
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
   background: #eaf3ff;
 }
 

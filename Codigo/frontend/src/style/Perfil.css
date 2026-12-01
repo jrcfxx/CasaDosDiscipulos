@@ -66,8 +66,8 @@
   display: inline-flex;
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
-  background: rgba(211, 234, 255, 0.14);
-  border: 1px solid rgba(211, 234, 255, 0.45);
+  background: rgba(193, 211, 227, 0.14);
+  border: 1px solid rgba(193, 211, 227, 0.45);
   color: var(--sc-ouro);
   font-size: 0.75rem;
   font-weight: 700;
@@ -89,7 +89,7 @@
 }
 
 .pf-topo__remover:hover:not(:disabled) {
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .pf-topo__remover:focus-visible {
@@ -106,7 +106,7 @@
   height: 132px;
   border-radius: 50%;
   padding: 4px;
-  background: conic-gradient(from 210deg, #d3eaff, #c1d3e4, #d3eaff);
+  background: conic-gradient(from 210deg, #c1d3e3, #c1d3e3, #c1d3e3);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -146,7 +146,7 @@
 }
 
 .pf-avatar__trocar:focus-visible {
-  outline: 2px solid #fffaee;
+  outline: 2px solid #fffaf0;
   outline-offset: 2px;
 }
 
@@ -165,15 +165,15 @@
 /* Tokens da moldura trocados para o tema escuro só dentro do Perfil */
 .sc-pagina.pf {
   color-scheme: dark;
-  --sc-escuro: #fffaee;
-  --sc-texto: rgba(255, 250, 238, 0.88);
-  --sc-suave: rgba(255, 250, 238, 0.66);
-  --sc-borda: rgba(255, 250, 238, 0.1);
-  --sc-fundo-claro: rgba(255, 250, 238, 0.05);
-  --sc-teal: #d3eaff;
-  --sc-teal-escuro: #d3eaff;
-  --sc-teal-claro: #d3eaff;
-  --sc-dourado: #d3eaff;
+  --sc-escuro: #fffaf0;
+  --sc-texto: rgba(255, 250, 240, 0.88);
+  --sc-suave: rgba(255, 250, 240, 0.66);
+  --sc-borda: rgba(255, 250, 240, 0.1);
+  --sc-fundo-claro: rgba(255, 250, 240, 0.05);
+  --sc-teal: #c1d3e3;
+  --sc-teal-escuro: #c1d3e3;
+  --sc-teal-claro: #c1d3e3;
+  --sc-dourado: #c1d3e3;
 }
 
 .pf-nav {
@@ -213,7 +213,7 @@
 }
 
 .pf-nav__link--ativo {
-  background: rgba(211, 234, 255, 0.12);
+  background: rgba(193, 211, 227, 0.12);
   color: var(--sc-teal-escuro);
 }
 
@@ -266,7 +266,7 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: rgba(211, 234, 255, 0.12);
+  background: rgba(193, 211, 227, 0.12);
   color: var(--sc-teal-escuro);
 }
 
@@ -301,15 +301,15 @@
 }
 
 .pf-cartao__rodape--pendente {
-  background: rgba(211, 234, 255, 0.08);
-  border-top-color: rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.08);
+  border-top-color: rgba(193, 211, 227, 0.3);
 }
 
 .pf-pendente {
   margin: 0;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .pf-pendente--neutro {
@@ -390,8 +390,8 @@
 .pf-campo--destaque {
   padding: 1rem;
   border-radius: 14px;
-  background: rgba(211, 234, 255, 0.08);
-  border: 1px solid rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.08);
+  border: 1px solid rgba(193, 211, 227, 0.3);
 }
 
 .pf-campo label {
@@ -405,7 +405,7 @@
   width: 100%;
   min-height: 46px;
   padding: 0.65rem 0.9rem;
-  border: 1px solid rgba(255, 250, 238, 0.2);
+  border: 1px solid rgba(255, 250, 240, 0.2);
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.45);
   color: var(--sc-texto);
@@ -416,19 +416,19 @@
 }
 
 .pf-campo input::placeholder {
-  color: rgba(255, 250, 238, 0.45);
+  color: rgba(255, 250, 240, 0.45);
 }
 
 .pf-campo input:hover,
 .pf-campo select:hover {
-  border-color: rgba(255, 250, 238, 0.4);
+  border-color: rgba(255, 250, 240, 0.4);
 }
 
 .pf-campo input:focus,
 .pf-campo select:focus {
   outline: none;
   border-color: var(--sc-teal);
-  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.16);
 }
 
 .pf-campo input[aria-invalid="true"] {
@@ -456,7 +456,7 @@
 }
 
 .pf-campo__dica.pf-nao {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .pf-campo__erro {
@@ -501,7 +501,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2px solid rgba(255, 250, 238, 0.35);
+  border: 2px solid rgba(255, 250, 240, 0.35);
   box-sizing: border-box;
 }
 
@@ -518,7 +518,7 @@
 /* ==================== Botões extras ==================== */
 .pf-btn-perigo {
   background: #b3261e;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .pf-btn-perigo:hover:not(:disabled) {
@@ -543,7 +543,7 @@
   gap: 0.4rem;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255, 250, 238, 0.08);
+  background: rgba(255, 250, 240, 0.08);
   color: var(--sc-suave);
   font-size: 0.78rem;
   font-weight: 700;
@@ -573,9 +573,9 @@
   padding: 1.25rem;
   border-radius: 14px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(211, 234, 255, 0.12), transparent 50%),
-    rgba(255, 250, 238, 0.04);
-  border: 1px solid rgba(211, 234, 255, 0.25);
+    radial-gradient(circle at 100% 0%, rgba(193, 211, 227, 0.12), transparent 50%),
+    rgba(255, 250, 240, 0.04);
+  border: 1px solid rgba(193, 211, 227, 0.25);
 }
 
 .pf-destaque > div {
@@ -595,8 +595,8 @@
   margin: 0;
   padding: 0.7rem 0.9rem;
   border-radius: 12px;
-  background: rgba(211, 234, 255, 0.08);
-  border: 1px solid rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.08);
+  border: 1px solid rgba(193, 211, 227, 0.3);
   color: #e6f2ff;
   font-size: 0.88rem;
 }
@@ -644,7 +644,7 @@
 .pf-qr {
   padding: 0.75rem;
   border-radius: 16px;
-  background: #fffaee;
+  background: #fffaf0;
   border: 1px solid var(--sc-borda);
   box-shadow: 0 8px 24px rgba(0, 35, 74, 0.08);
 }
@@ -688,8 +688,8 @@
   gap: 0.9rem;
   padding: 1.25rem;
   border-radius: 14px;
-  background: rgba(211, 234, 255, 0.08);
-  border: 1px solid rgba(211, 234, 255, 0.3);
+  background: rgba(193, 211, 227, 0.08);
+  border: 1px solid rgba(193, 211, 227, 0.3);
 }
 
 .pf-codigos h3 {
@@ -752,7 +752,7 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.9rem 0;
-  border-top: 1px solid rgba(255, 250, 238, 0.08);
+  border-top: 1px solid rgba(255, 250, 240, 0.08);
 }
 
 .pf-linha:first-child {
@@ -772,7 +772,7 @@
 }
 
 .pf-linha__icone--atual {
-  background: rgba(211, 234, 255, 0.12);
+  background: rgba(193, 211, 227, 0.12);
   color: var(--sc-teal-escuro);
 }
 
@@ -811,7 +811,7 @@
 }
 
 .pf-chip--teal {
-  background: rgba(211, 234, 255, 0.12);
+  background: rgba(193, 211, 227, 0.12);
   color: var(--sc-teal-escuro);
 }
 
@@ -835,7 +835,7 @@
   top: 8px;
   bottom: 8px;
   width: 2px;
-  background: rgba(255, 250, 238, 0.12);
+  background: rgba(255, 250, 240, 0.12);
 }
 
 .pf-linha-tempo__item {

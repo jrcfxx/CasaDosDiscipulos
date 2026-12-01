@@ -16,7 +16,7 @@
   padding: 0 0.35rem;
   border-radius: 999px;
   background: #b3261e;
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -72,7 +72,7 @@
 }
 
 .sa-cartao--aviso {
-  border-left: 4px solid #d3eaff;
+  border-left: 4px solid #c1d3e3;
 }
 
 .sa-cartao--ok {
@@ -162,7 +162,7 @@
   min-height: 42px;
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   background: #353b3b;
   color: var(--sc-texto);
   font: inherit;
@@ -253,7 +253,7 @@
 
 .sa-resultado--bloqueado {
   background: #8c1d18;
-  color: #fffaee;
+  color: #fffaf0;
 }
 
 .sa-num-falha {

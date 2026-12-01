@@ -5,9 +5,9 @@
  */
 .pt {
   color-scheme: dark;
-  --pt-creme: #fffaee;
-  --pt-creme-suave: rgba(255, 250, 238, 0.76);
-  --pt-ouro: #d3eaff;
+  --pt-creme: #fffaf0;
+  --pt-creme-suave: rgba(255, 250, 240, 0.76);
+  --pt-ouro: #c1d3e3;
   --pt-painel: #2f3535;
   --pt-raio: 28px;
   --pt-vao: clamp(8px, 1vw, 14px);
@@ -38,7 +38,7 @@
   padding: clamp(4rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.75rem, 4vw, 2.75rem);
   border-radius: var(--pt-raio);
   background:
-    radial-gradient(ellipse 55% 70% at 100% 0%, rgba(211, 234, 255, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 70% at 100% 0%, rgba(193, 211, 227, 0.13), transparent 70%),
     radial-gradient(ellipse 60% 80% at 0% 100%, rgba(193, 211, 228, 0.24), transparent 70%),
     linear-gradient(160deg, #2a2f2f 0%, #2f3535 65%);
 }
@@ -208,7 +208,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 250, 238, 0.7);
+  border: 1.5px solid rgba(255, 250, 240, 0.7);
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);

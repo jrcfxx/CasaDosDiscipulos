@@ -42,7 +42,7 @@
 .cl-localizador {
   min-height: 0;
   background:
-    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(211, 234, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(193, 211, 227, 0.12), transparent 70%),
     radial-gradient(ellipse 60% 70% at 0% 100%, rgba(193, 211, 228, 0.24), transparent 70%),
     linear-gradient(160deg, #2a2f2f 0%, #2f3535 60%);
 }
@@ -76,7 +76,7 @@
   height: 64px;
   padding: 0 1.5rem 0 3.6rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 250, 238, 0.22);
+  border: 1.5px solid rgba(255, 250, 240, 0.22);
   background: rgba(0, 0, 0, 0.45);
   color: var(--hm-creme);
   font-family: var(--hm-texto);
@@ -86,14 +86,14 @@
 }
 
 .cl-busca input::placeholder {
-  color: rgba(255, 250, 238, 0.55);
+  color: rgba(255, 250, 240, 0.55);
 }
 
 .cl-busca input:focus {
   outline: none;
   border-color: var(--hm-ouro);
   background: rgba(0, 0, 0, 0.65);
-  box-shadow: 0 0 0 4px rgba(211, 234, 255, 0.18);
+  box-shadow: 0 0 0 4px rgba(193, 211, 227, 0.18);
 }
 
 .cl-filtro {
@@ -117,7 +117,7 @@
   min-height: 40px;
   padding: 0 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 250, 238, 0.25);
+  border: 1px solid rgba(255, 250, 240, 0.25);
   background: transparent;
   color: var(--hm-creme);
   font-family: var(--hm-texto);
@@ -128,8 +128,8 @@
 }
 
 .cl-chip:hover {
-  border-color: rgba(255, 250, 238, 0.6);
-  background: rgba(255, 250, 238, 0.06);
+  border-color: rgba(255, 250, 240, 0.6);
+  background: rgba(255, 250, 240, 0.06);
 }
 
 .cl-chip[aria-pressed="true"] {
@@ -233,7 +233,7 @@
 
 .cl-cartao:hover {
   transform: translateY(-3px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(211, 234, 255, 0.25);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(193, 211, 227, 0.25);
 }
 
 .cl-cartao__foto {
@@ -287,7 +287,7 @@
   right: 0.9rem;
   background: rgba(10, 12, 12, 0.75);
   color: var(--hm-creme);
-  box-shadow: inset 0 0 0 1px rgba(255, 250, 238, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 240, 0.35);
   backdrop-filter: blur(6px);
 }
 
@@ -317,7 +317,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  border-top: 1px solid rgba(255, 250, 238, 0.12);
+  border-top: 1px solid rgba(255, 250, 240, 0.12);
 }
 
 .cl-cartao__dados li {
@@ -405,7 +405,7 @@
   font-family: var(--hm-display);
   font-size: 2.4rem;
   line-height: 1;
-  color: #00346d;
+  color: #00326c;
 }
 
 .cl-passos p {

@@ -24,7 +24,7 @@
   display: inline-block;
   background: none;
   border: none;
-  color: #d3eaff;
+  color: #c1d3e3;
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
@@ -34,7 +34,7 @@
 }
 
 .fala-ai-admin-back:hover {
-  color: #d3eaff;
+  color: #c1d3e3;
 }
 
 .fala-ai-admin-title {
@@ -46,7 +46,7 @@
 .fala-ai-admin-subtitle {
   margin: 0;
   font-size: 0.9rem;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .fala-ai-admin-form {
@@ -81,9 +81,9 @@
 .fala-ai-admin-field textarea {
   padding: 0.75rem 1rem;
   background: rgba(12, 15, 16, 0.05);
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 10px;
-  color: #fffaee;
+  color: #fffaf0;
   font-size: 0.95rem;
   font-family: inherit;
   color-scheme: dark;
@@ -91,14 +91,14 @@
 
 .fala-ai-admin-field input::placeholder,
 .fala-ai-admin-field textarea::placeholder {
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
 }
 
 .fala-ai-admin-field input:focus,
 .fala-ai-admin-field select:focus,
 .fala-ai-admin-field textarea:focus {
   outline: none;
-  border-color: #d3eaff;
+  border-color: #c1d3e3;
 }
 
 .fala-ai-admin-field select {
@@ -112,7 +112,7 @@
 
 .fala-ai-admin-field select option:checked,
 .fala-ai-admin-field select option:hover {
-  background-color: #d3eaff;
+  background-color: #c1d3e3;
   color: #1d2226;
 }
 
@@ -123,9 +123,9 @@
 
 .fala-ai-admin-btn-upload {
   padding: 0.6rem 1rem;
-  background: rgba(211, 234, 255, 0.18);
-  border: 1px dashed #d3eaff;
-  color: #d3eaff;
+  background: rgba(193, 211, 227, 0.18);
+  border: 1px dashed #c1d3e3;
+  color: #c1d3e3;
   font-size: 0.9rem;
   border-radius: 10px;
   cursor: pointer;
@@ -134,7 +134,7 @@
 }
 
 .fala-ai-admin-btn-upload:hover:not(:disabled) {
-  background: rgba(211, 234, 255, 0.18);
+  background: rgba(193, 211, 227, 0.18);
 }
 
 .fala-ai-admin-btn-upload:disabled {
@@ -180,8 +180,8 @@
   display: inline-block;
   padding: 0.65rem 1.25rem;
   background: transparent;
-  border: 1px solid rgba(255, 250, 238, 0.14);
-  color: rgba(255, 250, 238, 0.64);
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  color: rgba(255, 250, 240, 0.64);
   font-size: 0.95rem;
   font-weight: 500;
   border-radius: 10px;
@@ -190,13 +190,13 @@
 }
 
 .fala-ai-admin-btn-cancel:hover {
-  color: #fffaee;
-  border-color: rgba(255, 250, 238, 0.14);
+  color: #fffaf0;
+  border-color: rgba(255, 250, 240, 0.14);
 }
 
 .fala-ai-admin-btn-submit {
   padding: 0.65rem 1.5rem;
-  background: #d3eaff;
+  background: #c1d3e3;
   border: none;
   color: #1d2226;
   font-size: 0.95rem;
@@ -207,7 +207,7 @@
 }
 
 .fala-ai-admin-btn-submit:hover:not(:disabled) {
-  background: #d3eaff;
+  background: #c1d3e3;
 }
 
 .fala-ai-admin-btn-submit:disabled {
@@ -218,7 +218,7 @@
 .fala-ai-admin-field-hint {
   margin: 0.4rem 0 0;
   font-size: 0.8rem;
-  color: rgba(255, 250, 238, 0.64);
+  color: rgba(255, 250, 240, 0.64);
   font-family: var(--font-primary, inherit);
 }
 
