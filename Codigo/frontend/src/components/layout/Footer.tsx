@@ -23,7 +23,6 @@ const Footer: React.FC = () => {
           <p className="footer-text">Domingo – Culto 18h30</p>
           <p className="footer-text">Terça-feira – Células 20h</p>
           <p className="footer-text">Sexta-feira – Sala de Oração 20h</p>
-          <p className="footer-text">1ª sexta-feira do mês – Café com Bíblia (presencial)</p>
         </div>
 
         <div className="footer-contribua">

@@ -280,7 +280,7 @@
   margin: 1.5rem 0 0.5rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid rgba(255, 250, 238, 0.18);
 }
 
@@ -611,14 +611,6 @@
 
 /* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
-  .hm-agenda {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hm-agenda li:nth-child(3) {
-    border-left: 0;
-  }
-
   .hm-campanha {
     grid-template-columns: 1fr;
   }

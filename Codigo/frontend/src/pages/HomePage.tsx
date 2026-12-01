@@ -23,7 +23,6 @@ const PROGRAMACAO = [
   { dia: "Domingo", hora: "18h30", atividade: "Culto de celebração" },
   { dia: "Terça-feira", hora: "20h", atividade: "Células" },
   { dia: "Sexta-feira", hora: "20h", atividade: "Sala de Oração" },
-  { dia: "1ª sexta-feira do mês", hora: "Mensal", atividade: "Café com Bíblia · presencial" },
 ];
 
 /**
