@@ -5,16 +5,16 @@
  */
 .pt {
   color-scheme: dark;
-  --pt-creme: #f3ede2;
-  --pt-creme-suave: rgba(243, 237, 226, 0.76);
-  --pt-ouro: #e4c88f;
-  --pt-painel: #0c0f10;
+  --pt-creme: #fffaee;
+  --pt-creme-suave: rgba(255, 250, 238, 0.76);
+  --pt-ouro: #d3eaff;
+  --pt-painel: #2f3535;
   --pt-raio: 28px;
   --pt-vao: clamp(8px, 1vw, 14px);
   --pt-display: "Anton", "Impact", "Arial Narrow", sans-serif;
 
   min-height: 100vh;
-  background: #000;
+  background: #2a2f2f;
   color: var(--pt-creme);
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
 }
@@ -38,9 +38,9 @@
   padding: clamp(4rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.75rem, 4vw, 2.75rem);
   border-radius: var(--pt-raio);
   background:
-    radial-gradient(ellipse 55% 70% at 100% 0%, rgba(228, 200, 143, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 70% at 100% 0%, rgba(211, 234, 255, 0.13), transparent 70%),
     radial-gradient(ellipse 60% 80% at 0% 100%, rgba(122, 170, 172, 0.24), transparent 70%),
-    linear-gradient(160deg, #131b1c 0%, #0a0c0c 65%);
+    linear-gradient(160deg, #131b1c 0%, #2f3535 65%);
 }
 
 .pt-abertura--sem-foto {
@@ -208,7 +208,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1.5px solid rgba(243, 237, 226, 0.7);
+  border: 1.5px solid rgba(255, 250, 238, 0.7);
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);

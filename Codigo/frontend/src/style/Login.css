@@ -5,11 +5,11 @@
 
 .login-container {
   color-scheme: dark;
-  --ent-creme: #f3ede2;
-  --ent-creme-suave: rgba(243, 237, 226, 0.75);
-  --ent-ouro: #e4c88f;
-  --ent-ouro-claro: #eed9ad;
-  --ent-painel: #0c0f10;
+  --ent-creme: #fffaee;
+  --ent-creme-suave: rgba(255, 250, 238, 0.75);
+  --ent-ouro: #d3eaff;
+  --ent-ouro-claro: #e6f2ff;
+  --ent-painel: #2f3535;
   --ent-vao: clamp(8px, 1vw, 14px);
 
   display: grid;
@@ -18,7 +18,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: var(--ent-vao);
-  background: #000;
+  background: #2a2f2f;
   color: var(--ent-creme);
   font-family: var(--font-primary, "Montserrat", "Segoe UI", sans-serif);
 }
@@ -99,9 +99,9 @@
   padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
   border-radius: 28px;
   background:
-    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(228, 200, 143, 0.1), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(211, 234, 255, 0.1), transparent 70%),
     radial-gradient(ellipse 70% 60% at 0% 100%, rgba(122, 170, 172, 0.18), transparent 70%),
-    linear-gradient(160deg, #121718 0%, #0a0c0c 70%);
+    linear-gradient(160deg, #2f3535 0%, #2f3535 70%);
 }
 
 .login-logo {
@@ -111,8 +111,8 @@
   width: 64px;
   height: 64px;
   border-radius: 999px;
-  background: #000;
-  border: 1px solid rgba(228, 200, 143, 0.4);
+  background: #2a2f2f;
+  border: 1px solid rgba(211, 234, 255, 0.4);
   text-decoration: none;
   transition: transform 0.2s;
 }
@@ -177,8 +177,8 @@
 }
 
 .login-aviso {
-  background: rgba(228, 200, 143, 0.1);
-  border: 1px solid rgba(228, 200, 143, 0.35);
+  background: rgba(211, 234, 255, 0.1);
+  border: 1px solid rgba(211, 234, 255, 0.35);
   color: var(--ent-creme);
 }
 
@@ -206,7 +206,7 @@
   width: 100%;
   height: 54px;
   padding: 0 1.1rem;
-  border: 1.5px solid rgba(243, 237, 226, 0.2);
+  border: 1.5px solid rgba(255, 250, 238, 0.2);
   border-radius: 14px;
   background: rgba(0, 0, 0, 0.45);
   color: var(--ent-creme);
@@ -217,17 +217,17 @@
 }
 
 .login-form input::placeholder {
-  color: rgba(243, 237, 226, 0.45);
+  color: rgba(255, 250, 238, 0.45);
 }
 
 .login-form input:hover:not(:disabled) {
-  border-color: rgba(243, 237, 226, 0.4);
+  border-color: rgba(255, 250, 238, 0.4);
 }
 
 .login-form input:focus {
   border-color: var(--ent-ouro);
   background: rgba(0, 0, 0, 0.65);
-  box-shadow: 0 0 0 4px rgba(228, 200, 143, 0.16);
+  box-shadow: 0 0 0 4px rgba(211, 234, 255, 0.16);
 }
 
 .login-form input:disabled {
@@ -247,7 +247,7 @@
 }
 
 .login-form .campo-senha__alternar:hover:not(:disabled) {
-  background: rgba(228, 200, 143, 0.1);
+  background: rgba(211, 234, 255, 0.1);
 }
 
 .login-form button[type="submit"] {
@@ -336,7 +336,7 @@
   display: inline-flex;
   justify-content: center;
   width: 1.1em;
-  color: rgba(243, 237, 226, 0.45);
+  color: rgba(255, 250, 238, 0.45);
 }
 
 .regras-senha li.ok {
@@ -398,7 +398,7 @@
   align-items: center;
   min-height: 42px;
   padding: 0 1.25rem;
-  border: 1px solid rgba(243, 237, 226, 0.3);
+  border: 1px solid rgba(255, 250, 238, 0.3);
   border-radius: 999px;
   background: none;
   color: var(--ent-creme);

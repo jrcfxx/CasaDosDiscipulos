@@ -16,7 +16,7 @@
 }
 
 .confirm-modal {
-  background: #0f1314;
+  background: #353b3b;
   border-radius: 14px;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
   padding: 1.5rem 1.75rem;
@@ -40,14 +40,14 @@
   margin: 0 0 0.75rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #f3ede2;
+  color: #fffaee;
 }
 
 .confirm-modal-message {
   margin: 0 0 1.5rem;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: rgba(243, 237, 226, 0.84);
+  color: rgba(255, 250, 238, 0.84);
   white-space: pre-line;
 }
 
@@ -69,21 +69,21 @@
 }
 
 .confirm-modal-btn-cancel {
-  background: #151a1b;
-  color: rgba(243, 237, 226, 0.84);
+  background: #3d4545;
+  color: rgba(255, 250, 238, 0.84);
 }
 .confirm-modal-btn-cancel:hover {
-  background: rgba(243, 237, 226, 0.16);
+  background: rgba(255, 250, 238, 0.16);
 }
 
 .confirm-modal-btn-confirm {
   color: #ffffff;
 }
 .confirm-modal-btn-default {
-  background: #e4c88f;
+  background: #d3eaff;
 }
 .confirm-modal-btn-default:hover {
-  background: #e4c88f;
+  background: #d3eaff;
 }
 .confirm-modal-btn-danger {
   background: var(--color-error-700, #96281f);

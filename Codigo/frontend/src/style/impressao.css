@@ -14,7 +14,7 @@
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    background: var(--color-bg, #020202) !important;
+    background: var(--color-bg, #2f3535) !important;
   }
 
   /* Cabeçalho, rodapé, acessibilidade, avisos e "pular para o conteúdo" */

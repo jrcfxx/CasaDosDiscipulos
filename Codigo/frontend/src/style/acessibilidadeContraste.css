@@ -11,7 +11,7 @@
  */
 :root {
   --teal-acessivel: #027a8f;
-  --teal-texto-escuro: #e4c88f;
+  --teal-texto-escuro: #d3eaff;
   --teal-texto-claro: #00626f;
 }
 
@@ -38,9 +38,9 @@ body .staff-org__pessoas {
 
 /* Ranking (tema escuro): pontos em creme suave e botão "Dar pontos" em dourado */
 body .rank-info .rank-points {
-  color: rgba(243, 237, 226, 0.72);
+  color: rgba(255, 250, 238, 0.72);
 }
 
 body .ranking-btn-dar-pontos {
-  color: #e4c88f;
+  color: #d3eaff;
 }

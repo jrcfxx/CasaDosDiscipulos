@@ -34,7 +34,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(122, 170, 172, 0.45) 25%, rgba(228, 200, 143, 0.55) 75%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(122, 170, 172, 0.45) 25%, rgba(211, 234, 255, 0.55) 75%, transparent);
 }
 
 /* Marca: símbolo + nome */
@@ -47,7 +47,7 @@
 }
 
 .header-home__marca:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 4px;
   border-radius: 999px;
 }
@@ -55,9 +55,9 @@
 .header-home .header-home__logo {
   width: 46px;
   height: 46px;
-  background: #020202;
-  border: 1px solid rgba(228, 200, 143, 0.4);
-  box-shadow: 0 0 0 3px rgba(228, 200, 143, 0.12);
+  background: #2f3535;
+  border: 1px solid rgba(211, 234, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.12);
 }
 
 .header-home .header-home__logo img {
@@ -76,7 +76,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .header-home__nome span:last-child {
@@ -116,7 +116,7 @@
 .header-home__link:focus-visible,
 .header-home__btn-login:focus-visible,
 .header-home__menu:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 2px;
 }
 
@@ -124,15 +124,15 @@
   min-height: 42px;
   padding: 0 1.4rem;
   border-radius: 999px;
-  background: #e4c88f;
+  background: #d3eaff;
   color: #161616;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(228, 200, 143, 0.25);
+  box-shadow: 0 8px 22px rgba(211, 234, 255, 0.25);
   transition: transform 0.2s, background 0.2s;
 }
 
 .header-home__btn-login:hover {
-  background: #eed9ad;
+  background: #e6f2ff;
   transform: translateY(-1px);
 }
 
@@ -157,7 +157,7 @@
 
   .header-home__link--ativo {
     background: transparent;
-    box-shadow: inset 3px 0 0 #e4c88f;
+    box-shadow: inset 3px 0 0 #d3eaff;
     padding-left: 0.85rem;
   }
 }

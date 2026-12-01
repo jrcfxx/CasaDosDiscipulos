@@ -42,7 +42,7 @@
   padding: 1.35rem 1.5rem;
   border-radius: 16px;
   border: 1px solid var(--sc-borda);
-  background: #0f1314;
+  background: #353b3b;
   color: var(--sc-texto);
   min-width: 0;
 }
@@ -72,7 +72,7 @@
 }
 
 .sa-cartao--aviso {
-  border-left: 4px solid #e4c88f;
+  border-left: 4px solid #d3eaff;
 }
 
 .sa-cartao--ok {
@@ -162,8 +162,8 @@
   min-height: 42px;
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid rgba(243, 237, 226, 0.14);
-  background: #0f1314;
+  border: 1px solid rgba(255, 250, 238, 0.14);
+  background: #353b3b;
   color: var(--sc-texto);
   font: inherit;
   font-size: 0.92rem;
@@ -205,7 +205,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--sc-suave);
-  background: #151a1b;
+  background: #3d4545;
 }
 
 .sa-tabela code {

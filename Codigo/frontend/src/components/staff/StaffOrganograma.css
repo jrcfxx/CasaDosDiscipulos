@@ -1,11 +1,11 @@
 /* Organograma da Casa — linguagem escura da Casa: creme, dourado champanhe e painéis escuros */
 
 .staff-org {
-  --staff-teal: #e4c88f;
+  --staff-teal: #d3eaff;
   --staff-teal-escuro: #2a2419;
-  --staff-cartao: #101415;
-  --staff-borda: rgba(228, 200, 143, 0.28);
-  --staff-texto: #f3ede2;
+  --staff-cartao: #2f3535;
+  --staff-borda: rgba(211, 234, 255, 0.28);
+  --staff-texto: #fffaee;
   --staff-suave: var(--n-400);
   font-family: var(--font-primary, "Montserrat", sans-serif);
   color: var(--staff-texto);

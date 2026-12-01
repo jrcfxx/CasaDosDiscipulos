@@ -161,7 +161,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
           align-items: center;
           gap: 0.5rem;
           padding: 0.5rem;
-          background: #0f1314;
+          background: #353b3b;
           border-radius: 6px;
         }
 
@@ -175,7 +175,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
 
         .opcao-text {
           flex: 1;
-          color: #e4c88f;
+          color: #d3eaff;
           font-size: 0.95rem;
           word-break: break-word;
         }
@@ -205,20 +205,20 @@ const SelectField: React.FC<SelectFieldProps> = ({
         .opcao-input {
           flex: 1;
           padding: 0.65rem;
-          border: 1px solid rgba(228, 200, 143, 0.35);
+          border: 1px solid rgba(211, 234, 255, 0.35);
           border-radius: 8px;
           font-size: 0.95rem;
         }
 
         .opcao-input:focus {
           outline: none;
-          border-color: #e4c88f;
-          box-shadow: 0 0 0 3px rgba(228, 200, 143, 0.1);
+          border-color: #d3eaff;
+          box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.1);
         }
 
         .btn-add-opcao {
           padding: 0.65rem 1.25rem;
-          background: #e4c88f;
+          background: #d3eaff;
           color: #15130f;
           border: none;
           border-radius: 8px;
@@ -230,11 +230,11 @@ const SelectField: React.FC<SelectFieldProps> = ({
         }
 
         .btn-add-opcao:hover:not(:disabled) {
-          background: #e4c88f;
+          background: #d3eaff;
         }
 
         .btn-add-opcao:disabled {
-          background: rgba(228, 200, 143, 0.13);
+          background: rgba(211, 234, 255, 0.13);
           cursor: not-allowed;
           opacity: 0.6;
         }

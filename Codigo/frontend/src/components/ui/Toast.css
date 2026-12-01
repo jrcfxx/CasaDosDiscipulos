@@ -24,9 +24,9 @@
 }
 
 .toast-toast-success {
-  background: #151a1b;
-  color: #f3ede2;
-  border-left: 4px solid #e4c88f;
+  background: #3d4545;
+  color: #fffaee;
+  border-left: 4px solid #d3eaff;
 }
 
 .toast-toast-error {
@@ -38,7 +38,7 @@
 .toast-toast-info {
   background: var(--n-800);
   color: white;
-  border-left: 4px solid #e4c88f;
+  border-left: 4px solid #d3eaff;
 }
 
 @media (max-width: 768px) {

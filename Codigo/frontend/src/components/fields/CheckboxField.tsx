@@ -170,22 +170,22 @@ const CheckboxField: React.FC<SelectFieldProps> = ({
 
         .alternativa-label {
           font-weight: 600;
-          color: #e4c88f;
+          color: #d3eaff;
           font-size: 0.95rem;
         }
 
         .alternativa-input {
           flex: 1;
           padding: 0.65rem;
-          border: 1px solid rgba(228, 200, 143, 0.35);
+          border: 1px solid rgba(211, 234, 255, 0.35);
           border-radius: 8px;
           font-size: 0.95rem;
         }
 
         .alternativa-input:focus {
           outline: none;
-          border-color: #e4c88f;
-          box-shadow: 0 0 0 3px rgba(228, 200, 143, 0.1);
+          border-color: #d3eaff;
+          box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.1);
         }
 
         .btn-remove-alternativa {
@@ -205,14 +205,14 @@ const CheckboxField: React.FC<SelectFieldProps> = ({
         }
 
         .btn-remove-alternativa:disabled {
-          background: rgba(243, 237, 226, 0.16);
+          background: rgba(255, 250, 238, 0.16);
           cursor: not-allowed;
           opacity: 0.5;
         }
 
         .btn-add-alternativa {
           padding: 0.75rem 1.25rem;
-          background: #e4c88f;
+          background: #d3eaff;
           color: #15130f;
           border: none;
           border-radius: 8px;
@@ -224,13 +224,13 @@ const CheckboxField: React.FC<SelectFieldProps> = ({
         }
 
         .btn-add-alternativa:hover:not(:disabled) {
-          background: #e4c88f;
+          background: #d3eaff;
           transform: translateY(-2px);
-          box-shadow: 0 4px 8px rgba(228, 200, 143, 0.2);
+          box-shadow: 0 4px 8px rgba(211, 234, 255, 0.2);
         }
 
         .btn-add-alternativa:disabled {
-          background: rgba(228, 200, 143, 0.13);
+          background: rgba(211, 234, 255, 0.13);
           cursor: not-allowed;
         }
       `}</style>

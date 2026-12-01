@@ -42,9 +42,9 @@
 .cl-localizador {
   min-height: 0;
   background:
-    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(228, 200, 143, 0.12), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(211, 234, 255, 0.12), transparent 70%),
     radial-gradient(ellipse 60% 70% at 0% 100%, rgba(122, 170, 172, 0.24), transparent 70%),
-    linear-gradient(160deg, #121b1c 0%, #0a0c0c 60%);
+    linear-gradient(160deg, #121b1c 0%, #2f3535 60%);
 }
 
 .cl-localizador__conteudo {
@@ -76,7 +76,7 @@
   height: 64px;
   padding: 0 1.5rem 0 3.6rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(243, 237, 226, 0.22);
+  border: 1.5px solid rgba(255, 250, 238, 0.22);
   background: rgba(0, 0, 0, 0.45);
   color: var(--hm-creme);
   font-family: var(--hm-texto);
@@ -86,14 +86,14 @@
 }
 
 .cl-busca input::placeholder {
-  color: rgba(243, 237, 226, 0.55);
+  color: rgba(255, 250, 238, 0.55);
 }
 
 .cl-busca input:focus {
   outline: none;
   border-color: var(--hm-ouro);
   background: rgba(0, 0, 0, 0.65);
-  box-shadow: 0 0 0 4px rgba(228, 200, 143, 0.18);
+  box-shadow: 0 0 0 4px rgba(211, 234, 255, 0.18);
 }
 
 .cl-filtro {
@@ -117,7 +117,7 @@
   min-height: 40px;
   padding: 0 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgba(243, 237, 226, 0.25);
+  border: 1px solid rgba(255, 250, 238, 0.25);
   background: transparent;
   color: var(--hm-creme);
   font-family: var(--hm-texto);
@@ -128,8 +128,8 @@
 }
 
 .cl-chip:hover {
-  border-color: rgba(243, 237, 226, 0.6);
-  background: rgba(243, 237, 226, 0.06);
+  border-color: rgba(255, 250, 238, 0.6);
+  background: rgba(255, 250, 238, 0.06);
 }
 
 .cl-chip[aria-pressed="true"] {
@@ -233,7 +233,7 @@
 
 .cl-cartao:hover {
   transform: translateY(-3px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(228, 200, 143, 0.25);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(211, 234, 255, 0.25);
 }
 
 .cl-cartao__foto {
@@ -287,7 +287,7 @@
   right: 0.9rem;
   background: rgba(10, 12, 12, 0.75);
   color: var(--hm-creme);
-  box-shadow: inset 0 0 0 1px rgba(243, 237, 226, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 238, 0.35);
   backdrop-filter: blur(6px);
 }
 
@@ -317,7 +317,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  border-top: 1px solid rgba(243, 237, 226, 0.12);
+  border-top: 1px solid rgba(255, 250, 238, 0.12);
 }
 
 .cl-cartao__dados li {
@@ -356,7 +356,7 @@
 .cl-esqueleto {
   display: block;
   min-height: 360px;
-  background: linear-gradient(100deg, #0c0f10 30%, #161b1c 50%, #0c0f10 70%);
+  background: linear-gradient(100deg, #2f3535 30%, #161b1c 50%, #2f3535 70%);
   background-size: 300% 100%;
   animation: cl-brilho 1.4s linear infinite;
 }

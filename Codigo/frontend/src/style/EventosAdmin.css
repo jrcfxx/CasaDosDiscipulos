@@ -4,12 +4,12 @@
  */
 
 .eventos-admin {
-  --ev-teal: #e4c88f;
-  --ev-teal-claro: #e4c88f;
-  --ev-dourado: #e4c88f;
-  --ev-texto: #f3ede2;
-  --ev-texto-suave: rgba(243, 237, 226, 0.66);
-  --ev-superficie: #0c0f10;
+  --ev-teal: #d3eaff;
+  --ev-teal-claro: #d3eaff;
+  --ev-dourado: #d3eaff;
+  --ev-texto: #fffaee;
+  --ev-texto-suave: rgba(255, 250, 238, 0.66);
+  --ev-superficie: #2f3535;
   --ev-borda: rgba(255, 255, 255, 0.08);
   padding: 2rem 1.5rem;
   min-height: calc(100vh - 200px);
@@ -113,18 +113,18 @@
 }
 
 .ev-btn--primario:hover:not(:disabled) {
-  background: #e4c88f;
+  background: #d3eaff;
   transform: translateY(-1px);
 }
 
 .ev-btn--fantasma {
   background: transparent;
   color: var(--ev-texto);
-  border-color: rgba(243, 237, 226, 0.14);
+  border-color: rgba(255, 250, 238, 0.14);
 }
 
 .ev-btn--fantasma:hover:not(:disabled) {
-  border-color: rgba(243, 237, 226, 0.14);
+  border-color: rgba(255, 250, 238, 0.14);
 }
 
 .ev-btn--suave {
@@ -137,8 +137,8 @@
 }
 
 .ev-btn--suave:hover {
-  background: rgba(228, 200, 143, 0.12);
-  border-color: rgba(228, 200, 143, 0.45);
+  background: rgba(211, 234, 255, 0.12);
+  border-color: rgba(211, 234, 255, 0.45);
 }
 
 .ev-btn--icone {
@@ -180,7 +180,7 @@
 }
 
 .ev-card:hover {
-  border-color: rgba(228, 200, 143, 0.45);
+  border-color: rgba(211, 234, 255, 0.45);
 }
 
 .ev-card--arrastando {
@@ -228,7 +228,7 @@
   gap: 0.2rem;
   padding: 0.3rem 0.55rem 0.3rem 0.35rem;
   border-radius: 999px;
-  border: 1px solid rgba(243, 237, 226, 0.14);
+  border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(2, 2, 2, 0.7);
   backdrop-filter: blur(6px);
   color: var(--ev-texto);
@@ -258,11 +258,11 @@
   letter-spacing: 0.02em;
   background: rgba(2, 2, 2, 0.7);
   color: var(--ev-texto-suave);
-  border: 1px solid rgba(243, 237, 226, 0.14);
+  border: 1px solid rgba(255, 250, 238, 0.14);
 }
 
 .ev-card__status--ativo {
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
   border-color: transparent;
 }
@@ -318,7 +318,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 3.5rem 1rem;
-  border: 1px dashed rgba(243, 237, 226, 0.14);
+  border: 1px dashed rgba(255, 250, 238, 0.14);
   border-radius: 14px;
   color: var(--ev-texto-suave);
   text-align: center;
@@ -330,11 +330,11 @@
 
 /* ==================== Modal de criar/editar (no fim do <body>, por cima de tudo) ==================== */
 .ev-modal-fundo {
-  --ev-teal: #e4c88f;
-  --ev-teal-claro: #e4c88f;
-  --ev-dourado: #e4c88f;
-  --ev-texto: #f3ede2;
-  --ev-texto-suave: rgba(243, 237, 226, 0.66);
+  --ev-teal: #d3eaff;
+  --ev-teal-claro: #d3eaff;
+  --ev-dourado: #d3eaff;
+  --ev-texto: #fffaee;
+  --ev-texto-suave: rgba(255, 250, 238, 0.66);
   --ev-borda: rgba(255, 255, 255, 0.1);
   position: fixed;
   inset: 0;
@@ -353,7 +353,7 @@
   width: min(880px, 100%);
   max-height: calc(100dvh - 2.5rem);
   overflow-y: auto;
-  background: linear-gradient(165deg, #1c2122 0%, #0f1416 100%);
+  background: linear-gradient(165deg, #434b4b 0%, #2f3535 100%);
   border: 1px solid var(--ev-borda);
   border-top: 3px solid var(--ev-teal);
   border-radius: 18px;
@@ -451,7 +451,7 @@
 
 .ev-obrigatorio {
   color: var(--ev-dourado);
-  background: rgba(228, 200, 143, 0.1);
+  background: rgba(211, 234, 255, 0.1);
 }
 
 .ev-campo__dica,
@@ -475,8 +475,8 @@
   box-sizing: border-box;
   padding: 0.7rem 0.85rem;
   border-radius: 10px;
-  border: 1px solid rgba(243, 237, 226, 0.14);
-  background: rgba(243, 237, 226, 0.1);
+  border: 1px solid rgba(255, 250, 238, 0.14);
+  background: rgba(255, 250, 238, 0.1);
   color: var(--ev-texto);
   font-family: inherit;
   font-size: 0.92rem;
@@ -490,7 +490,7 @@
 .ev-input:focus {
   outline: none;
   border-color: var(--ev-teal-claro);
-  box-shadow: 0 0 0 3px rgba(228, 200, 143, 0.18);
+  box-shadow: 0 0 0 3px rgba(211, 234, 255, 0.18);
 }
 
 .ev-input--area {
@@ -511,15 +511,15 @@
   position: relative;
   aspect-ratio: 16 / 9;
   border-radius: 12px;
-  border: 1.5px dashed rgba(228, 200, 143, 0.45);
-  background: rgba(228, 200, 143, 0.08);
+  border: 1.5px dashed rgba(211, 234, 255, 0.45);
+  background: rgba(211, 234, 255, 0.08);
   overflow: hidden;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .ev-imagem--sobre {
   border-color: var(--ev-dourado);
-  background: rgba(228, 200, 143, 0.08);
+  background: rgba(211, 234, 255, 0.08);
 }
 
 .ev-imagem--erro {
@@ -580,7 +580,7 @@
   gap: 0.35rem;
   padding: 0.45rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid rgba(243, 237, 226, 0.14);
+  border: 1px solid rgba(255, 250, 238, 0.14);
   background: rgba(2, 2, 2, 0.72);
   backdrop-filter: blur(6px);
   color: #ffffff;
@@ -629,7 +629,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #0f1314;
+  background: #353b3b;
   transition: transform 0.18s;
 }
 
@@ -726,7 +726,7 @@
     bottom: -1.1rem;
     margin: 1.1rem -1.1rem -1.1rem;
     padding: 0.9rem 1.1rem;
-    background: #0f1416;
+    background: #2f3535;
   }
 
   .ev-modal__rodape .ev-btn {

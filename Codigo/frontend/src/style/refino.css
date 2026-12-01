@@ -19,8 +19,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   /* Brilho teal muito sutil no topo das páginas escuras (elemento de apoio da marca) */
-  background: radial-gradient(1100px 480px at 50% -12%, rgba(228, 200, 143, 0.09), transparent 62%),
-    #020202;
+  background: radial-gradient(1100px 480px at 50% -12%, rgba(211, 234, 255, 0.09), transparent 62%),
+    #2f3535;
   background-attachment: fixed;
 }
 
@@ -36,7 +36,7 @@ body {
 
 /* Ícone no cabeçalho dos modais (usuário, nível, ministério, célula): teal da marca */
 body:not(#_) .cd-modal-icon{
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 /* Botões só com ícone (remover alternativa/campo, fechar): centraliza */
@@ -55,7 +55,7 @@ body:not(#_) .ranking-mensagem-motivacional {
 
 body:not(#_) .ranking-mensagem-motivacional .icone {
   margin-top: 0.1em;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 /* Estado do módulo na lista: concluído (teal) e bloqueado (cinza) */
@@ -63,12 +63,12 @@ body:not(#_) .ranking-mensagem-motivacional .icone {
 /* Ícones das seções do Fala Aí e do aviso de notificações vazias */
 body:not(#_) .fala-ai-section__icone {
   display: inline-flex;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 body:not(#_) .notif-empty-icon {
   display: inline-flex;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 /* Os campos de senha já têm o próprio botão de mostrar/ocultar: esconde o "olho" que o Edge
@@ -79,7 +79,7 @@ input::-ms-clear {
 }
 
 ::selection {
-  background: rgba(228, 200, 143, 0.18);
+  background: rgba(211, 234, 255, 0.18);
   color: inherit;
 }
 
@@ -93,7 +93,7 @@ body:not(#_) :is(
   summary,
   [tabindex]
 ):focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 2px;
 }
 
@@ -132,7 +132,7 @@ body:not(#_) :is(
   letter-spacing: 0.005em;
   line-height: 1;
   text-transform: uppercase;
-  color: #f3ede2;
+  color: #fffaee;
 }
 
 /* Filete sob o título em dourado champanhe */
@@ -140,7 +140,7 @@ body:not(#_) :is(.page-title, .gerir-title)::after {
   width: 56px;
   height: 3px;
   border-radius: 999px;
-  background: #e4c88f;
+  background: #d3eaff;
 }
 
 /* ==================== Botões ==================== */
@@ -153,9 +153,9 @@ body:not(#_) :is(
   .notif-modal-btn-primary,
   .staff-btn--primario
 ) {
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
-  border: 1px solid #e4c88f;
+  border: 1px solid #d3eaff;
   border-radius: 999px;
   font-family: var(--font-primary);
   font-weight: var(--font-weight-semibold);
@@ -173,8 +173,8 @@ body:not(#_) :is(
   .notif-modal-btn-primary,
   .staff-btn--primario
 ):hover:not(:disabled) {
-  background: #eed9ad;
-  border-color: #eed9ad;
+  background: #e6f2ff;
+  border-color: #e6f2ff;
 }
 
 /* Ação secundária: contorno que se adapta ao fundo (claro ou escuro) */
@@ -241,9 +241,9 @@ body:not(#_) :is(
 }
 
 body:not(#_) :is(.badge-active, .status-badge.status-publicada) {
-  background: #151a1b;
-  color: #e4c88f;
-  border-color: rgba(228, 200, 143, 0.35);
+  background: #3d4545;
+  color: #d3eaff;
+  border-color: rgba(211, 234, 255, 0.35);
 }
 
 body:not(#_) :is(
@@ -251,15 +251,15 @@ body:not(#_) :is(
   .badge-inativo,
   .status-badge.status-concluida
 ) {
-  background: #151a1b;
-  color: rgba(243, 237, 226, 0.84);
-  border-color: rgba(243, 237, 226, 0.14);
+  background: #3d4545;
+  color: rgba(255, 250, 238, 0.84);
+  border-color: rgba(255, 250, 238, 0.14);
 }
 
 body:not(#_) .status-badge.status-rascunho {
-  background: rgba(228, 200, 143, 0.13);
-  color: #e4c88f;
-  border-color: rgba(228, 200, 143, 0.35);
+  background: rgba(211, 234, 255, 0.13);
+  color: #d3eaff;
+  border-color: rgba(211, 234, 255, 0.35);
 }
 
 /* ==================== Campos ==================== */
@@ -276,17 +276,17 @@ body:not(#_) :is(
   select,
   textarea
 ):not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
-  border-color: #e4c88f;
+  border-color: #d3eaff;
   box-shadow: var(--focus-ring);
   outline: none;
 }
 
 body:not(#_) :is(input[type="checkbox"], input[type="radio"]) {
-  accent-color: #e4c88f;
+  accent-color: #d3eaff;
 }
 
 body:not(#_) ::placeholder {
-  color: rgba(243, 237, 226, 0.5);
+  color: rgba(255, 250, 238, 0.5);
   opacity: 1;
 }
 
@@ -315,14 +315,14 @@ body:not(#_) :is(.modal-fundo, .modal-overlay) {
    Prioridade zero (:where): só vale onde a página não definiu fundo/cor, e evita campos brancos
    do navegador em qualquer tela, modal ou gaveta. */
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
-  background-color: #0f1314;
-  color: #f3ede2;
-  border-color: rgba(243, 237, 226, 0.2);
+  background-color: #353b3b;
+  color: #fffaee;
+  border-color: rgba(255, 250, 238, 0.2);
   color-scheme: dark;
 }
 
 :where(option, optgroup) {
-  background-color: #151a1b;
-  color: #f3ede2;
+  background-color: #3d4545;
+  color: #fffaee;
 }
 

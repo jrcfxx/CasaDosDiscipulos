@@ -9,7 +9,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
   border: none;
   cursor: pointer;
@@ -27,7 +27,7 @@
 }
 
 .a11y-bar__trigger:focus-visible {
-  outline: 3px solid rgba(243, 237, 226, 0.14);
+  outline: 3px solid rgba(255, 250, 238, 0.14);
   outline-offset: 2px;
 }
 
@@ -36,7 +36,7 @@
   bottom: 100%;
   right: 0;
   margin-bottom: 0.5rem;
-  background: #0f1314;
+  background: #353b3b;
   border-radius: var(--border-radius-lg, 0.75rem);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   padding: 1rem;
@@ -55,7 +55,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(243, 237, 226, 0.84);
+  color: rgba(255, 250, 238, 0.84);
   margin-bottom: 0.5rem;
 }
 
@@ -67,8 +67,8 @@
 
 .a11y-bar__opt {
   padding: 0.4rem 0.75rem;
-  border: 1px solid rgba(243, 237, 226, 0.14);
-  background: #0f1314;
+  border: 1px solid rgba(255, 250, 238, 0.14);
+  background: #353b3b;
   border-radius: var(--border-radius-sm, 0.25rem);
   cursor: pointer;
   font-size: 0.875rem;
@@ -76,18 +76,18 @@
 }
 
 .a11y-bar__opt:hover {
-  background: #151a1b;
-  border-color: rgba(243, 237, 226, 0.14);
+  background: #3d4545;
+  border-color: rgba(255, 250, 238, 0.14);
 }
 
 .a11y-bar__opt.active {
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
-  border-color: #e4c88f;
+  border-color: #d3eaff;
 }
 
 .a11y-bar__opt:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 1px;
 }
 

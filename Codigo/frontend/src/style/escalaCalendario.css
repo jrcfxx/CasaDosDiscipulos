@@ -12,9 +12,9 @@
 /* ---------- Grade ---------- */
 .cal-grade {
   overflow: hidden;
-  border: 1px solid rgba(243, 237, 226, 0.1);
+  border: 1px solid rgba(255, 250, 238, 0.1);
   border-radius: 22px;
-  background: #0c0f10;
+  background: #2f3535;
 }
 
 .cal-linha {
@@ -23,8 +23,8 @@
 }
 
 .cal-linha--cabecalho {
-  border-bottom: 1px solid rgba(243, 237, 226, 0.1);
-  background: #121617;
+  border-bottom: 1px solid rgba(255, 250, 238, 0.1);
+  background: #2f3535;
 }
 
 .cal-dia-semana {
@@ -34,7 +34,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(243, 237, 226, 0.66);
+  color: rgba(255, 250, 238, 0.66);
 }
 
 .cal-dia-semana abbr {
@@ -49,8 +49,8 @@
   min-height: 116px;
   min-width: 0;
   padding: 0.45rem;
-  border-top: 1px solid rgba(243, 237, 226, 0.06);
-  border-left: 1px solid rgba(243, 237, 226, 0.06);
+  border-top: 1px solid rgba(255, 250, 238, 0.06);
+  border-left: 1px solid rgba(255, 250, 238, 0.06);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -64,7 +64,7 @@
 }
 
 .cal-celula:hover {
-  background: rgba(243, 237, 226, 0.03);
+  background: rgba(255, 250, 238, 0.03);
 }
 
 .cal-celula--fora {
@@ -78,8 +78,8 @@
 
 .cal-celula--selecionada,
 .cal-celula--selecionada:hover {
-  background: rgba(228, 200, 143, 0.08);
-  box-shadow: inset 0 0 0 2px rgba(228, 200, 143, 0.6);
+  background: rgba(211, 234, 255, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(211, 234, 255, 0.6);
 }
 
 /* Número do dia (é ele que recebe o foco do teclado) */
@@ -93,7 +93,7 @@
   border: 1px solid transparent;
   border-radius: 50%;
   background: none;
-  color: #f3ede2;
+  color: #fffaee;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 700;
@@ -102,34 +102,34 @@
 }
 
 .cal-numero:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 2px;
 }
 
 .cal-celula--hoje .cal-numero {
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
 }
 
 /* Dias que já passaram: mais discretos, mas ainda legíveis (contraste AA) */
 .cal-celula--passado .cal-numero {
-  color: rgba(243, 237, 226, 0.6);
+  color: rgba(255, 250, 238, 0.6);
 }
 
 .cal-celula--passado .cal-etiqueta {
   background: transparent;
-  border-left-color: rgba(243, 237, 226, 0.18);
-  color: rgba(243, 237, 226, 0.75);
+  border-left-color: rgba(255, 250, 238, 0.18);
+  color: rgba(255, 250, 238, 0.75);
 }
 
 .cal-celula--passado .cal-etiqueta__hora {
-  color: rgba(243, 237, 226, 0.7);
+  color: rgba(255, 250, 238, 0.7);
 }
 
 /* Dia em que a pessoa serve: aro dourado no número */
 .cal-celula--sirvo:not(.cal-celula--hoje) .cal-numero {
-  border-color: #e4c88f;
-  color: #e4c88f;
+  border-color: #d3eaff;
+  color: #d3eaff;
 }
 
 /* ---------- Etiquetas dos cultos ---------- */
@@ -149,10 +149,10 @@
   min-width: 0;
   padding: 0.22rem 0.45rem;
   border: 0;
-  border-left: 3px solid rgba(243, 237, 226, 0.3);
+  border-left: 3px solid rgba(255, 250, 238, 0.3);
   border-radius: 6px;
-  background: rgba(243, 237, 226, 0.06);
-  color: #f3ede2;
+  background: rgba(255, 250, 238, 0.06);
+  color: #fffaee;
   font: inherit;
   font-size: 0.74rem;
   text-align: left;
@@ -161,18 +161,18 @@
 }
 
 .cal-etiqueta:hover {
-  background: rgba(243, 237, 226, 0.12);
+  background: rgba(255, 250, 238, 0.12);
 }
 
 .cal-etiqueta:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 1px;
 }
 
 .cal-etiqueta__hora {
   flex: none;
   font-weight: 700;
-  color: rgba(243, 237, 226, 0.75);
+  color: rgba(255, 250, 238, 0.75);
   font-variant-numeric: tabular-nums;
 }
 
@@ -188,18 +188,18 @@
 }
 
 .cal-etiqueta--minha {
-  border-left-color: #e4c88f;
-  background: rgba(228, 200, 143, 0.14);
+  border-left-color: #d3eaff;
+  background: rgba(211, 234, 255, 0.14);
 }
 
 .cal-etiqueta--minha .cal-etiqueta__hora {
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .cal-etiqueta--rascunho {
   border-left-style: dashed;
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(243, 237, 226, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 238, 0.14);
 }
 
 /* Liderança: culto com vaga aberta */
@@ -217,7 +217,7 @@
   padding-left: 0.45rem;
   font-size: 0.72rem;
   font-weight: 700;
-  color: rgba(243, 237, 226, 0.66);
+  color: rgba(255, 250, 238, 0.66);
 }
 
 /* Pontinhos: só no celular */
@@ -231,11 +231,11 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(243, 237, 226, 0.55);
+  background: rgba(255, 250, 238, 0.55);
 }
 
 .cal-ponto--minha {
-  background: #e4c88f;
+  background: #d3eaff;
 }
 
 /* ---------- Painel do dia ---------- */
@@ -245,9 +245,9 @@
   max-height: calc(100vh - 110px);
   overflow-y: auto;
   padding: 1.25rem;
-  border: 1px solid rgba(243, 237, 226, 0.1);
+  border: 1px solid rgba(255, 250, 238, 0.1);
   border-radius: 22px;
-  background: #0c0f10;
+  background: #2f3535;
 }
 
 .cal-painel__topo {
@@ -264,7 +264,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .cal-painel__titulo {
@@ -274,7 +274,7 @@
   font-weight: 400;
   line-height: 1.05;
   text-transform: uppercase;
-  color: #f3ede2;
+  color: #fffaee;
 }
 
 .cal-painel__topo .esc-btn {
@@ -287,10 +287,10 @@
 .cal-painel__vazio {
   margin: 0;
   padding: 1.5rem 1rem;
-  border: 1px dashed rgba(243, 237, 226, 0.16);
+  border: 1px dashed rgba(255, 250, 238, 0.16);
   border-radius: 14px;
   text-align: center;
-  color: rgba(243, 237, 226, 0.66);
+  color: rgba(255, 250, 238, 0.66);
 }
 
 .cal-painel__lista {
@@ -305,11 +305,11 @@
 .cal-evento {
   padding: 0.85rem 0.9rem;
   border-radius: 16px;
-  background: #151a1b;
+  background: #3d4545;
 }
 
 .cal-evento--minha {
-  box-shadow: inset 0 0 0 1px rgba(228, 200, 143, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(211, 234, 255, 0.55);
 }
 
 .cal-evento__alvo {
@@ -320,14 +320,14 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #f3ede2;
+  color: #fffaee;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .cal-evento__alvo:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 4px;
   border-radius: 8px;
 }
@@ -336,7 +336,7 @@
   grid-column: 1;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .cal-evento__nome {
@@ -355,11 +355,11 @@
   gap: 0.2rem;
   font-size: 0.76rem;
   font-weight: 700;
-  color: rgba(243, 237, 226, 0.7);
+  color: rgba(255, 250, 238, 0.7);
 }
 
 .cal-evento__alvo:hover .cal-evento__abrir {
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .cal-evento__selos {
@@ -376,14 +376,14 @@
 .cal-selo {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: rgba(243, 237, 226, 0.08);
+  background: rgba(255, 250, 238, 0.08);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #f3ede2;
+  color: #fffaee;
 }
 
 .cal-selo--minha {
-  background: #e4c88f;
+  background: #d3eaff;
   color: #15130f;
 }
 
@@ -398,7 +398,7 @@
   gap: 0.45rem;
   margin: 0.75rem 0 0;
   padding-top: 0.7rem;
-  border-top: 1px solid rgba(243, 237, 226, 0.08);
+  border-top: 1px solid rgba(255, 250, 238, 0.08);
 }
 
 .cal-evento__areas dt {
@@ -406,21 +406,21 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(243, 237, 226, 0.6);
+  color: rgba(255, 250, 238, 0.6);
 }
 
 .cal-evento__areas dd {
   margin: 0.1rem 0 0;
   font-size: 0.86rem;
   line-height: 1.45;
-  color: rgba(243, 237, 226, 0.88);
+  color: rgba(255, 250, 238, 0.88);
 }
 
 .cal-ninguem {
   margin: 0.6rem 0 0;
   font-size: 0.84rem;
   font-style: italic;
-  color: rgba(243, 237, 226, 0.6);
+  color: rgba(255, 250, 238, 0.6);
 }
 
 .cal-evento__areas .cal-ninguem {

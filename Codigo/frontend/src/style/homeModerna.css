@@ -5,13 +5,13 @@
  */
 .hm {
   color-scheme: dark;
-  --hm-preto: #000;
-  --hm-painel: #0c0f10;
-  --hm-creme: #f3ede2;
-  --hm-creme-suave: rgba(243, 237, 226, 0.78);
+  --hm-preto: #2a2f2f;
+  --hm-painel: #2f3535;
+  --hm-creme: #fffaee;
+  --hm-creme-suave: rgba(255, 250, 238, 0.78);
   /* Dourado champanhe: o amarelo da marca suavizado para um tom pastel, mais sóbrio sobre o preto */
-  --hm-ouro: #e4c88f;
-  --hm-ouro-claro: #eed9ad;
+  --hm-ouro: #d3eaff;
+  --hm-ouro-claro: #e6f2ff;
   --hm-raio: 28px;
   --hm-vao: clamp(8px, 1vw, 14px);
   --hm-display: "Anton", "Impact", "Arial Narrow", sans-serif;
@@ -189,7 +189,7 @@
   min-height: 50px;
   padding: 0 1.75rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(243, 237, 226, 0.85);
+  border: 1.5px solid rgba(255, 250, 238, 0.85);
   background: transparent;
   color: var(--hm-creme);
   font-family: var(--hm-texto);
@@ -205,7 +205,7 @@
 .hm-pilula:hover {
   background: var(--hm-creme);
   border-color: var(--hm-creme);
-  color: #0d0d0d;
+  color: #2f3535;
   transform: translateY(-1px);
 }
 
@@ -217,7 +217,7 @@
 .hm-pilula--ouro {
   background: var(--hm-ouro);
   border-color: var(--hm-ouro);
-  color: #0d0d0d;
+  color: #2f3535;
 }
 
 .hm-pilula--ouro:hover {
@@ -265,9 +265,9 @@
 .hm-painel--programacao {
   min-height: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 85% 0%, rgba(228, 200, 143, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 85% 0%, rgba(211, 234, 255, 0.14), transparent 70%),
     radial-gradient(ellipse 70% 70% at 0% 100%, rgba(122, 170, 172, 0.3), transparent 70%),
-    linear-gradient(135deg, #142628 0%, #0a0d0d 55%, #110f0b 100%);
+    linear-gradient(135deg, #3a4545 0%, #2a2f2f 55%, #2f3030 100%);
 }
 
 .hm-painel--programacao .hm-painel__conteudo {
@@ -281,7 +281,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(243, 237, 226, 0.18);
+  border-top: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-agenda li {
@@ -290,11 +290,11 @@
   align-items: center;
   gap: 0.35rem;
   padding: 1.75rem 0.75rem;
-  border-bottom: 1px solid rgba(243, 237, 226, 0.18);
+  border-bottom: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-agenda li + li {
-  border-left: 1px solid rgba(243, 237, 226, 0.18);
+  border-left: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-agenda li:first-child .hm-agenda__hora {
@@ -359,7 +359,7 @@
 .hm-painel--campanha {
   min-height: 0;
   text-align: left;
-  color: #0d0d0d;
+  color: #2f3535;
   background:
     radial-gradient(ellipse 50% 70% at 100% 0%, rgba(255, 255, 255, 0.4), transparent 70%),
     linear-gradient(135deg, #f1e5cc 0%, #e6d1a8 55%, #d9bd8d 100%);
@@ -407,7 +407,7 @@
   gap: 1.25rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 22px;
-  background: #0d0d0d;
+  background: #2f3535;
   color: var(--hm-creme);
   background: #15130f;
   box-shadow: 0 30px 60px rgba(90, 65, 25, 0.28);
@@ -451,7 +451,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(243, 237, 226, 0.66);
+  color: rgba(255, 250, 238, 0.66);
 }
 
 .hm-oferta .hm-pilula {
@@ -464,7 +464,7 @@
   gap: 0.9rem 1.25rem;
   margin: 0;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(243, 237, 226, 0.14);
+  border-top: 1px solid rgba(255, 250, 238, 0.14);
 }
 
 .hm-oferta__conta dd {
@@ -504,11 +504,11 @@
 }
 
 .hm-eventos .carousel-indicator {
-  background: rgba(243, 237, 226, 0.3);
+  background: rgba(255, 250, 238, 0.3);
 }
 
 .hm-eventos .carousel-indicator:hover {
-  background: rgba(243, 237, 226, 0.6);
+  background: rgba(255, 250, 238, 0.6);
 }
 
 .hm-eventos .carousel-indicator.active {
@@ -561,7 +561,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid rgba(243, 237, 226, 0.18);
+  border-top: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-pilares li {
@@ -570,11 +570,11 @@
   align-items: center;
   gap: 0.6rem;
   padding: 2rem 0.5rem;
-  border-bottom: 1px solid rgba(243, 237, 226, 0.18);
+  border-bottom: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-pilares li + li {
-  border-left: 1px solid rgba(243, 237, 226, 0.18);
+  border-left: 1px solid rgba(255, 250, 238, 0.18);
 }
 
 .hm-pilares__numero {

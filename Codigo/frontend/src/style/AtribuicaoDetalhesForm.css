@@ -14,26 +14,26 @@
 .atrib-detalhe-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #f3ede2;
+  color: #fffaee;
 }
 
 .atrib-detalhe-field {
   width: 100%;
   padding: 0.6rem 0.85rem;
-  background: #151a1b;
-  border: 1px solid rgba(243, 237, 226, 0.24);
+  background: #3d4545;
+  border: 1px solid rgba(255, 250, 238, 0.24);
   border-radius: 8px;
-  color: #f3ede2;
+  color: #fffaee;
   font-size: 0.9rem;
 }
 
 .atrib-detalhe-field:focus {
   outline: none;
-  border-color: #e4c88f;
+  border-color: #d3eaff;
 }
 
 .atrib-detalhe-field::placeholder {
-  color: rgba(243, 237, 226, 0.84);
+  color: rgba(255, 250, 238, 0.84);
 }
 
 .atrib-detalhe-field textarea {
@@ -51,8 +51,8 @@
 
 .detalhes-resumo-item {
   font-size: 0.75rem;
-  color: rgba(243, 237, 226, 0.84);
-  background: rgba(228, 200, 143, 0.16);
+  color: rgba(255, 250, 238, 0.84);
+  background: rgba(211, 234, 255, 0.16);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
 }

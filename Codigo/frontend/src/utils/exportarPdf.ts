@@ -406,7 +406,7 @@ function montarCabecalho(titulo: string, fundo: string): HTMLElement {
   t.style.cssText = "color:#ebebeb;font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em";
   const d = document.createElement("div");
   d.textContent = `Gerado em ${new Date().toLocaleDateString("pt-BR")}`;
-  d.style.cssText = "color:#e4c88f;font-size:13px;margin-top:4px;font-weight:600";
+  d.style.cssText = "color:#d3eaff;font-size:13px;margin-top:4px;font-weight:600";
   textos.append(t, d);
   el.append(logo, textos);
   return el;

@@ -4,12 +4,12 @@
  */
 
 .rel {
-  --rel-texto: #f3ede2;
-  --rel-suave: rgba(243, 237, 226, 0.68);
-  --rel-borda: rgba(243, 237, 226, 0.12);
-  --rel-fundo: #151a1b;
-  --rel-ok: #e4c88f;
-  --rel-ok-fundo: rgba(228, 200, 143, 0.12);
+  --rel-texto: #fffaee;
+  --rel-suave: rgba(255, 250, 238, 0.68);
+  --rel-borda: rgba(255, 250, 238, 0.12);
+  --rel-fundo: #3d4545;
+  --rel-ok: #d3eaff;
+  --rel-ok-fundo: rgba(211, 234, 255, 0.12);
   --rel-falta: #f2a69c;
   --rel-falta-fundo: rgba(240, 130, 120, 0.12);
   color: var(--rel-texto);
@@ -49,7 +49,7 @@
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--rel-borda);
-  background: #0f1314;
+  background: #353b3b;
   color: var(--rel-suave);
   font-size: 0.85rem;
   font-weight: 600;
@@ -63,8 +63,8 @@
 }
 
 .rel-atalho.ativo {
-  background: #e4c88f;
-  border-color: #e4c88f;
+  background: #d3eaff;
+  border-color: #d3eaff;
   color: #ffffff;
 }
 
@@ -90,7 +90,7 @@
   font-family: inherit;
   font-size: 0.88rem;
   color: var(--rel-texto);
-  background: #0f1314;
+  background: #353b3b;
 }
 
 .rel-criterio {
@@ -104,9 +104,9 @@
   margin: 0 0 1rem;
   padding: 0.75rem 0.9rem;
   border-radius: 10px;
-  background: rgba(228, 200, 143, 0.13);
-  border: 1px solid rgba(228, 200, 143, 0.35);
-  color: #e4c88f;
+  background: rgba(211, 234, 255, 0.13);
+  border: 1px solid rgba(211, 234, 255, 0.35);
+  color: #d3eaff;
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -186,7 +186,7 @@
   overflow-x: auto;
   border: 1px solid var(--rel-borda);
   border-radius: 12px;
-  background: #0f1314;
+  background: #353b3b;
 }
 
 .rel-tabela {
@@ -221,11 +221,11 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .rel-tabela thead th.atual {
-  background: #151a1b;
+  background: #3d4545;
 }
 
 /* Primeira coluna fixa ao rolar para o lado */
@@ -235,7 +235,7 @@
   z-index: 1;
   min-width: 150px;
   text-align: left !important;
-  background: #0f1314;
+  background: #353b3b;
   box-shadow: 1px 0 0 var(--rel-borda);
 }
 
@@ -292,7 +292,7 @@ thead .rel-col-celula {
 }
 
 .rel-marca--aguardando span:first-child {
-  color: rgba(243, 237, 226, 0.64);
+  color: rgba(255, 250, 238, 0.64);
 }
 
 .rel-chip {
@@ -365,7 +365,7 @@ thead .rel-col-celula {
 }
 
 .rel-legenda .rel-marca--aguardando {
-  color: rgba(243, 237, 226, 0.64);
+  color: rgba(255, 250, 238, 0.64);
 }
 
 @media (max-width: 640px) {
@@ -431,10 +431,10 @@ thead .rel-col-celula {
 
 /* Turquesa em fundo claro: tom mais fechado para passar no contraste (4,5:1) */
 .rel-tabela thead th.atual small {
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 .rel-tabela-wrap:focus-visible {
-  outline: 2px solid #e4c88f;
+  outline: 2px solid #d3eaff;
   outline-offset: 2px;
 }

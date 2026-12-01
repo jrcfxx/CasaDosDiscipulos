@@ -18,7 +18,7 @@
 
 .ed-etapa {
   padding: 1.5rem;
-  border: 1px solid rgba(243, 237, 226, 0.14);
+  border: 1px solid rgba(255, 250, 238, 0.14);
   border-radius: 22px;
   background: rgba(10, 13, 13, 0.55);
 }
@@ -39,7 +39,7 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: var(--hm-ouro, #e4c88f);
+  color: var(--hm-ouro, #d3eaff);
 }
 
 .ed-cursos {
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 0;
-  border-top: 1px solid rgba(243, 237, 226, 0.12);
+  border-top: 1px solid rgba(255, 250, 238, 0.12);
 }
 
 .ed-cursos li:first-child {
@@ -68,7 +68,7 @@
   font-family: var(--hm-display);
   font-size: 1.8rem;
   line-height: 1;
-  color: var(--hm-creme, #f3ede2);
+  color: var(--hm-creme, #fffaee);
 }
 
 .ed-cursos__nome {
@@ -77,7 +77,7 @@
   gap: 0.1rem;
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--hm-creme, #f3ede2);
+  color: var(--hm-creme, #fffaee);
 }
 
 .ed-cursos__rotulo {
@@ -85,7 +85,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--hm-creme-suave, rgba(243, 237, 226, 0.72));
+  color: var(--hm-creme-suave, rgba(255, 250, 238, 0.72));
 }
 
 .ed-contato {
@@ -98,7 +98,7 @@
 }
 
 .ed-contato strong {
-  color: var(--hm-ouro, #e4c88f);
+  color: var(--hm-ouro, #d3eaff);
   white-space: nowrap;
 }
 

@@ -70,7 +70,7 @@
   --n-700: #3c4142;
   --n-800: #2b2f30;
   --n-900: #1b1e1f;
-  --n-950: #111314;
+  --n-950: #2f3535;
 
   /* Tons da marca (petróleo #00444c e teal #02869b) */
   --teal-50: #e8f4f6;
@@ -103,8 +103,8 @@
   --color-gray-900: var(--n-900);
 
   /* Superfícies padrão (app interno escuro) */
-  --color-bg: #020202;
-  --color-surface: #111314;
+  --color-bg: #2f3535;
+  --color-surface: #2f3535;
   --color-surface-2: #181b1c;
   --color-text: var(--color-neutral-light);
   --color-text-muted: #a8acad;
@@ -119,7 +119,7 @@
   --text-on-light-muted: var(--n-500);
 
   /* Foco acessível no tom da marca */
-  --focus-ring: 0 0 0 3px rgba(228, 200, 143, 0.35);
+  --focus-ring: 0 0 0 3px rgba(211, 234, 255, 0.35);
 
   /* ==================== ESPAÇAMENTOS ==================== */
   --spacing-xs: 0.25rem;

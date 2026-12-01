@@ -64,7 +64,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
-  background: #e4c88f;
+  background: #d3eaff;
   border: none;
   border-radius: 50px;
   cursor: pointer;
@@ -73,7 +73,7 @@
 }
 
 .header-home__btn-login:hover {
-  background: #eed9ad;
+  background: #e6f2ff;
 }
 
 .header-home__acoes {
@@ -292,7 +292,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #e4c88f;
+  color: #d3eaff;
   margin: 0 0 0.75rem 0;
   text-transform: uppercase;
 }
@@ -312,7 +312,7 @@
 .footer-contribua-link {
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: #e4c88f;
+  color: #d3eaff;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s;
@@ -373,7 +373,7 @@
 }
 
 .footer-social-link:hover .footer-icon {
-  color: #e4c88f;
+  color: #d3eaff;
 }
 
 /* Footer Responsive */
