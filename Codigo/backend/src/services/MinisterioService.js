@@ -73,13 +73,29 @@ const MinisterioService = {
       await knex("escala_area").where("nome", atual.nome).update({ nome: update.nome });
     }
 
+    if (update.ativo === false || update.ativo === 0) await this._removerAreasFuturasVazias(parsed);
+
     return await this.getById(parsed);
   },
 
   async delete(id) {
     const parsed = this._parseId(id);
     await this.getById(parsed, false);
+    // Antes de excluir: a FK vira NULL e a área ficaria órfã na escala
+    await this._removerAreasFuturasVazias(parsed);
     await MinisterioModel.delete(parsed);
+  },
+
+  /** Tira o ministério dos eventos que ainda vão acontecer, quando ninguém está escalado nele */
+  async _removerAreasFuturasVazias(idMinisterio) {
+    const vazias = await knex("escala_area as a")
+      .join("escala_evento as e", "e.id_escala_evento", "a.id_escala_evento")
+      .leftJoin("escala_atribuicao as t", "t.id_escala_area", "a.id_escala_area")
+      .where("a.id_ministerio", idMinisterio)
+      .where("e.data_hora", ">=", knex.fn.now())
+      .whereNull("t.id_escala_atribuicao")
+      .pluck("a.id_escala_area");
+    if (vazias.length) await knex("escala_area").whereIn("id_escala_area", vazias).del();
   },
 
   async getParticipantes(id) {

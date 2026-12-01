@@ -113,10 +113,16 @@
   border-bottom: 1px solid var(--pl-borda);
 }
 
-.pl-tabela thead th {
+/* O cabeçalho inteiro fica preso no topo (antes cada linha tinha um "top" fixo em rem que não batia
+   com a altura real: abria uma fresta e o conteúdo aparecia entre as duas linhas ao rolar) */
+.pl-tabela thead {
   position: sticky;
-  z-index: 3;
-  background: #151a1b;
+  top: 0;
+  z-index: 4;
+}
+
+.pl-tabela thead th {
+  background: #1b2122;
   color: var(--pl-escuro);
   font-weight: 800;
   text-transform: uppercase;
@@ -127,30 +133,32 @@
   white-space: nowrap;
 }
 
+/* Fundos opacos: com transparência o conteúdo aparecia por trás ao rolar */
 .pl-grupos th {
-  top: 0;
-  background: rgba(243, 237, 226, 0.16) !important;
+  background: #262d2e;
   font-size: 0.72rem;
+  color: #e4c88f;
 }
 
-.pl-cabecalho th {
-  top: 0;
-}
-
-.pl-grupos + .pl-cabecalho th {
-  top: 2.05rem;
+.pl-grupos .pl-grupos__unica {
+  background: #1b2122;
+  color: var(--pl-escuro);
+  vertical-align: middle;
 }
 
 .pl-tabela thead .pl-canto {
+  position: sticky;
   left: 0;
-  z-index: 5;
+  z-index: 2;
+  background: #1b2122;
+  color: var(--pl-escuro);
   text-align: left;
+  vertical-align: middle;
+  box-shadow: 1px 0 0 var(--pl-borda-forte);
 }
 
 /* Separador de mês (como abas do Excel, mas na mesma folha) */
 .pl-mes th {
-  position: sticky;
-  left: 0;
   background: var(--pl-dourado);
   color: #15130f;
   text-align: left;
@@ -234,8 +242,13 @@
   text-transform: uppercase;
 }
 
+/* Linhas alternadas, como na planilha */
 .pl-linha--par td {
-  background: #0f1314;
+  background: #13181a;
+}
+
+.pl-linha--par .pl-data {
+  background: #1a2021;
 }
 
 .pl-linha--passada td,
@@ -244,7 +257,7 @@
 }
 
 .pl-linha--passada .pl-data {
-  background: #151a1b;
+  opacity: 1;
 }
 
 .pl-linha--hoje .pl-data {
@@ -274,11 +287,11 @@
 }
 
 .pl-cel--na {
-  background: #0f1314;
+  background: #0c0f10 !important;
 }
 
 .pl-na {
-  color: rgba(243, 237, 226, 0.64);
+  color: rgba(243, 237, 226, 0.35);
   font-size: 1rem;
 }
 

@@ -656,6 +656,22 @@ class EscalaService {
   }
 
   /**
+   * Ministério excluído (a área fica com id_ministerio NULL) ou desativado: a área some da escala.
+   * Só continua aparecendo se ainda tem gente escalada nela (para ninguém sumir sem aviso).
+   * Áreas antigas sem ministério continuam se o nome bate com um ministério ativo.
+   */
+  async _ocultarMinisteriosRemovidos(eventos) {
+    if (!eventos?.length) return eventos;
+    const ativos = await knex("ministerio").where("ativo", true).select("id_ministerio", "nome");
+    const ids = new Set(ativos.map((m) => Number(m.id_ministerio)));
+    const nomes = new Set(ativos.map((m) => String(m.nome).trim().toLowerCase()));
+    const vale = (a) =>
+      (a.atribuicoes || []).length > 0 ||
+      (a.id_ministerio != null ? ids.has(Number(a.id_ministerio)) : nomes.has(String(a.nome).trim().toLowerCase()));
+    return eventos.map((ev) => ({ ...ev, areas: (ev.areas || []).filter(vale) }));
+  }
+
+  /**
    * "Meus ministérios": mantém só eventos com áreas (ou vínculo) desses ministérios e,
    * dentro de cada evento, só as áreas deles. Sem filtro, devolve tudo.
    */
@@ -677,7 +693,10 @@ class EscalaService {
     const ini = inicioDoDia(data);
     const fim = fimDoDia(data);
     const eventos = await EscalaRepository.listarEventosCompletosNoIntervalo(ini, fim);
-    return this._filtrarPorMinisterios(this._filtrarRascunhosSeMembro(eventos, tipoUsuario), idsMinisterios);
+    return this._filtrarPorMinisterios(
+      await this._ocultarMinisteriosRemovidos(this._filtrarRascunhosSeMembro(eventos, tipoUsuario)),
+      idsMinisterios
+    );
   }
 
   async getVisaoSemana(dataInicio, tipoUsuario = null, idsMinisterios = null) {
@@ -685,7 +704,10 @@ class EscalaService {
     const ini = inicioDoDia(dataInicio);
     const fim = fimDoDia(adicionarDias(dataInicio, 6));
     const eventos = await EscalaRepository.listarEventosCompletosNoIntervalo(ini, fim);
-    return this._filtrarPorMinisterios(this._filtrarRascunhosSeMembro(eventos, tipoUsuario), idsMinisterios);
+    return this._filtrarPorMinisterios(
+      await this._ocultarMinisteriosRemovidos(this._filtrarRascunhosSeMembro(eventos, tipoUsuario)),
+      idsMinisterios
+    );
   }
 
   async getVisaoMes(ano, mes, tipoUsuario = null, idsMinisterios = null) {
@@ -696,7 +718,10 @@ class EscalaService {
     const ultimo = new Date(y, m, 0).getDate();
     const fim = `${y}-${String(m).padStart(2, "0")}-${String(ultimo).padStart(2, "0")} 23:59:59`;
     const eventos = await EscalaRepository.listarEventosCompletosNoIntervalo(ini, fim);
-    return this._filtrarPorMinisterios(this._filtrarRascunhosSeMembro(eventos, tipoUsuario), idsMinisterios);
+    return this._filtrarPorMinisterios(
+      await this._ocultarMinisteriosRemovidos(this._filtrarRascunhosSeMembro(eventos, tipoUsuario)),
+      idsMinisterios
+    );
   }
 
   async getVisaoAno(ano, tipoUsuario = null, idsMinisterios = null) {
@@ -833,7 +858,10 @@ class EscalaService {
     const dias = (new Date(`${fim}T12:00:00`) - new Date(`${inicio}T12:00:00`)) / 86400000;
     if (dias > 370) throw new ValidationError("Escolha um período de até 1 ano");
     const eventos = await EscalaRepository.listarEventosCompletosNoIntervalo(inicioDoDia(inicio), fimDoDia(fim));
-    const filtrados = this._filtrarPorMinisterios(this._filtrarRascunhosSeMembro(eventos, tipoUsuario), idsMinisterios);
+    const filtrados = this._filtrarPorMinisterios(
+      await this._ocultarMinisteriosRemovidos(this._filtrarRascunhosSeMembro(eventos, tipoUsuario)),
+      idsMinisterios
+    );
     const idsLider = await this._idsMinisteriosLider(idUsuario, tipoUsuario);
     const unificados = this._formatarEventosComPermissao(filtrados, idsLider, tipoUsuario).sort((a, b) =>
       `${a.data} ${a.horaInicio || ""}`.localeCompare(`${b.data} ${b.horaInicio || ""}`)

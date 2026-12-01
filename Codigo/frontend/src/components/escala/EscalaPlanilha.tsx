@@ -537,6 +537,8 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
     return g;
   }, [colunas]);
   const mostrarGrupos = grupos.length > 1 || (grupos[0] && colunas.length > 1);
+  // Há segunda linha no cabeçalho só se algum ministério tem mais de uma função
+  const linhasCabecalho = mostrarGrupos && grupos.some((g) => g.span > 1) ? 2 : 1;
 
   /* ---------- seleção e teclado ---------- */
   const [sel, setSel] = useState<{ l: number; c: number } | null>(null);
@@ -834,26 +836,49 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
             <div className="pl-rolagem" ref={tabelaRef} onKeyDown={teclaGrade}>
               <table className="pl-tabela" role="grid" aria-rowcount={linhas.length} aria-colcount={colunas.length + 1}>
                 <thead>
+                  {/* Ministério com uma função só (ex.: Pastoral) ocupa as duas linhas do cabeçalho:
+                      antes o nome aparecia repetido em cima e embaixo */}
                   {mostrarGrupos && (
                     <tr className="pl-grupos">
-                      <th className="pl-canto" aria-hidden />
-                      {grupos.map((g, i) => (
-                        <th key={`${g.area}-${i}`} colSpan={g.span} scope="colgroup">
-                          {g.area}
-                        </th>
-                      ))}
+                      <th className="pl-canto" scope="col" rowSpan={linhasCabecalho}>
+                        Data
+                      </th>
+                      {grupos.map((g, i) => {
+                        const unica = g.span === 1 ? colunas.find((c) => c.areaNome === g.area) : undefined;
+                        return unica ? (
+                          <th
+                            key={`${g.area}-${i}`}
+                            scope="col"
+                            rowSpan={linhasCabecalho}
+                            className="pl-grupos__unica"
+                            title={g.area}
+                          >
+                            {unica.nome === g.area ? g.area : `${g.area} · ${unica.nome}`}
+                          </th>
+                        ) : (
+                          <th key={`${g.area}-${i}`} colSpan={g.span} scope="colgroup">
+                            {g.area}
+                          </th>
+                        );
+                      })}
                     </tr>
                   )}
-                  <tr className="pl-cabecalho">
-                    <th className="pl-canto" scope="col">
-                      Data
-                    </th>
-                    {colunas.map((c) => (
-                      <th key={c.key} scope="col" title={`${c.areaNome} · ${c.nome}`}>
-                        {c.nome}
-                      </th>
-                    ))}
-                  </tr>
+                  {(!mostrarGrupos || linhasCabecalho === 2) && (
+                    <tr className="pl-cabecalho">
+                      {!mostrarGrupos && (
+                        <th className="pl-canto" scope="col">
+                          Data
+                        </th>
+                      )}
+                      {colunas
+                        .filter((c) => !mostrarGrupos || grupos.some((g) => g.area === c.areaNome && g.span > 1))
+                        .map((c) => (
+                          <th key={c.key} scope="col" title={`${c.areaNome} · ${c.nome}`}>
+                            {c.nome}
+                          </th>
+                        ))}
+                    </tr>
+                  )}
                 </thead>
                 <tbody>
                   {linhas.map((ev, l) => {
