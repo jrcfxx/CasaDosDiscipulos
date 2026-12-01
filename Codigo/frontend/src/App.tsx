@@ -13,6 +13,7 @@ import CriarSenha from "./pages/CriarSenha";
 import RedirecionarAposLogin from "./components/RedirecionarAposLogin";
 import SobreNos from "./pages/SobreNos";
 import Celulas from "./pages/Celulas";
+import EscolaDiscipulos from "./pages/EscolaDiscipulos";
 
 // Páginas Autenticadas - Admin
 import PortalDoDiscipuloAdmin from "./pages/PortalDoDiscipuloAdmin";
@@ -91,6 +92,9 @@ export default function App() {
 
       {/* Células públicas */}
       <Route path="/celulas" element={<Celulas />} />
+
+      {/* Escola de Discípulos: grade da trilha (pública) */}
+      <Route path="/escola-de-discipulos" element={<EscolaDiscipulos />} />
 
       {/* Login - Redireciona para portal se já autenticado */}
       <Route

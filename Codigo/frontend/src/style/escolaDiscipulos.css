@@ -1,0 +1,113 @@
+/* Escola de Discípulos (/escola-de-discipulos): grade da trilha, no visual escuro da home (hm-) */
+.ed-conteudo {
+  align-items: stretch;
+  text-align: left;
+}
+
+.ed-conteudo > .hm-display {
+  text-align: center;
+}
+
+.ed-etapas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.ed-etapa {
+  padding: 1.5rem;
+  border: 1px solid rgba(243, 237, 226, 0.14);
+  border-radius: 22px;
+  background: rgba(10, 13, 13, 0.55);
+}
+
+.ed-etapa--outros {
+  grid-column: 1 / -1;
+}
+
+.ed-etapa--outros .hm-frase {
+  margin: 0.25rem 0 0;
+  text-align: left;
+}
+
+.ed-etapa__titulo {
+  margin: 0 0 1rem;
+  font-family: var(--hm-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--hm-ouro, #e4c88f);
+}
+
+.ed-cursos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-cursos li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(243, 237, 226, 0.12);
+}
+
+.ed-cursos li:first-child {
+  border-top: 0;
+}
+
+.ed-cursos__numero {
+  flex-shrink: 0;
+  width: 2.5rem;
+  font-family: var(--hm-display);
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--hm-creme, #f3ede2);
+}
+
+.ed-cursos__nome {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--hm-creme, #f3ede2);
+}
+
+.ed-cursos__rotulo {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hm-creme-suave, rgba(243, 237, 226, 0.72));
+}
+
+.ed-contato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.ed-contato strong {
+  color: var(--hm-ouro, #e4c88f);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .ed-etapas {
+    grid-template-columns: 1fr;
+  }
+
+  .ed-etapa {
+    padding: 1.15rem;
+  }
+}

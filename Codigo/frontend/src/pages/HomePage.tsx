@@ -18,14 +18,12 @@ import imagemPortal from "../assets/DSC00436.jpg";
 const ENDERECO = "Rua Albertino Teixeira Dias, 381 – Teixeira Dias – Belo Horizonte, Minas Gerais";
 const MAPA = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Rua Albertino Teixeira Dias, 381, Belo Horizonte, Minas Gerais")}`;
 const INSTAGRAM = "https://www.instagram.com/casadosdiscipulos/";
-const FORMULARIO_ESCOLA =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfk4IIu8u5k6bHX0q3QmtAHnNiEYciE8Zm000_jowTllXIhUQ/viewform";
 
 const PROGRAMACAO = [
   { dia: "Domingo", hora: "18h30", atividade: "Culto de celebração" },
   { dia: "Terça-feira", hora: "20h", atividade: "Células" },
-  { dia: "Quarta-feira", hora: "20h", atividade: "Escola de Discípulos" },
   { dia: "Sexta-feira", hora: "20h", atividade: "Sala de Oração" },
+  { dia: "1ª sexta-feira do mês", hora: "Mensal", atividade: "Café com Bíblia · presencial" },
 ];
 
 /**
@@ -86,7 +84,7 @@ const HomePage: React.FC = () => {
             </p>
             <ul className="hm-agenda">
               {PROGRAMACAO.map((p) => (
-                <li key={p.dia}>
+                <li key={p.atividade}>
                   <span className="hm-agenda__dia">{p.dia}</span>
                   <span className="hm-agenda__hora">{p.hora}</span>
                   <span className="hm-agenda__atividade">{p.atividade}</span>
@@ -122,16 +120,16 @@ const HomePage: React.FC = () => {
           <section className="hm-painel hm-painel--metade" aria-labelledby="hm-escola">
             <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemDiscipulado})` }} aria-hidden />
             <div className="hm-painel__veu" aria-hidden />
-            <p className="hm-cantos" aria-hidden><span>Aprendizado bíblico</span><span>Quarta · 20h</span></p>
+            <p className="hm-cantos" aria-hidden><span>Aprendizado bíblico</span><span>10 discipulados</span></p>
             <div className="hm-painel__conteudo">
               <h2 id="hm-escola" className="hm-display hm-display--medio">Escola de <em>Discípulos</em></h2>
               <p className="hm-frase hm-frase--suave">
                 Um caminho de formação para seguir os passos de Cristo, com módulos interativos, quizzes
                 e pontuação que acompanha o seu progresso.
               </p>
-              <a href={FORMULARIO_ESCOLA} target="_blank" rel="noopener noreferrer" className="hm-pilula">
-                Faça parte <span className="sr-only">da Escola de Discípulos (abre em nova aba)</span>
-              </a>
+              <Link to="/escola-de-discipulos" className="hm-pilula">
+                Conheça a trilha <span className="sr-only">da Escola de Discípulos</span>
+              </Link>
             </div>
           </section>
         </div>

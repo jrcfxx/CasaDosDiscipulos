@@ -8,6 +8,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/criar-senha": "Casa dos Discípulos – Crie sua senha",
   "/sobre-nos": "Casa dos Discípulos – Sobre nós",
   "/celulas": "Casa dos Discípulos – Células",
+  "/escola-de-discipulos": "Casa dos Discípulos – Escola de Discípulos",
   "/portal/admin": "Casa dos Discípulos – Portal Admin",
   "/portal/usuario": "Casa dos Discípulos – Portal do Discípulo",
   "/admin/usuarios": "Casa dos Discípulos – Gerenciar usuários",
