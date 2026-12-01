@@ -13,6 +13,8 @@ import { getUploadUrl } from "../services/uploadService";
 import { ASSETS_BASE } from "../config/api";
 import type { Modulo, Campo } from "../types";
 import Icone from "../components/ui/Icone";
+import TextoFormatado from "../components/ui/TextoFormatado";
+import { minutosDeLeitura } from "../utils/textoFormatado";
 
 const QUESTOES_TIPOS = ["multipla_escolha", "verdadeiro_falso", "discursiva", "checkbox", "select"];
 
@@ -289,7 +291,7 @@ const PreencherModulosEscolaDiscipulosUser: React.FC = () => {
         );
       }
       default:
-        return <p className="modulo-texto">{String(valor)}</p>;
+        return <TextoFormatado texto={String(valor)} />;
     }
   };
 
@@ -570,19 +572,77 @@ const PreencherModulosEscolaDiscipulosUser: React.FC = () => {
           <h2 className="su-cartao__titulo" id="su-aulas-titulo">
             <Icone nome="livro" tamanho={19} /> Aulas
           </h2>
+          {aulas.some((c) => ["texto", "textarea"].includes(String(c.tipo_campo)) && String(c.conteudo ?? "").length > 600) && (
+            <div className="su-como-estudar">
+              <p>
+                <strong>Como estudar:</strong> clique ou toque no nome de uma aula para abrir o texto, e de novo para fechar. Leia no
+                seu ritmo; dá para voltar quando quiser.
+              </p>
+              <ul>
+                <li>
+                  <span className="su-como-estudar__cor su-como-estudar__cor--resumo" aria-hidden />
+                  <span>
+                    <strong>Para guardar</strong>: o principal da aula, para lembrar.
+                  </span>
+                </li>
+                <li>
+                  <span className="su-como-estudar__cor su-como-estudar__cor--atividades" aria-hidden />
+                  <span>
+                    <strong>Atividades e reflexão</strong>: perguntas para pensar e conversar no encontro. Não precisa enviar
+                    nada por aqui.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          )}
           {aulas.length ? (
             <ol className="su-aulas">
-              {aulas.map((campo, idx) => (
-                <li key={idx} className="su-aula">
-                  <div className="su-aula__topo">
-                    <span className="ec-selo ec-selo--pergunta">
-                      {idx + 1}. {NOME_TIPO[String(campo.tipo_campo)] || "Conteúdo"}
-                    </span>
-                    {campo.label && <h3>{campo.label}</h3>}
-                  </div>
-                  <div className="su-aula__conteudo">{renderConteudo(campo) ?? <span className="su-sem-conteudo">Sem conteúdo.</span>}</div>
-                </li>
-              ))}
+              {aulas.map((campo, idx) => {
+                const tipo = String(campo.tipo_campo || "texto").toLowerCase();
+                const ehTexto = tipo === "texto" || tipo === "textarea";
+                const texto = String(campo.conteudo ?? "");
+                // Texto longo (aula da apostila) abre e fecha; o resto aparece direto
+                if (ehTexto && texto.length > 600) {
+                  return (
+                    <li key={idx} className="su-aula su-aula--texto">
+                      <details open={idx === 0}>
+                        {/* summary com um único título dentro (HTML válido); número e tempo vão nele */}
+                        <summary>
+                          <h3 className="su-aula__resumo">
+                            <span className="su-aula__numero" aria-hidden>
+                              {idx + 1}
+                            </span>
+                            <span className="su-aula__cabeca">
+                              <span className="su-aula__nome">{campo.label || `Parte ${idx + 1}`}</span>
+                              <span className="su-aula__meta">{minutosDeLeitura(texto)} min de leitura</span>
+                            </span>
+                            {/* O leitor de tela já anuncia aberto/fechado; o texto é só para quem vê */}
+                            <span className="su-aula__acao" aria-hidden>
+                              <span className="su-aula__acao-abrir">Ler</span>
+                              <span className="su-aula__acao-fechar">Fechar</span>
+                              <Icone nome="proximo" tamanho={18} className="su-aula__seta" />
+                            </span>
+                          </h3>
+                        </summary>
+                        <div className="su-aula__conteudo">
+                          <TextoFormatado texto={texto} />
+                        </div>
+                      </details>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={idx} className="su-aula">
+                    <div className="su-aula__topo">
+                      <span className="ec-selo ec-selo--pergunta">
+                        {idx + 1}. {NOME_TIPO[String(campo.tipo_campo)] || "Conteúdo"}
+                      </span>
+                      {campo.label && <h3>{campo.label}</h3>}
+                    </div>
+                    <div className="su-aula__conteudo">{renderConteudo(campo) ?? <span className="su-sem-conteudo">Sem conteúdo.</span>}</div>
+                  </li>
+                );
+              })}
             </ol>
           ) : (
             <p className="sc-vazio-conteudo">Este módulo não tem aulas cadastradas.</p>

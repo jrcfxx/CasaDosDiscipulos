@@ -1,0 +1,283 @@
+/**
+ * Texto formatado das aulas (components/ui/TextoFormatado.tsx). Prefixo tf-.
+ * Leitura longa em fundo escuro: linha confortável, títulos com respiro, citações e caixas em
+ * tons pastel da Casa (creme, dourado champanhe e um verde-sálvia para as atividades).
+ */
+.tf {
+  --tf-texto: #f3ede2;
+  --tf-suave: rgba(243, 237, 226, 0.72);
+  --tf-ouro: #e4c88f;
+  --tf-salvia: #b5cfb9;
+  --tf-borda: rgba(243, 237, 226, 0.12);
+
+  color: var(--tf-texto);
+  font-size: 1rem;
+  line-height: 1.75;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Linha de leitura confortável; tabelas podem usar a largura toda */
+.tf > :not(.tf-tabela),
+.tf-caixa > :not(.tf-tabela) {
+  max-width: 72ch;
+}
+
+.tf > :first-child {
+  margin-top: 0;
+}
+
+.tf > :last-child {
+  margin-bottom: 0;
+}
+
+.tf strong {
+  font-weight: 700;
+  color: #fbf7ef;
+}
+
+.tf a {
+  color: var(--tf-ouro);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Parágrafos e títulos ---------- */
+.tf-paragrafo {
+  margin: 0 0 1.05em;
+}
+
+.tf-titulo {
+  margin: 2.1em 0 0.7em;
+  color: var(--tf-texto);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.tf-titulo--2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--tf-borda);
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+.tf-titulo--2::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--tf-ouro);
+  transform: translateY(-0.3em);
+}
+
+.tf-titulo--3 {
+  margin-top: 1.6em;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--tf-ouro);
+}
+
+/* ---------- Citação (versículo) ---------- */
+.tf-citacao {
+  margin: 1.4em 0;
+  padding: 1rem 1.2rem 1rem 1.3rem;
+  border-left: 3px solid var(--tf-ouro);
+  border-radius: 0 14px 14px 0;
+  background: rgba(228, 200, 143, 0.07);
+}
+
+.tf-citacao blockquote {
+  margin: 0;
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: #fbf7ef;
+}
+
+.tf-citacao blockquote em {
+  font-style: normal;
+}
+
+.tf-citacao figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--tf-ouro);
+}
+
+/* ---------- Listas ---------- */
+.tf-lista {
+  margin: 0 0 1.1em;
+  padding-left: 1.4rem;
+}
+
+.tf-lista li {
+  margin: 0.35em 0;
+  padding-left: 0.2rem;
+}
+
+.tf-lista li::marker {
+  color: var(--tf-ouro);
+  font-weight: 700;
+}
+
+.tf-lista .tf-lista {
+  margin: 0.3em 0 0.5em;
+}
+
+.tf-lista .tf-lista li::marker {
+  color: var(--tf-suave);
+}
+
+/* Opção para marcar ( [ ] ) */
+.tf-lista li.tf-marcar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  list-style: none;
+  margin-left: -1.4rem;
+}
+
+.tf-caixinha {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: 0.33em;
+  border: 1.5px solid var(--tf-suave);
+  border-radius: 4px;
+}
+
+/* Lacuna para completar */
+.tf-lacuna {
+  display: inline-block;
+  width: 7em;
+  max-width: 60%;
+  height: 1em;
+  margin: 0 0.15em;
+  border-bottom: 1.5px dashed var(--tf-suave);
+  vertical-align: baseline;
+}
+
+/* ---------- Tabela ---------- */
+.tf-tabela {
+  margin: 1.2em 0 1.4em;
+  overflow-x: auto;
+  border: 1px solid var(--tf-borda);
+  border-radius: 14px;
+}
+
+.tf-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tf-tabela th {
+  padding: 0.7rem 0.85rem;
+  background: #151a1b;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tf-ouro);
+  vertical-align: bottom;
+}
+
+.tf-tabela td {
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid var(--tf-borda);
+  vertical-align: top;
+  min-width: 8rem;
+}
+
+.tf-tabela td:first-child {
+  min-width: 7rem;
+  font-weight: 700;
+}
+
+/* ---------- Caixas (resumo e atividades) ---------- */
+.tf-caixa {
+  margin: 1.6em 0;
+  padding: 1.1rem 1.25rem 0.4rem;
+  border-radius: 18px;
+}
+
+.tf-caixa__rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tf-caixa__apoio {
+  margin: -0.45rem 0 0.8rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--tf-suave);
+}
+
+.tf-caixa--resumo {
+  border: 1px solid rgba(228, 200, 143, 0.35);
+  background: linear-gradient(180deg, rgba(228, 200, 143, 0.12), rgba(228, 200, 143, 0.05));
+}
+
+.tf-caixa--resumo .tf-caixa__rotulo {
+  color: var(--tf-ouro);
+}
+
+.tf-caixa--atividades {
+  border: 1px solid rgba(181, 207, 185, 0.32);
+  background: linear-gradient(180deg, rgba(181, 207, 185, 0.1), rgba(181, 207, 185, 0.04));
+}
+
+.tf-caixa--atividades .tf-caixa__rotulo,
+.tf-caixa--atividades .tf-titulo--3,
+.tf-caixa--atividades .tf-lista li::marker {
+  color: var(--tf-salvia);
+}
+
+.tf-caixa .tf-titulo {
+  margin-top: 1.1em;
+}
+
+.tf-caixa .tf-titulo:first-of-type {
+  margin-top: 0.2em;
+}
+
+.tf-caixa .tf-titulo--2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.tf-caixa .tf-titulo--2::before {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .tf {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .tf-citacao {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .tf-caixa {
+    padding: 0.95rem 1rem 0.3rem;
+  }
+}

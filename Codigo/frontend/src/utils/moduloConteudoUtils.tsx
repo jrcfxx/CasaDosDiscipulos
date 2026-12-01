@@ -11,6 +11,7 @@ import {
   isImagePath,
 } from "../services/uploadService";
 import Icone from "../components/ui/Icone";
+import TextoFormatado from "../components/ui/TextoFormatado";
 
 export function formatarConteudoCampo(conteudo: unknown): React.ReactNode {
   if (conteudo == null || conteudo === "") return "Sem conteúdo";
@@ -59,7 +60,8 @@ export function formatarConteudoCampo(conteudo: unknown): React.ReactNode {
     try {
       parsed = JSON.parse(conteudo);
     } catch {
-      return conteudo;
+      // Texto da aula: pode ter formatação (títulos, negrito, citações, caixas...)
+      return <TextoFormatado texto={conteudo} />;
     }
 
     if (typeof parsed === "object" && parsed !== null) {

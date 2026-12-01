@@ -220,7 +220,10 @@ export default function EditorModulo({ idModulo }: { idModulo?: number }) {
                 <li>
                   <strong>Monte as aulas</strong>
                   <span>
-                    Adicione vídeos, textos e arquivos e arraste pela alça <Icone nome="arrastar" tamanho={13} /> para ordenar.
+                    Use um bloco <strong>Texto longo</strong> para cada aula (ex.: “Aula 1 · A Casa”). Os botões dele dão
+                    títulos, versículos em destaque, listas e as caixas de resumo e de atividades; a aba “Como o discípulo
+                    vê” mostra o resultado. Vídeos e arquivos entram como outros blocos. Arraste pela alça{" "}
+                    <Icone nome="arrastar" tamanho={13} /> para ordenar.
                   </span>
                 </li>
                 <li>

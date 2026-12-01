@@ -27,6 +27,7 @@ import DateField from "../fields/DateField";
 import LinkField from "../fields/LinkField";
 import UploadField from "../fields/UploadField";
 import VideoField from "../fields/VideoField";
+import EditorTextoFormatado from "./EditorTextoFormatado";
 import type { CampoDinamico, ValorCampo } from "../../types/campoConteudo";
 import { generateUid } from "../../utils/generateUid";
 
@@ -57,7 +58,7 @@ export const TIPOS_CONTEUDO: {
     nome: "Texto longo",
     icone: "livro",
     resumo: "Ensino ou leitura",
-    dica: "Escreva o ensino, a leitura ou a explicação. Quebras de linha são mantidas.",
+    dica: "Escreva o ensino ou a leitura. Use os botões para títulos, negrito, versículos, listas e caixas de resumo ou atividades; veja o resultado em “Como o discípulo vê”.",
     componente: TextareaField as CampoDinamico,
   },
   {
@@ -186,13 +187,21 @@ function Bloco({
           </label>
           {info && <p className="ec-ajuda-tipo">{info.dica}</p>}
           <div className="ec-item__corpo field-wrapper">
-            <Componente
-              id={`bloco-${bloco.uid}`}
-              name={`bloco_${bloco.uid}`}
-              label=""
-              value={bloco.conteudo}
-              onChange={(v: ValorCampo) => onMudar({ conteudo: v })}
-            />
+            {bloco.tipo === "textarea" ? (
+              <EditorTextoFormatado
+                id={`bloco-${bloco.uid}`}
+                value={typeof bloco.conteudo === "string" ? bloco.conteudo : String(bloco.conteudo ?? "")}
+                onChange={(v) => onMudar({ conteudo: v })}
+              />
+            ) : (
+              <Componente
+                id={`bloco-${bloco.uid}`}
+                name={`bloco_${bloco.uid}`}
+                label=""
+                value={bloco.conteudo}
+                onChange={(v: ValorCampo) => onMudar({ conteudo: v })}
+              />
+            )}
           </div>
         </div>
       )}

@@ -1,0 +1,231 @@
+/**
+ * Editor do "Texto longo" das aulas (components/conteudo/EditorTextoFormatado.tsx). Prefixo etf-.
+ * Mesma linguagem dos campos do editor (editorCasa.css): fundo #0f1314, borda creme suave, foco dourado.
+ */
+.etf {
+  border: 1.5px solid rgba(243, 237, 226, 0.14);
+  border-radius: 12px;
+  background: #0f1314;
+  overflow: hidden;
+}
+
+.etf:focus-within {
+  border-color: rgba(228, 200, 143, 0.6);
+}
+
+.etf-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.5rem 0;
+  border-bottom: 1px solid rgba(243, 237, 226, 0.1);
+  background: #121617;
+}
+
+.etf-abas {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.etf-aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: rgba(243, 237, 226, 0.7);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.etf-aba:hover {
+  color: #f3ede2;
+}
+
+.etf-aba--ativa {
+  border-bottom-color: #e4c88f;
+  color: #e4c88f;
+}
+
+/* Barra de botões */
+.etf-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid rgba(243, 237, 226, 0.08);
+}
+
+.etf-botao {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: #f3ede2;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.etf-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etf-botao strong {
+  font-weight: 800;
+}
+
+/* Orientação acima dos botões e aviso abaixo do texto */
+.etf-guia {
+  margin: 0;
+  padding: 0.6rem 0.95rem 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(243, 237, 226, 0.84);
+}
+
+.etf-guia strong {
+  color: #e4c88f;
+}
+
+.etf-aviso {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.6rem 0.95rem;
+  border-top: 1px solid rgba(243, 237, 226, 0.08);
+  background: rgba(228, 200, 143, 0.06);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(243, 237, 226, 0.86);
+}
+
+.etf-aviso .icone {
+  margin-top: 0.15rem;
+  color: #e4c88f;
+}
+
+.etf-aviso code {
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: rgba(243, 237, 226, 0.08);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: #e4c88f;
+}
+
+.etf-marca-titulo {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.etf-marca-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(243, 237, 226, 0.84);
+}
+
+.etf-botao:hover {
+  background: rgba(243, 237, 226, 0.08);
+  border-color: rgba(243, 237, 226, 0.14);
+}
+
+.etf-botao:active {
+  background: rgba(228, 200, 143, 0.16);
+}
+
+.etf-divisor {
+  width: 1px;
+  height: 20px;
+  margin: 0 0.25rem;
+  background: rgba(243, 237, 226, 0.14);
+}
+
+/* Caixa de texto: fonte de leitura, sem borda própria (a moldura é o .etf) */
+.etf-texto {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 0.85rem 0.95rem;
+  border: 0;
+  background: transparent;
+  color: #f3ede2;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+body:not(#_) .etf-texto:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Ajuda das marcações */
+.etf-ajuda {
+  padding: 0.5rem 0.95rem 0.7rem;
+  border-top: 1px solid rgba(243, 237, 226, 0.08);
+  font-size: 0.78rem;
+  color: rgba(243, 237, 226, 0.8);
+}
+
+.etf-ajuda summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: rgba(243, 237, 226, 0.84);
+}
+
+.etf-ajuda dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.35rem 1rem;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.etf-ajuda dl div {
+  display: flex;
+  flex-direction: column;
+}
+
+.etf-ajuda dt {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: #e4c88f;
+}
+
+.etf-ajuda dd {
+  margin: 0;
+}
+
+.etf-ajuda p {
+  margin: 0.3rem 0 0;
+}
+
+/* Pré-visualização */
+.etf-previa {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 1.2rem 1.3rem 1.5rem;
+}
+
+.etf-vazio {
+  margin: 0;
+  font-style: italic;
+  color: rgba(243, 237, 226, 0.66);
+}
