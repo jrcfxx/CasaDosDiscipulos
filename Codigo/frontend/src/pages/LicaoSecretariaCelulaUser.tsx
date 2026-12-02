@@ -11,7 +11,7 @@ import PaginaSecretaria, {
   filtrarItens,
 } from "../components/secretaria/PaginaSecretaria";
 import licaoService, { type Licao } from "../services/licaoService";
-import { formatarConteudoCampo } from "../utils/moduloConteudoUtils";
+import PreviaConteudo from "../components/modulos/PreviaConteudo";
 import Icone from "../components/ui/Icone";
 
 const NOME_TIPO: Record<string, string> = {
@@ -102,17 +102,7 @@ const LicaoSecretariaCelulaUser: React.FC = () => {
               <Icone nome="livro" tamanho={17} /> Material do encontro
             </h3>
             {campos.length > 0 ? (
-              <ol className="ec-previa">
-                {campos.map((campo, i) => (
-                  <li key={i} className="campo-card campo-card--pergunta">
-                    <span className="ec-selo ec-selo--pergunta">
-                      {i + 1}. {NOME_TIPO[String(campo.tipo_campo)] || "Conteúdo"}
-                    </span>
-                    <div className="campo-label">{campo.label || "Sem título"}</div>
-                    <div className="campo-conteudo">{formatarConteudoCampo(campo.conteudo)}</div>
-                  </li>
-                ))}
-              </ol>
+              <PreviaConteudo campos={campos} nomeDoTipo={(t) => NOME_TIPO[t] || "Conteúdo"} />
             ) : (
               <p className="sc-vazio-conteudo">Esta lição ainda não tem material.</p>
             )}

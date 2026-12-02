@@ -16,6 +16,7 @@ import ConfirmModal from "../components/ui/ConfirmModal";
 import FocusTrapComponent from "../components/ui/FocusTrap";
 import BotaoCarregando from "../components/ui/BotaoCarregando";
 import Icone from "../components/ui/Icone";
+import PreviaConteudo from "../components/modulos/PreviaConteudo";
 import EditorBlocos, { TIPOS_CONTEUDO, blocosDosCampos, type BlocoConteudo } from "../components/conteudo/EditorBlocos";
 import { renderVideoPreview } from "../components/conteudo/renderVideoPreview";
 
@@ -504,19 +505,11 @@ const LicoesSecretariaAdmin: React.FC = () => {
                 <Icone nome="olho" tamanho={17} /> Como o líder vê
               </h3>
               {qtd(selecionada) > 0 ? (
-              <ol className="ec-previa">
-                {(selecionada.campos || []).map((c, i) => (
-                  <li key={i} className="campo-card campo-card--pergunta">
-                    <span className="ec-selo ec-selo--pergunta">
-                      {i + 1}. {nomeDoTipo(String(c.tipo_campo || tipoPorId(c.id_campo) || ""))}
-                    </span>
-                    <div className="campo-label">{c.label || "Sem título"}</div>
-                    <div className="campo-conteudo">
-                      <ConteudoNoPainel valor={c.conteudo} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <PreviaConteudo
+                campos={(selecionada.campos || []).map((c) => ({ ...c, tipo_campo: c.tipo_campo || tipoPorId(c.id_campo) || "" }))}
+                nomeDoTipo={(t) => nomeDoTipo(t)}
+                renderCorpo={(c) => <ConteudoNoPainel valor={c.conteudo} />}
+              />
               ) : (
                 <p className="sc-vazio-conteudo">Esta lição ainda não tem conteúdo. Clique em Editar lição para montar o material.</p>
               )}

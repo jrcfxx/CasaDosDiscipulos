@@ -139,3 +139,21 @@
     transition: none;
   }
 }
+
+/* Linha só informativa (ex.: pergunta de formulário): não abre */
+.pm-item__botao--fixo {
+  cursor: default;
+}
+
+.pm-item__botao--fixo:hover {
+  background: transparent;
+}
+
+/* Pergunta de quiz */
+.pm-item--destaque {
+  border-left: 4px solid #c1d3e4;
+}
+
+.pm-item__tipo--destaque {
+  color: #d3eaff;
+}

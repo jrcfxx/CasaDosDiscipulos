@@ -63,6 +63,7 @@ import type { ResumoCampoResposta } from "../services/formularioRespostaService"
 import { useAcao } from "../hooks/useAcao";
 import BotaoCarregando from "../components/ui/BotaoCarregando";
 import Icone, { type NomeIcone } from "../components/ui/Icone";
+import { ListaPrevia } from "../components/modulos/PreviaConteudo";
 
 /* TYPES */
 type Formulario = {
@@ -934,23 +935,18 @@ export default function FormulariosSecretariaCelulasAdmin() {
                 </h3>
                 {selectedFormulario.campos && selectedFormulario.campos.length > 0 ? (
                   <div className="formulario-fields">
-                    <ol className="ec-previa">
-                      {selectedFormulario.campos.map((campo, index) => {
+                    <ListaPrevia
+                      itens={selectedFormulario.campos.map((campo) => {
                         const tipo = String(
                           campo.tipo_campo || availableFields.find((a) => a.id_campo === campo.id_campo)?.tipo_campo || ""
                         );
-                        return (
-                          <li key={index} className="campo-card campo-card--pergunta">
-                            <span className="ec-selo ec-selo--pergunta">
-                              {index + 1}. {INFO_CAMPO[tipo]?.nome || "Campo"}
-                              {campo.obrigatorio ? " · obrigatório" : ""}
-                            </span>
-                            <div className="campo-label">{campo.label || "Sem título"}</div>
-                            <div className="campo-conteudo">{INFO_CAMPO[tipo]?.dica}</div>
-                          </li>
-                        );
+                        return {
+                          titulo: campo.label || "",
+                          tipo: INFO_CAMPO[tipo]?.nome || "Campo",
+                          resumo: [campo.obrigatorio ? "obrigatório" : "", INFO_CAMPO[tipo]?.dica || ""].filter(Boolean).join(" · "),
+                        };
                       })}
-                    </ol>
+                    />
                   </div>
                 ) : (
                   <p className="sc-vazio-conteudo">Este formulário ainda não tem perguntas. Clique em Editar formulário para montar.</p>

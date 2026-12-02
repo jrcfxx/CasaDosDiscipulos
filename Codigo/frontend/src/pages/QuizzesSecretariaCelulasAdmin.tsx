@@ -63,6 +63,7 @@ import { renderVideoPreview } from "../components/conteudo/renderVideoPreview";
 import { useAcao } from "../hooks/useAcao";
 import BotaoCarregando from "../components/ui/BotaoCarregando";
 import Icone, { type NomeIcone } from "../components/ui/Icone";
+import { ListaPrevia } from "../components/modulos/PreviaConteudo";
 
 /* TYPES */
 type Quiz = {
@@ -1186,30 +1187,35 @@ export default function QuizzesSecretariaCelulasAdmin() {
                 <Icone nome="olho" tamanho={17} /> Como o aluno vê
               </h3>
               {selectedQuiz.campos && selectedQuiz.campos.length > 0 ? (
-                <ol className="ec-previa">
-                  {selectedQuiz.campos.map((campo, index) => {
+                <ListaPrevia
+                  itens={selectedQuiz.campos.map((campo) => {
                     const tipo = tipoDoCampo(campo);
                     const ehPergunta = TIPOS_PERGUNTA.includes(tipo);
-                    return (
-                      <li key={index} className={`campo-card ${ehPergunta ? "campo-card--pergunta" : ""}`}>
-                        <span className={`ec-selo ${ehPergunta ? "ec-selo--pergunta" : "ec-selo--apoio"}`}>
-                          {index + 1}. {INFO_TIPO[tipo]?.nome || "Conteúdo"}
-                          {ehPergunta ? ` · ${PONTOS_POR_PERGUNTA} pts` : ""}
-                        </span>
-                        <div className="campo-label">{campo.label || "Sem título"}</div>
-                        {tipo === "verdadeiro_falso" ? (
-                          <div className="campo-conteudo">
-                            Resposta certa: <strong>{String(campo.conteudo) === "true" ? "Verdadeiro" : "Falso"}</strong>
-                          </div>
-                        ) : tipo !== "discursiva" ? (
-                          <div className="campo-conteudo">{formatarConteudoCampo(campo.conteudo)}</div>
-                        ) : (
-                          <div className="campo-conteudo">O aluno responde escrevendo.</div>
-                        )}
-                      </li>
-                    );
+                    const nome = INFO_TIPO[tipo]?.nome || "Conteúdo";
+                    if (tipo === "verdadeiro_falso") {
+                      return {
+                        titulo: campo.label || "",
+                        tipo: `${nome} · ${PONTOS_POR_PERGUNTA} pts`,
+                        destaque: true,
+                        resumo: `resposta certa: ${String(campo.conteudo) === "true" ? "Verdadeiro" : "Falso"}`,
+                      };
+                    }
+                    if (tipo === "discursiva") {
+                      return {
+                        titulo: campo.label || "",
+                        tipo: `${nome} · ${PONTOS_POR_PERGUNTA} pts`,
+                        destaque: true,
+                        resumo: "o aluno responde escrevendo",
+                      };
+                    }
+                    return {
+                      titulo: campo.label || "",
+                      tipo: ehPergunta ? `${nome} · ${PONTOS_POR_PERGUNTA} pts` : nome,
+                      destaque: ehPergunta,
+                      corpo: () => formatarConteudoCampo(campo.conteudo),
+                    };
                   })}
-                </ol>
+                />
               ) : (
                 <p className="sc-vazio-conteudo">Este quiz ainda não tem perguntas. Clique em Editar quiz para adicionar.</p>
               )}

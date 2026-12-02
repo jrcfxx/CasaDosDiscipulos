@@ -15,7 +15,7 @@ import RankingCard, { type RankItem, type MinhaPosicao } from "../components/mod
 import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarRanking } from "../utils/exportacoes";
 import { useAuth } from "../hooks/useAuth";
-import { formatarConteudoCampo } from "../utils/moduloConteudoUtils";
+import PreviaConteudo from "../components/modulos/PreviaConteudo";
 import BotaoPdfModulo from "../components/modulos/BotaoPdfModulo";
 import moduloService from "../services/moduloService";
 import Icone, { type NomeIcone } from "../components/ui/Icone";
@@ -298,17 +298,7 @@ const ModulosEscolaDiscipulosUser: React.FC = () => {
             </div>
             {sel.campos && sel.campos.length > 0 ? (
               selLiberado ? (
-                <ol className="ec-previa">
-                  {sel.campos.map((campo, i) => (
-                    <li key={i} className="campo-card campo-card--pergunta">
-                      <span className="ec-selo ec-selo--pergunta">
-                        {i + 1}. {NOME_TIPO[String(campo.tipo_campo)] || "Conteúdo"}
-                      </span>
-                      <div className="campo-label">{campo.label || "Sem título"}</div>
-                      <div className="campo-conteudo">{formatarConteudoCampo(campo.conteudo)}</div>
-                    </li>
-                  ))}
-                </ol>
+                <PreviaConteudo campos={sel.campos} nomeDoTipo={(t) => NOME_TIPO[t] || "Conteúdo"} />
               ) : (
                 <ol className="su-sumario">
                   {sel.campos.map((campo, i) => (
