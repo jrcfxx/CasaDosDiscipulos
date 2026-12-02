@@ -40,7 +40,7 @@ import { exportarRanking } from "../utils/exportacoes";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import DarPontosModal from "../components/ui/DarPontosModal";
 import Toast from "../components/ui/Toast";
-import { formatarConteudoCampo } from "../utils/moduloConteudoUtils";
+import PreviaConteudo from "../components/modulos/PreviaConteudo";
 import BotaoPdfModulo from "../components/modulos/BotaoPdfModulo";
 import moduloService, { type QuizVinculado } from "../services/moduloService";
 import usuarioService from "../services/usuarioService";
@@ -399,17 +399,7 @@ const ModulosEscolaDiscipulosAdmin: React.FC = () => {
                 <Icone nome="olho" tamanho={17} /> Como o discípulo vê
               </h3>
               {selectedModulo.campos && selectedModulo.campos.length > 0 ? (
-                <ol className="ec-previa">
-                  {selectedModulo.campos.map((campo, index) => (
-                    <li key={index} className="campo-card campo-card--pergunta">
-                      <span className="ec-selo ec-selo--pergunta">
-                        {index + 1}. {NOME_TIPO[String(campo.tipo_campo)] || "Conteúdo"}
-                      </span>
-                      <div className="campo-label">{campo.label || "Sem título"}</div>
-                      <div className="campo-conteudo">{formatarConteudoCampo(campo.conteudo)}</div>
-                    </li>
-                  ))}
-                </ol>
+                <PreviaConteudo campos={selectedModulo.campos} nomeDoTipo={(t) => NOME_TIPO[t] || "Conteúdo"} />
               ) : (
                 <p className="sc-vazio-conteudo">Este módulo ainda não tem conteúdo. Clique em Editar módulo para adicionar vídeos, textos e arquivos.</p>
               )}
