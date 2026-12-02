@@ -26,6 +26,12 @@ export interface StatusVerificacao {
   };
 }
 
+export interface CanaisVerificacao {
+  email: boolean;
+  whatsapp: boolean;
+  whatsapp_detalhe: { configurado: boolean; conectado: boolean; estado: string; checado_em: string | null };
+}
+
 /** Erro da API com a mensagem para a pessoa e o código do motivo (CODIGO_INCORRETO, AGUARDE...) */
 export class ErroVerificacao extends Error {
   constructor(
@@ -89,6 +95,11 @@ const verificacaoService = {
     } catch (e) {
       throw erro(e, "Não foi possível salvar.");
     }
+  },
+
+  /** Secretaria: e-mail e WhatsApp da Casa estão funcionando? */
+  async canais(atualizar = false): Promise<CanaisVerificacao> {
+    return (await api.get<CanaisVerificacao>("/verificacao/canais", { params: atualizar ? { atualizar: 1 } : undefined })).data;
   },
 
   /** Secretaria: volta a pedir o WhatsApp de quem tinha dispensado */

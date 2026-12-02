@@ -22,6 +22,7 @@
     "test:formularios": "node scripts/testRelatorioFormulario.js",
     "test:auth": "node scripts/testAuth.js",
     "test:verificacao": "node scripts/testVerificacao.js",
+    "test:whatsapp": "node scripts/testWhatsApp.js",
     "qa:escala": "node scripts/qaEscalaApi.js",
     "qa:modulos-formularios": "node scripts/qaModuloFormulario.js",
     "qa:eventos": "node scripts/qaEventos.js",

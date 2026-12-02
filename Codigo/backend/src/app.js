@@ -31,6 +31,7 @@ import segurancaRoutes from "./routes/segurancaRoutes.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import { verificarAmbiente } from "./config/ambiente.js";
 import { iniciarJobModulosWhatsApp } from "./jobs/whatsappModulosJob.js";
+import WhatsAppService from "./services/WhatsAppService.js";
 import { iniciarJobConcluirEscalas } from "./jobs/escalaConcluirJob.js";
 import { iniciarJobLimpezaSeguranca } from "./jobs/segurancaLimpezaJob.js";
 
@@ -183,6 +184,7 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
+  WhatsAppService.iniciarMonitor(); // confere a cada minuto se o celular da Casa está conectado
   iniciarJobModulosWhatsApp();
   iniciarJobConcluirEscalas();
   iniciarJobLimpezaSeguranca();

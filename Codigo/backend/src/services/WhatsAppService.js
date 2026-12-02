@@ -28,11 +28,65 @@ function normalizarTelefone(telefone) {
 }
 
 /**
- * Verifica se o WhatsApp está configurado e disponível
+ * Verifica se o WhatsApp está configurado
  * Exige URL, API key e flag explícita WHATSAPP_ENABLED=true
  */
 function estaConfigurado() {
   return Boolean(WHATSAPP_ENABLED && EVOLUTION_API_URL && EVOLUTION_API_KEY);
+}
+
+// ------------------------------------------------------------------ conexão do celular
+/**
+ * Estado real da instância na Evolution ("open" = celular conectado), conferido a cada minuto.
+ * Configurado não basta: se o celular desconectar (QR expirado, troca de chip), o sistema para de
+ * exigir a confirmação por WhatsApp e não tenta enviar — ninguém fica preso esperando um código.
+ */
+const INTERVALO_STATUS_MS = 60_000;
+let conectado = false;
+let ultimaChecagem = null;
+let ultimoEstado = "desconhecido";
+let monitor = null;
+
+async function checarConexao() {
+  if (!estaConfigurado()) {
+    conectado = false;
+    ultimoEstado = "nao_configurado";
+    return conectado;
+  }
+  let estado = "erro";
+  try {
+    const url = `${EVOLUTION_API_URL.replace(/\/$/, "")}/instance/connectionState/${EVOLUTION_INSTANCE}`;
+    const res = await fetch(url, { headers: { apikey: EVOLUTION_API_KEY }, signal: AbortSignal.timeout(8000) });
+    const data = await res.json().catch(() => ({}));
+    estado = String(data?.instance?.state || data?.state || (res.ok ? "desconhecido" : `http_${res.status}`));
+  } catch (err) {
+    estado = err?.name === "TimeoutError" ? "sem_resposta" : "inacessivel";
+  }
+  const agora = estado === "open";
+  if (agora !== conectado || estado !== ultimoEstado) {
+    console.log(agora ? "[WhatsApp] Celular conectado: envios ligados." : `[WhatsApp] Sem conexão (${estado}): envios e confirmação por WhatsApp pausados.`);
+  }
+  conectado = agora;
+  ultimoEstado = estado;
+  ultimaChecagem = new Date();
+  return conectado;
+}
+
+/** Começa a acompanhar a conexão (chamado ao subir a API) */
+function iniciarMonitor() {
+  if (monitor || !estaConfigurado()) return;
+  checarConexao();
+  monitor = setInterval(checarConexao, INTERVALO_STATUS_MS);
+  monitor.unref?.();
+}
+
+/** Configurado E com o celular conectado agora */
+function estaConectado() {
+  return estaConfigurado() && conectado;
+}
+
+function situacao() {
+  return { configurado: estaConfigurado(), conectado: estaConectado(), estado: ultimoEstado, checado_em: ultimaChecagem };
 }
 
 /** Mostra só o começo e o fim do número nos logs (dado pessoal) */
@@ -76,7 +130,15 @@ async function enviarAgora(numeroE164, mensagem) {
       return { ok: true };
     }
 
-    const errMsg = data?.message || data?.error || res.statusText || `HTTP ${res.status}`;
+    // Número que não tem WhatsApp: a Evolution responde 400 com "exists": false
+    const semWhatsApp = /"exists"\s*:\s*false/.test(JSON.stringify(data));
+    if (semWhatsApp) {
+      console.error("[WhatsApp] Número sem WhatsApp:", destino);
+      return { ok: false, semWhatsApp: true, error: "Número sem WhatsApp" };
+    }
+    // Instância caiu no meio do caminho: atualiza o estado já
+    if (res.status === 404 || /not connected|connection closed|closed/i.test(JSON.stringify(data))) checarConexao();
+    const errMsg = typeof data?.message === "string" ? data.message : data?.error || res.statusText || `HTTP ${res.status}`;
     console.error("[WhatsApp] Erro ao enviar para", destino, "-", errMsg);
     return { ok: false, error: String(errMsg) };
   } catch (err) {
@@ -94,14 +156,19 @@ async function enviarAgora(numeroE164, mensagem) {
  * @param {string} mensagem - Texto a enviar
  * @returns {Promise<{ ok: boolean, error?: string }>}
  */
-function enviarMensagem(numero, mensagem) {
+function enviarMensagem(numero, mensagem, { prioridade = false } = {}) {
   if (!estaConfigurado()) {
     return Promise.resolve({ ok: false, error: "WhatsApp não configurado (EVOLUTION_API_URL)" });
+  }
+  if (!conectado) {
+    return Promise.resolve({ ok: false, error: "WhatsApp da Casa desconectado" });
   }
   const numeroE164 = normalizarTelefone(numero);
   if (!numeroE164) {
     return Promise.resolve({ ok: false, error: "Número de telefone inválido" });
   }
+  // Código de confirmação: a pessoa está esperando na tela, então não entra atrás dos avisos
+  if (prioridade) return enviarAgora(numeroE164, mensagem);
   const tarefa = fila.then(() => enviarAgora(numeroE164, mensagem));
   fila = tarefa.then(
     () => esperar(INTERVALO_MS),
@@ -109,6 +176,11 @@ function enviarMensagem(numero, mensagem) {
   );
   return tarefa;
 }
+
+const SITE = (process.env.SITE_URL || "https://casadosdiscipulos.com.br").replace(/\/$/, "");
+const LINK_ESCALA = `${SITE}/usuario/escala?ver=minhas`;
+/** Avisa que ninguém lê as respostas deste número */
+const RODAPE = "_Mensagem automática da Casa dos Discípulos. Não é preciso responder._";
 
 /** Labels amigáveis para campos de detalhes da atribuição */
 const LABELS_DETALHES = {
@@ -195,9 +267,9 @@ async function notificarEscalacao(usuario, evento, areaNome, detalhesAtribuicao 
     evento?.descricao ? `\n📝 ${evento.descricao}` : null,
     linhasDetalhes.length ? `\n✨ *Sua participação:*\n${linhasDetalhes.join("\n")}` : null,
     "",
-    "Acesse o sistema para confirmar e ver mais informações.",
+    `Veja tudo no sistema: ${LINK_ESCALA}`,
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ].filter(Boolean);
 
   const mensagem = linhas.join("\n");
@@ -228,9 +300,9 @@ async function notificarAtribuicaoAtualizada(usuario, evento, areaNome, detalhes
     dataHoraFmt ? `📅 ${dataHoraFmt}` : null,
     linhasDetalhes.length ? `\n✨ *Novos detalhes:*\n${linhasDetalhes.join("\n")}` : null,
     "",
-    "Confira as alterações no sistema.",
+    `Confira no sistema: ${LINK_ESCALA}`,
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ].filter(Boolean);
 
   return enviarMensagem(usuario.telefone, linhas.join("\n"));
@@ -259,7 +331,7 @@ async function notificarAtribuicaoRemovida(usuario, evento, areaNome) {
     "",
     "Caso tenha dúvidas, entre em contato com a liderança.",
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ];
 
   return enviarMensagem(usuario.telefone, linhas.join("\n"));
@@ -305,9 +377,9 @@ async function notificarEventoAtualizado(usuario, evento, areaNome, detalhesAtri
     evento?.descricao ? `\n📝 ${evento.descricao}` : null,
     linhasDetalhes.length ? `\n✨ *Sua participação:*\n${linhasDetalhes.join("\n")}` : null,
     "",
-    "Confira os detalhes atualizados no sistema.",
+    `Confira os detalhes no sistema: ${LINK_ESCALA}`,
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ].filter(Boolean);
 
   return enviarMensagem(usuario.telefone, linhas.join("\n"));
@@ -332,7 +404,7 @@ async function notificarEventoCancelado(usuario, eventoTitulo, dataFmt) {
     "",
     "Você não precisa mais se apresentar para este evento. Em caso de dúvidas, fale com a liderança.",
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ];
 
   return enviarMensagem(usuario.telefone, linhas.join("\n"));
@@ -363,7 +435,7 @@ async function notificarModulosPendentes(usuario, modulosPendentes) {
     "",
     "Estes módulos fazem parte do seu percurso. Acesse o sistema e conclua para avançar no seu nível.",
     "",
-    "— Casa dos Discípulos",
+    RODAPE,
   ];
 
   return enviarMensagem(usuario.telefone, linhas.join("\n"));
@@ -371,6 +443,10 @@ async function notificarModulosPendentes(usuario, modulosPendentes) {
 
 export default {
   enviarMensagem,
+  estaConectado,
+  iniciarMonitor,
+  checarConexao,
+  situacao,
   notificarEscalacao,
   notificarAtribuicaoAtualizada,
   notificarAtribuicaoRemovida,

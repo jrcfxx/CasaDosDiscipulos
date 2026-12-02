@@ -39,7 +39,7 @@ import ministerioService from "../services/ministerioService";
 import { useAcao } from "../hooks/useAcao";
 import SortableNivelRow from "../components/gerirUser/SortableNivelRow";
 import ModalUsuario from "../components/gerirUser/ModalUsuario";
-import verificacaoService from "../services/verificacaoService";
+import verificacaoService, { type CanaisVerificacao } from "../services/verificacaoService";
 import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarUsuarios } from "../utils/exportacoes";
 import { tempoRelativo } from "../utils/eventosSeguranca";
@@ -147,6 +147,12 @@ export default function GerenciarUsuarios() {
     setToast(msg);
     setToastVariant(variant);
   };
+
+  // Situação do e-mail e do WhatsApp da Casa (para a secretaria saber se os avisos estão saindo)
+  const [canais, setCanais] = useState<CanaisVerificacao | null>(null);
+  useEffect(() => {
+    verificacaoService.canais().then(setCanais).catch(() => setCanais(null));
+  }, []);
 
   /** Volta a pedir a confirmação do WhatsApp de quem tinha declarado que não usa */
   const pedirWhatsAppDeNovo = async (u: Usuario) => {
@@ -847,6 +853,26 @@ export default function GerenciarUsuarios() {
                   </div>
                 </div>
 
+                {canais && (
+                  <div className="gr-canais" aria-label="Situação dos envios da Casa">
+                    <span className={`gr-canal${canais.email ? " gr-canal--ok" : ""}`}>
+                      <span className="gr-canal__ponto" aria-hidden />
+                      E-mail {canais.email ? "funcionando" : "não configurado"}
+                    </span>
+                    <span
+                      className={`gr-canal${canais.whatsapp ? " gr-canal--ok" : canais.whatsapp_detalhe.configurado ? " gr-canal--alerta" : ""}`}
+                    >
+                      <span className="gr-canal__ponto" aria-hidden />
+                      {canais.whatsapp && !canais.whatsapp_detalhe.configurado
+                        ? "WhatsApp em modo de teste (códigos no log do servidor)"
+                        : canais.whatsapp
+                        ? "WhatsApp da Casa conectado"
+                        : canais.whatsapp_detalhe.configurado
+                          ? "WhatsApp da Casa desconectado: avisos e confirmação pelo WhatsApp pausados"
+                          : "WhatsApp não configurado"}
+                    </span>
+                  </div>
+                )}
                 <p className="gr-contagem" role="status" aria-live="polite">
                   {loading ? "Carregando…" : `${usuariosFiltrados.length} ${usuariosFiltrados.length === 1 ? "pessoa" : "pessoas"}`}
                   {filtrando && !loading && (

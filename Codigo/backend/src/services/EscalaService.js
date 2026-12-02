@@ -60,6 +60,24 @@ function exigirDataIso(data) {
   }
 }
 
+/** Atribuições agrupadas por pessoa (Map id_usuario -> atribuições), na ordem em que aparecem */
+export function agruparPorPessoa(atribuicoes) {
+  const mapa = new Map();
+  for (const a of atribuicoes || []) {
+    if (!mapa.has(a.id_usuario)) mapa.set(a.id_usuario, []);
+    mapa.get(a.id_usuario).push(a);
+  }
+  return mapa;
+}
+
+/** Uma função: área e detalhes dela. Várias: "Louvor, Mídia e Recepção" (detalhes ficam no sistema) */
+export function resumoDasFuncoes(attrs) {
+  const nomes = [...new Set(attrs.map((a) => a.area_nome).filter(Boolean))];
+  if (attrs.length === 1) return { area: attrs[0].area_nome, detalhes: attrs[0].detalhes ?? null };
+  const area = nomes.length > 1 ? `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}` : nomes[0] || "";
+  return { area, detalhes: null };
+}
+
 class EscalaService {
   /** detalhes vêm do banco como texto JSON (ou já como objeto) */
   _lerDetalhes(d) {
@@ -1876,11 +1894,13 @@ class EscalaService {
         area_nome: attr.area_nome,
       }))
     );
+    // Uma mensagem por pessoa, mesmo que ela sirva em mais de uma função no mesmo evento
     const contatos = await this._contatosWhatsApp([...escalados]);
-    for (const attr of atribuicoes) {
-      const c = contatos.get(attr.id_usuario);
+    for (const [idUsuario, attrs] of agruparPorPessoa(atribuicoes)) {
+      const c = contatos.get(idUsuario);
       if (!c) continue;
-      WhatsAppService.notificarEscalacao(c, evento, attr.area_nome, attr.detalhes).catch((err) =>
+      const { area, detalhes } = resumoDasFuncoes(attrs);
+      WhatsAppService.notificarEscalacao(c, evento, area, detalhes).catch((err) =>
         console.error("[WhatsApp] Erro ao notificar escalação:", err?.message || err)
       );
     }
@@ -2014,15 +2034,19 @@ class EscalaService {
     );
   }
 
-  /** Nome e telefone de quem pode receber WhatsApp (uma consulta para todos) */
+  /**
+   * Nome e telefone de quem pode receber WhatsApp (uma consulta para todos).
+   * Só números confirmados por código: informação da escala nunca vai para número errado.
+   */
   async _contatosWhatsApp(idsUsuarios) {
     const mapa = new Map();
-    if (!WhatsAppService.estaConfigurado() || !idsUsuarios?.length) return mapa;
+    if (!WhatsAppService.estaConectado() || !idsUsuarios?.length) return mapa;
     const rows = await knex("usuario")
       .whereIn("id_usuario", idsUsuarios)
       .where("ativo", true)
       .whereNotNull("telefone")
       .where("telefone", "!=", "")
+      .whereNotNull("telefone_verificado_em")
       .select("id_usuario", "nome", "telefone");
     for (const r of rows) mapa.set(r.id_usuario, { nome: r.nome, telefone: r.telefone });
     return mapa;
@@ -2041,9 +2065,10 @@ class EscalaService {
       area_nome: areaNome,
     });
 
-    if (WhatsAppService.estaConfigurado()) {
+    if (WhatsAppService.estaConectado()) {
       const usuario = await UsuarioModel.getById(idUsuario);
-      if (usuario?.telefone) {
+      // Só número confirmado por código
+      if (usuario?.telefone && usuario.telefone_verificado_em) {
         // Não aguarda: a mensagem entra na fila do WhatsApp e a tela responde na hora
         WhatsAppService.notificarEscalacao(
           { nome: usuario.nome, telefone: usuario.telefone },
@@ -2073,9 +2098,10 @@ class EscalaService {
       mensagem: `Sua participação em ${areaNome} foi atualizada. Confira os detalhes no sistema.`,
       area_nome: areaNome,
     });
-    if (WhatsAppService.estaConfigurado()) {
+    if (WhatsAppService.estaConectado()) {
       const usuario = await UsuarioModel.getById(idUsuario);
-      if (usuario?.telefone) {
+      // Só número confirmado por código
+      if (usuario?.telefone && usuario.telefone_verificado_em) {
         WhatsAppService.notificarAtribuicaoAtualizada(
           { nome: usuario.nome, telefone: usuario.telefone },
           evento,
@@ -2095,9 +2121,10 @@ class EscalaService {
       mensagem: `Área ${areaNome}. Entre em contato com a liderança em caso de dúvidas.`,
       area_nome: areaNome,
     });
-    if (WhatsAppService.estaConfigurado()) {
+    if (WhatsAppService.estaConectado()) {
       const usuario = await UsuarioModel.getById(idUsuario);
-      if (usuario?.telefone) {
+      // Só número confirmado por código
+      if (usuario?.telefone && usuario.telefone_verificado_em) {
         WhatsAppService.notificarAtribuicaoRemovida(
           { nome: usuario.nome, telefone: usuario.telefone },
           evento,
@@ -2121,15 +2148,13 @@ class EscalaService {
       }))
     );
     const contatos = await this._contatosWhatsApp(atribuicoes.map((a) => a.id_usuario));
-    for (const attr of atribuicoes) {
-      const c = contatos.get(attr.id_usuario);
+    for (const [idUsuario, attrs] of agruparPorPessoa(atribuicoes)) {
+      const c = contatos.get(idUsuario);
       if (!c) continue;
-      WhatsAppService.notificarEventoAtualizado(
-        c,
-        evento,
-        attr.area_nome,
-        areasSubstituidas ? null : attr.detalhes
-      ).catch((err) => console.error("[WhatsApp] Erro ao notificar evento atualizado:", err?.message || err));
+      const { area, detalhes } = resumoDasFuncoes(attrs);
+      WhatsAppService.notificarEventoAtualizado(c, evento, area, areasSubstituidas ? null : detalhes).catch((err) =>
+        console.error("[WhatsApp] Erro ao notificar evento atualizado:", err?.message || err)
+      );
     }
   }
 

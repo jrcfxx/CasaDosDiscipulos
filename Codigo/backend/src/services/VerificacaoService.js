@@ -29,9 +29,9 @@ const MAX_ENVIOS_POR_HORA = 5;
 
 export const CANAIS = ["email", "whatsapp"];
 
-/** WhatsApp pode ser exigido? (Evolution conectada, ou modo console em desenvolvimento) */
+/** WhatsApp pode ser exigido? (celular da Casa conectado agora, ou modo console em desenvolvimento) */
 function whatsappDisponivel() {
-  return WhatsAppService.estaConfigurado() || modoConsole();
+  return WhatsAppService.estaConectado() || modoConsole();
 }
 
 export function canaisDisponiveis() {
@@ -216,6 +216,13 @@ const VerificacaoService = {
     if (!r.ok) {
       // Não conta como envio: libera pedir de novo
       await knex("verificacao_contato").where({ id: idNovo }).del();
+      if (r.semWhatsApp) {
+        const erro = new ValidationError(
+          "Esse número não tem WhatsApp. Confira o número em \"Corrigir\" ou, se você não usa WhatsApp, toque em \"Não uso WhatsApp\"."
+        );
+        erro.codigo = "SEM_WHATSAPP";
+        throw erro;
+      }
       throw new ValidationError(
         canal === "email"
           ? "Não conseguimos enviar o e-mail agora. Confira o endereço ou tente de novo em instantes."
@@ -337,14 +344,15 @@ async function enviarWhatsApp(destino, nome, codigo) {
     `Ele vale por ${VALIDADE_MIN} minutos. Não compartilhe com ninguém: a Casa nunca pede este código.`,
     "Se não foi você, ignore esta mensagem.",
   ].join("\n");
-  if (!WhatsAppService.estaConfigurado()) {
+  if (!WhatsAppService.estaConectado()) {
     if (modoConsole()) {
       console.log(`[WhatsApp · desenvolvimento] Código para ${String(destino).slice(0, 4)}*****: ${codigo}`);
       return { ok: true };
     }
     return { ok: false, error: "WhatsApp não configurado" };
   }
-  return WhatsAppService.enviarMensagem(destino, texto);
+  // Fura a fila dos avisos: a pessoa está esperando o código na tela
+  return WhatsAppService.enviarMensagem(destino, texto, { prioridade: true });
 }
 
 export default VerificacaoService;

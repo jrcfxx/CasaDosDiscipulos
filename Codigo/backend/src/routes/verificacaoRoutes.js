@@ -7,6 +7,8 @@ import validate from "../middlewares/validate.js";
 import VerificacaoService from "../services/VerificacaoService.js";
 import { ValidationError } from "../utils/AppError.js";
 import UsuarioService from "../services/UsuarioService.js";
+import WhatsAppService from "../services/WhatsAppService.js";
+import { canaisDisponiveis } from "../services/VerificacaoService.js";
 
 /**
  * Verificação de e-mail e WhatsApp da própria conta (/api/verificacao).
@@ -83,6 +85,17 @@ router.put("/telefone", limitePorIp, validate(telefoneSchema), async (req, res, 
 router.post("/whatsapp/dispensar", async (req, res, next) => {
   try {
     res.json(await VerificacaoService.dispensarWhatsApp(req.usuario.id_usuario, req));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// Secretaria: os canais estão funcionando? (WhatsApp da Casa conectado, e-mail configurado)
+router.get("/canais", adminOnly, async (req, res, next) => {
+  try {
+    const whatsapp = WhatsAppService.situacao();
+    if (whatsapp.configurado && req.query.atualizar) await WhatsAppService.checarConexao();
+    res.json({ ...canaisDisponiveis(), whatsapp_detalhe: WhatsAppService.situacao() });
   } catch (e) {
     next(e);
   }

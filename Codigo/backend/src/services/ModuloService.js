@@ -708,7 +708,7 @@ const ModuloService = {
       .where({ ativo: true })
       .whereNotNull("telefone")
       .where("telefone", "!=", "")
-      .select("id_usuario", "nome", "telefone");
+      .select("id_usuario", "nome", "telefone", "telefone_verificado_em");
 
     const resultado = [];
     for (const u of usuarios) {
