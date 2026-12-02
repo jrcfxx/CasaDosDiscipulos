@@ -1,0 +1,98 @@
+/* Código de 6 números (components/ui/CampoCodigo.tsx). O campo real fica por cima, invisível. */
+.cc {
+  position: relative;
+  width: 100%;
+}
+
+.cc__campo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  caret-color: transparent;
+  font-size: 16px !important; /* evita o zoom automático do iPhone */
+  letter-spacing: 0;
+  outline: none !important;
+  cursor: text;
+}
+
+.cc__campo::selection {
+  background: transparent;
+}
+
+.cc__caixas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 10px);
+}
+
+.cc__caixa {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  border: 1.5px solid rgba(255, 250, 240, 0.22);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fffaf0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.cc__caixa--cheia {
+  border-color: rgba(193, 211, 227, 0.55);
+}
+
+.cc__caixa--ativa {
+  border-color: #c1d3e3;
+  box-shadow: 0 0 0 4px rgba(193, 211, 227, 0.18);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* "cursor" piscando na caixa da vez */
+.cc__caixa--ativa:not(.cc__caixa--cheia)::after {
+  content: "";
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: #c1d3e3;
+  animation: cc-piscar 1s steps(1) infinite;
+}
+
+@keyframes cc-piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cc--invalido .cc__caixa {
+  border-color: rgba(240, 130, 120, 0.75);
+}
+
+.cc--invalido .cc__caixa--ativa {
+  box-shadow: 0 0 0 4px rgba(240, 130, 120, 0.18);
+}
+
+.cc--desativado .cc__caixa {
+  opacity: 0.55;
+}
+
+@media (max-width: 380px) {
+  .cc__caixa {
+    height: 52px;
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc__caixa--ativa:not(.cc__caixa--cheia)::after {
+    animation: none;
+  }
+}

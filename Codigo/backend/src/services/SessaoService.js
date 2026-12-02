@@ -75,6 +75,7 @@ const SessaoService = {
       .where("s.id_sessao", String(id_sessao))
       .select(
         "u.id_usuario", "u.tipo", "u.ativo", "u.trocar_senha", "u.sessao_versao",
+        "u.email_verificado_em", "u.telefone_verificado_em", "u.whatsapp_dispensado_em",
         "s.id_sessao", "s.revogada_em", "s.motivo_revogacao",
         knex.raw("s.expira_em <= NOW() AS expirada"),
         knex.raw("TIMESTAMPDIFF(SECOND, s.ultimo_uso, NOW()) AS ociosa_seg")

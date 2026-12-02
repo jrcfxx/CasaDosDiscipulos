@@ -23,7 +23,10 @@ const UsuarioModel = {
       "ativo",
       "ultimo_login",
       "lider_celula",
-      "lider_ministerio"
+      "lider_ministerio",
+      "email_verificado_em",
+      "telefone_verificado_em",
+      "whatsapp_dispensado_em"
     );
   },
 
@@ -49,7 +52,10 @@ const UsuarioModel = {
         "ultimo_login",
         "lider_celula",
         "lider_ministerio",
-        "trocar_senha"
+        "trocar_senha",
+        "email_verificado_em",
+        "telefone_verificado_em",
+        "whatsapp_dispensado_em"
       )
       .first();
   },

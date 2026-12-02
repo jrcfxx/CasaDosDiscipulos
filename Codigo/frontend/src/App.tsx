@@ -10,6 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
 import Login from "./pages/Login";
 import CriarSenha from "./pages/CriarSenha";
+import VerificarContatos from "./pages/VerificarContatos";
 import RedirecionarAposLogin from "./components/RedirecionarAposLogin";
 import SobreNos from "./pages/SobreNos";
 import Celulas from "./pages/Celulas";
@@ -64,7 +65,7 @@ import Perfil from "./pages/Perfil";
  * - Módulos: Realização apenas
  */
 export default function App() {
-  const { isAuthenticated, isAdmin, userType, precisaTrocarSenha } = useAuth();
+  const { isAuthenticated, isAdmin, userType, precisaTrocarSenha, precisaVerificarContatos } = useAuth();
   usePageTitle(); // Atualiza título para leitores de tela
 
   // Determina o portal correto baseado no tipo de usuário
@@ -101,7 +102,7 @@ export default function App() {
         path="/login"
         element={
           isAuthenticated ? (
-            <RedirecionarAposLogin precisaTrocarSenha={precisaTrocarSenha} portal={getPortalPath()} />
+            <RedirecionarAposLogin precisaTrocarSenha={precisaTrocarSenha} precisaVerificar={precisaVerificarContatos} portal={getPortalPath()} />
           ) : (
             <Login />
           )
@@ -110,6 +111,9 @@ export default function App() {
 
       {/* Primeiro acesso / senha redefinida: criar a própria senha */}
       <Route path="/criar-senha" element={<CriarSenha />} />
+
+      {/* Confirmar e-mail e WhatsApp por código (contas novas e antigas) */}
+      <Route path="/verificar-contatos" element={<VerificarContatos />} />
 
       {/* ==================== ROTAS PROTEGIDAS - ADMIN ==================== */}
 

@@ -15,6 +15,10 @@ import ModuloRoutes from "../src/routes/ModuloRoutes.js";
 import segurancaRoutes from "../src/routes/segurancaRoutes.js";
 import errorHandler from "../src/middlewares/errorHandler.js";
 import { validarNovaSenha } from "../src/utils/senha.js";
+
+// Estes testes cobrem login/sessão/perfil, não a confirmação de contatos (ver testVerificacao.js):
+// sem isto, o modo de desenvolvimento do .env local exigiria confirmar e-mail/WhatsApp das contas de teste
+process.env.VERIFICACAO_DEV_CONSOLE = "false";
 import { gerarCodigoTotp } from "../src/utils/totp.js";
 import { tokenDeTeste, encerrarSessoesDeTeste } from "./sessaoTeste.js";
 import { testeSessoes, testeBloqueio, testeDoisFatores, testePainel } from "./testAuthControle.js";

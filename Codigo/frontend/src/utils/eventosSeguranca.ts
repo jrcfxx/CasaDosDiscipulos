@@ -23,6 +23,12 @@ export const ROTULOS_EVENTO: Record<string, string> = {
   usuario_ativado: "Conta ativada",
   usuario_desativado: "Conta desativada",
   acesso_negado: "Tentou abrir área sem permissão",
+  verificacao_codigo_enviado: "Pediu código de confirmação",
+  verificacao_codigo_errado: "Digitou código de confirmação errado",
+  contato_verificado: "Contato confirmado",
+  telefone_alterado: "WhatsApp alterado",
+  whatsapp_dispensado: "Declarou que não usa WhatsApp",
+  whatsapp_dispensa_retirada: "Secretaria pediu o WhatsApp de novo",
 };
 
 /** Opções do filtro do painel (agrupadas) */
@@ -35,6 +41,10 @@ export const FILTROS_EVENTO: Array<{ valor: string; rotulo: string }> = [
   { valor: "usuario_criado,usuario_editado,permissao_alterada,usuario_ativado,usuario_desativado", rotulo: "Ações do admin em contas" },
   { valor: "sessao_encerrada,sessoes_encerradas,logout", rotulo: "Saídas e aparelhos" },
   { valor: "acesso_negado", rotulo: "Acessos negados" },
+  {
+    valor: "verificacao_codigo_enviado,verificacao_codigo_errado,contato_verificado,telefone_alterado,whatsapp_dispensado,whatsapp_dispensa_retirada",
+    rotulo: "Confirmação de e-mail e WhatsApp",
+  },
 ];
 
 const MOTIVOS: Record<string, string> = {
@@ -68,7 +78,11 @@ export function detalheEvento(e: EventoSeguranca): string {
   if (typeof d.minutos === "number") partes.push(`por ${d.minutos} min`);
   if (d.dois_fatores) partes.push("com código de 2 etapas");
   if (typeof d.quantidade === "number") partes.push(`${d.quantidade} aparelho(s)`);
-  if (typeof d.restantes === "number") partes.push(`restam ${d.restantes} códigos`);
+  if (d.canal === "email" || d.canal === "whatsapp") partes.push(d.canal === "email" ? "e-mail" : "WhatsApp");
+  if (d.enviado === false) partes.push("o envio falhou");
+  if (d.na_verificacao) partes.push("na tela de confirmação");
+  if (typeof d.restantes === "number")
+    partes.push(e.evento === "verificacao_codigo_errado" ? `restam ${d.restantes} tentativas` : `restam ${d.restantes} códigos`);
   if (typeof d.rota === "string") partes.push(d.rota);
   if (d.campos && typeof d.campos === "object") {
     const nomes = Object.entries(d.campos as Record<string, unknown>).map(([c, v]) => {

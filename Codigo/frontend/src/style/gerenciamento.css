@@ -1253,3 +1253,52 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Confirmação dos contatos (e-mail / WhatsApp) na lista de pessoas */
+.gr-contatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.gr-contato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 250, 240, 0.7);
+  white-space: nowrap;
+}
+
+.gr-contato--ok {
+  border-color: rgba(193, 211, 227, 0.4);
+  color: #c1d3e3;
+}
+
+.gr-contato--aviso {
+  border-color: rgba(239, 153, 25, 0.45);
+  color: #f3b55a;
+}
+
+.gr-contato__acao {
+  margin-left: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fffaf0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.gr-contato__acao:focus-visible {
+  outline: 2px solid #c1d3e3;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

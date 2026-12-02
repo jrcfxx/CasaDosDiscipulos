@@ -11,6 +11,9 @@ import staffRoutes from "../src/routes/staffRoutes.js";
 import errorHandler from "../src/middlewares/errorHandler.js";
 import { USER_TYPES } from "../src/utils/constants.js";
 
+// Não testa a confirmação de contatos (ver testVerificacao.js): ignora o modo de desenvolvimento do .env local
+process.env.VERIFICACAO_DEV_CONSOLE = "false";
+
 if (process.env.NODE_ENV === "production") {
   console.error("Não rode este teste em produção.");
   process.exit(1);

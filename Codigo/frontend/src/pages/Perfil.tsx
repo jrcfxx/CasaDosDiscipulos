@@ -15,6 +15,7 @@ import { showAllNiveis } from "../services/nivel";
 import celulaService from "../services/celulaService";
 import usuarioCelulaService from "../services/usuarioCelulaService";
 import authService, { type Usuario } from "../services/authService";
+import verificacaoService from "../services/verificacaoService";
 import { useAuth } from "../hooks/useAuth";
 import { ASSETS_BASE } from "../config/api";
 import { formatarTelefoneInput, normalizarTelefoneParaEnvio } from "../utils/telefoneUtils";
@@ -359,6 +360,19 @@ function CartaoDados({
       });
       setSenhaAtual("");
       avisar("Dados salvos", "success");
+
+      // Contato novo precisa ser confirmado: leva direto para a confirmação (e volta para cá)
+      const mudouTelefone = (telefone || "") !== (normalizarTelefoneParaEnvio(original.telefone) || "");
+      if (mudaEmail || mudouTelefone) {
+        const situacao = await verificacaoService.status().catch(() => null);
+        if (situacao?.pendentes.length) {
+          const atual = authService.getUser();
+          if (atual) authService.updateStoredUser({ ...atual, verificar_contatos: true });
+          authService.definirRetorno("/perfil");
+          window.location.assign("/verificar-contatos");
+          return;
+        }
+      }
     } catch (erro) {
       const msg = (erro as ErroApi)?.response?.data?.error || "Não foi possível salvar. Tente de novo.";
       if (/senha/i.test(msg)) {

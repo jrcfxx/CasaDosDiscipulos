@@ -39,6 +39,7 @@ import ministerioService from "../services/ministerioService";
 import { useAcao } from "../hooks/useAcao";
 import SortableNivelRow from "../components/gerirUser/SortableNivelRow";
 import ModalUsuario from "../components/gerirUser/ModalUsuario";
+import verificacaoService from "../services/verificacaoService";
 import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarUsuarios } from "../utils/exportacoes";
 import { tempoRelativo } from "../utils/eventosSeguranca";
@@ -145,6 +146,18 @@ export default function GerenciarUsuarios() {
   const showToast = (msg: string, variant: "success" | "error" | "info" = "info") => {
     setToast(msg);
     setToastVariant(variant);
+  };
+
+  /** Volta a pedir a confirmação do WhatsApp de quem tinha declarado que não usa */
+  const pedirWhatsAppDeNovo = async (u: Usuario) => {
+    if (!u.id_usuario) return;
+    try {
+      await verificacaoService.retirarDispensa(u.id_usuario);
+      showToast(`${u.nome.split(" ")[0]} vai precisar confirmar o WhatsApp no próximo acesso.`, "success");
+      fetchUsuarios();
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : "Não foi possível salvar.", "error");
+    }
   };
 
   async function fetchUsuarios() {
@@ -870,6 +883,33 @@ export default function GerenciarUsuarios() {
                           <div className="gr-pessoa__id">
                             <span className="gr-pessoa__nome">{u.nome}</span>
                             <span className="gr-pessoa__email">{u.email}</span>
+                            {ativo && (
+                              <span className="gr-contatos" aria-label="Confirmação dos contatos">
+                                <span className={`gr-contato${u.email_verificado_em ? " gr-contato--ok" : ""}`}>
+                                  {u.email_verificado_em ? <Icone nome="check" tamanho={11} /> : null}
+                                  E-mail {u.email_verificado_em ? "confirmado" : "a confirmar"}
+                                </span>
+                                {u.telefone_verificado_em ? (
+                                  <span className="gr-contato gr-contato--ok">
+                                    <Icone nome="check" tamanho={11} /> WhatsApp confirmado
+                                  </span>
+                                ) : u.whatsapp_dispensado_em ? (
+                                  <span className="gr-contato gr-contato--aviso">
+                                    Não usa WhatsApp
+                                    <button
+                                      type="button"
+                                      className="gr-contato__acao"
+                                      onClick={() => pedirWhatsAppDeNovo(u)}
+                                      title="A pessoa vai precisar confirmar um número de WhatsApp no próximo acesso"
+                                    >
+                                      Pedir de novo
+                                    </button>
+                                  </span>
+                                ) : (
+                                  <span className="gr-contato">{u.telefone ? "WhatsApp a confirmar" : "Sem WhatsApp cadastrado"}</span>
+                                )}
+                              </span>
+                            )}
                           </div>
                           <div className="gr-pessoa__papel">
                             <span className={`gr-selo gr-selo--${ativo ? u.tipo : "cinza"}`}>

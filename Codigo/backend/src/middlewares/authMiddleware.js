@@ -3,6 +3,7 @@ import { UnauthorizedError, ForbiddenError } from "../utils/AppError.js";
 import { JWT_ALGORITMO } from "../services/authService.js";
 import SessaoService from "../services/SessaoService.js";
 import { COOKIE_SESSAO, lerCookie } from "../utils/cookieSessao.js";
+import { contatosPendentes } from "../services/VerificacaoService.js";
 
 /**
  * Rotas liberadas enquanto a pessoa ainda precisa criar a própria senha
@@ -13,6 +14,10 @@ const LIBERADAS_SEM_SENHA_PROPRIA = new Set([
   "POST /api/auth/logout",
   "GET /api/usuarios/perfil",
 ]);
+
+/** Rotas liberadas enquanto a pessoa ainda precisa confirmar e-mail/WhatsApp */
+const LIBERADAS_SEM_VERIFICACAO = new Set(["POST /api/auth/logout", "GET /api/usuarios/perfil", "POST /api/auth/senha"]);
+const PREFIXO_VERIFICACAO = "/api/verificacao";
 
 const METODOS_SEGUROS = new Set(["GET", "HEAD", "OPTIONS"]);
 
@@ -104,11 +109,19 @@ const verificarToken = async (req, res, next) => {
     const sessao = await lerSessao(req);
     const { usuario } = sessao;
 
+    const rota = `${req.method} ${req.baseUrl}${req.path}`.replace(/\/$/, "");
     if (usuario.trocar_senha) {
-      const rota = `${req.method} ${req.baseUrl}${req.path}`.replace(/\/$/, "");
       if (!LIBERADAS_SEM_SENHA_PROPRIA.has(rota)) {
         const erro = new ForbiddenError("Crie sua senha para continuar.");
         erro.codigo = "TROCAR_SENHA";
+        return next(erro);
+      }
+    } else if (contatosPendentes(usuario).length) {
+      // Depois da senha: confirmar e-mail e WhatsApp antes de usar o resto do sistema
+      const caminho = `${req.baseUrl}${req.path}`;
+      if (!caminho.startsWith(PREFIXO_VERIFICACAO) && !LIBERADAS_SEM_VERIFICACAO.has(rota)) {
+        const erro = new ForbiddenError("Confirme seu e-mail e seu WhatsApp para continuar.");
+        erro.codigo = "VERIFICAR_CONTATOS";
         return next(erro);
       }
     }

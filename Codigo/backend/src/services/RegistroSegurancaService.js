@@ -29,6 +29,12 @@ export const EVENTOS = Object.freeze({
   USUARIO_ATIVADO: "usuario_ativado",
   USUARIO_DESATIVADO: "usuario_desativado",
   ACESSO_NEGADO: "acesso_negado",
+  VERIFICACAO_CODIGO_ENVIADO: "verificacao_codigo_enviado",
+  VERIFICACAO_CODIGO_ERRADO: "verificacao_codigo_errado",
+  CONTATO_VERIFICADO: "contato_verificado",
+  TELEFONE_ALTERADO: "telefone_alterado",
+  WHATSAPP_DISPENSADO: "whatsapp_dispensado",
+  WHATSAPP_DISPENSA_RETIRADA: "whatsapp_dispensa_retirada",
 });
 
 /** IP real (atrás do Nginx usa X-Forwarded-For via "trust proxy") */

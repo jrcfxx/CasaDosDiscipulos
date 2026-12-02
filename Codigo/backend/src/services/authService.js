@@ -1,3 +1,4 @@
+import { contatosPendentes } from "./VerificacaoService.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import QRCode from "qrcode";
@@ -69,7 +70,13 @@ export function semSenha(usuario) {
     senha: _s, sessao_versao: _v, totp_segredo: _t, totp_ultimo_passo: _p, codigos_recuperacao: _c,
     tentativas_falhas: _f, ultima_falha_em: _u, bloqueado_ate: _b, ...resto
   } = usuario;
-  return { ...resto, trocar_senha: Boolean(usuario.trocar_senha), totp_ativo: Boolean(usuario.totp_ativo) };
+  return {
+    ...resto,
+    trocar_senha: Boolean(usuario.trocar_senha),
+    totp_ativo: Boolean(usuario.totp_ativo),
+    // Falta confirmar e-mail/WhatsApp (a tela leva para a verificação)
+    verificar_contatos: contatosPendentes(usuario).length > 0,
+  };
 }
 
 /** Minutos que faltam de bloqueio (0 = livre) */

@@ -67,6 +67,22 @@ api.interceptors.response.use(
       }
     }
 
+    // Falta confirmar e-mail/WhatsApp: o servidor só libera a verificação (vale também para
+    // quem já estava conectado antes desta regra existir)
+    if (status === 403 && error.response?.data?.codigo === "VERIFICAR_CONTATOS") {
+      try {
+        const usuario = JSON.parse(localStorage.getItem("usuario") || "null");
+        if (usuario) localStorage.setItem("usuario", JSON.stringify({ ...usuario, verificar_contatos: true }));
+      } catch {
+        /* ignore */
+      }
+      const p = window.location.pathname;
+      if (!p.startsWith("/verificar-contatos") && !p.startsWith("/criar-senha") && !p.startsWith("/login")) {
+        authService.definirRetorno(caminhoAtual);
+        window.location.assign("/verificar-contatos");
+      }
+    }
+
     if (status === 401 && !isLoggingOut) {
       isLoggingOut = true;
       authService.limparDadosLocais();

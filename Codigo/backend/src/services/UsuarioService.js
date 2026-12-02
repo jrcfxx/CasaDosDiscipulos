@@ -370,6 +370,10 @@ const UsuarioService = {
       }
 
       dadosAtualizacao.email = data.email.toLowerCase().trim();
+      // Contato novo precisa ser confirmado de novo pela pessoa
+      if (dadosAtualizacao.email !== String(usuarioAntigo.email || "").toLowerCase()) {
+        dadosAtualizacao.email_verificado_em = null;
+      }
     }
 
     if (data.senha !== undefined) {
@@ -432,6 +436,10 @@ const UsuarioService = {
           throw new ValidationError("Telefone inválido. Use apenas números com DDD (ex: 11999999999)");
         }
         dadosAtualizacao.telefone = telNorm;
+      }
+      if ((dadosAtualizacao.telefone || null) !== (normalizarTelefone(usuarioAntigo.telefone) || null)) {
+        dadosAtualizacao.telefone_verificado_em = null;
+        if (dadosAtualizacao.telefone) dadosAtualizacao.whatsapp_dispensado_em = null;
       }
     }
 

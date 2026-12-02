@@ -29,7 +29,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   requireLiderMinisterio = false,
   allowedRoles,
 }) => {
-  const { isAuthenticated, userType, isAdmin, isLiderCelula, isLiderMinisterio, precisaTrocarSenha } = useAuth();
+  const { isAuthenticated, userType, isAdmin, isLiderCelula, isLiderMinisterio, precisaTrocarSenha, precisaVerificarContatos } =
+    useAuth();
   const location = useLocation();
 
   // Se não estiver autenticado, vai para o login e volta para cá depois de entrar
@@ -42,6 +43,12 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   if (precisaTrocarSenha) {
     authService.definirRetorno(location.pathname + location.search);
     return <Navigate to="/criar-senha" replace />;
+  }
+
+  // Depois da senha: confirmar e-mail e WhatsApp
+  if (precisaVerificarContatos) {
+    authService.definirRetorno(location.pathname + location.search);
+    return <Navigate to="/verificar-contatos" replace />;
   }
 
   // Se requer admin e não é admin, bloqueia acesso

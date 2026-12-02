@@ -1,3 +1,4 @@
+import { contatosPendentes } from "../services/VerificacaoService.js";
 import bcrypt from "bcrypt";
 import knex from "../database/index.js";
 import UsuarioService from "../services/UsuarioService.js";
@@ -170,6 +171,7 @@ const UsuarioController = {
       }
       res.status(HTTP_STATUS.OK).json({
         ...usuario,
+        verificar_contatos: contatosPendentes(usuario).length > 0,
         celula_principal,
         nivel_escola,
       });

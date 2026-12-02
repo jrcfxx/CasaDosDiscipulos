@@ -53,6 +53,14 @@ services:
       EVOLUTION_API_URL: http://evolution:8080
       EVOLUTION_INSTANCE_NAME: ${EVOLUTION_INSTANCE_NAME:-casadosdiscipulos}
       EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
+      # Liga envios pelo WhatsApp (e a verificação do número) depois de conectar a instância da Evolution
+      WHATSAPP_ENABLED: ${WHATSAPP_ENABLED:-false}
+      # E-mail da caixa do domínio (Hostinger): códigos de verificação. Sem SMTP_SENHA, não é exigido.
+      SMTP_HOST: ${SMTP_HOST:-smtp.hostinger.com}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_SENHA: ${SMTP_SENHA:-}
+      EMAIL_REMETENTE: ${EMAIL_REMETENTE:-}
     volumes:
       - backend_uploads:/app/uploads
     depends_on:

@@ -1,0 +1,252 @@
+/**
+ * Tela "Confirme seus contatos" (pages/VerificarContatos.tsx). Prefixo vc-.
+ * Usa a base da tela de login (Login.css) e acrescenta etapas, destino e mensagens.
+ */
+.vc {
+  gap: 1.2rem;
+}
+
+.vc form {
+  gap: 1rem;
+}
+
+/* ---------- Etapas (E-mail → WhatsApp) ---------- */
+.vc-etapas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vc-etapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ent-creme-suave);
+}
+
+.vc-etapa + .vc-etapa::before {
+  content: "";
+  width: 28px;
+  height: 1.5px;
+  margin-right: 0.15rem;
+  background: rgba(255, 250, 240, 0.25);
+}
+
+.vc-etapa__marca {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 250, 240, 0.3);
+  font-size: 0.75rem;
+}
+
+.vc-etapa--atual {
+  color: var(--ent-creme);
+}
+
+.vc-etapa--atual .vc-etapa__marca {
+  border-color: var(--ent-ouro);
+  color: var(--ent-ouro);
+  box-shadow: 0 0 0 4px rgba(193, 211, 227, 0.14);
+}
+
+.vc-etapa--feita .vc-etapa__marca {
+  border-color: var(--ent-ouro);
+  background: var(--ent-ouro);
+  color: #00326c;
+}
+
+/* ---------- Texto e destino ---------- */
+.vc-texto {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--ent-creme-suave);
+}
+
+.vc-forte {
+  color: var(--ent-creme);
+  overflow-wrap: anywhere;
+}
+
+.vc-passo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vc-destino {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 58px;
+  padding: 0.6rem 0.6rem 0.6rem 0.85rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(193, 211, 227, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.vc-destino__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(193, 211, 227, 0.14);
+  color: var(--ent-ouro);
+}
+
+.vc-destino__valor {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ent-creme);
+  overflow-wrap: anywhere;
+}
+
+.vc-destino__corrigir {
+  flex: none;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 250, 240, 0.25);
+  border-radius: 999px;
+  background: none;
+  color: var(--ent-creme);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vc-destino__corrigir:hover:not(:disabled) {
+  border-color: var(--ent-ouro);
+  color: var(--ent-ouro);
+}
+
+.vc-destino__corrigir:focus-visible {
+  outline: 2px solid var(--ent-ouro);
+  outline-offset: 2px;
+}
+
+.vc-dica {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ent-creme-suave);
+}
+
+.vc-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.vc-aviso .icone {
+  color: var(--ent-ouro);
+}
+
+.vc-reenviar {
+  margin: -0.2rem 0 0;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--ent-creme-suave);
+}
+
+.vc-reenviar strong {
+  color: var(--ent-creme);
+  font-variant-numeric: tabular-nums;
+}
+
+.vc-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.4rem;
+}
+
+.vc-links .login-link:disabled,
+.vc-reenviar .login-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botão de ação secundária com o mesmo formato do principal */
+.vc .vc-botao {
+  min-height: 54px;
+  border: 1.5px solid var(--ent-ouro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ent-ouro);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.vc .vc-botao:hover:not(:disabled) {
+  background: rgba(193, 211, 227, 0.1);
+}
+
+.vc-carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  color: var(--ent-creme-suave);
+}
+
+/* ---------- Concluído ---------- */
+.vc-fim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.vc-fim h1 {
+  outline: none;
+}
+
+.vc-fim form {
+  width: 100%;
+}
+
+.vc-fim__icone {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--ent-ouro);
+  color: #00326c;
+  box-shadow: 0 0 0 10px rgba(193, 211, 227, 0.12);
+  animation: vc-surgir 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+
+@keyframes vc-surgir {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-fim__icone {
+    animation: none;
+  }
+}

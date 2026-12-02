@@ -75,6 +75,8 @@ jobs:
         run: npm run test:quiz
       - name: Testes de autenticação
         run: npm run test:auth
+      - name: Testes da confirmação de e-mail e WhatsApp
+        run: npm run test:verificacao
       - name: Testes do relatório de formulários
         run: npm run test:formularios
 

@@ -8,6 +8,7 @@ import path from "path";
 import { protegerUploads } from "./config/uploadSeguro.js";
 import { fileURLToPath } from "url";
 import usuarioRoutes from "./routes/usuarioRoutes.js";
+import verificacaoRoutes from "./routes/verificacaoRoutes.js";
 import ModuloRoutes from "./routes/ModuloRoutes.js";
 import CampoRoutes from "./routes/CampoPersonalizadoRoutes.js";
 import AuthRoutes from "./routes/authRoutes.js";
@@ -118,6 +119,9 @@ app.use("/api/auth", AuthRoutes);
 
 // Rotas de usuários
 app.use("/api/usuarios", usuarioRoutes);
+
+// Verificação de e-mail e WhatsApp da própria conta
+app.use("/api/verificacao", verificacaoRoutes);
 
 // Rotas de Módulos (Escola de Discípulos)
 app.use("/api/modulo", ModuloRoutes);

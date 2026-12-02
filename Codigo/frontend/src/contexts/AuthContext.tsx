@@ -30,6 +30,10 @@ interface AuthContextValue {
   trocarSenha: (senhaAtual: string, novaSenha: string) => Promise<Usuario>;
   logout: () => void;
   refreshUser: () => void;
+  /** Falta confirmar e-mail/WhatsApp (depois da senha) */
+  precisaVerificarContatos: boolean;
+  /** Atualiza campos do usuário guardado (ex.: contatos confirmados) */
+  atualizarUsuario: (parcial: Partial<Usuario>) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -44,6 +48,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshUser = useCallback(() => {
     setUser(authService.getUser());
+  }, []);
+
+  const atualizarUsuario = useCallback((parcial: Partial<Usuario>) => {
+    const atual = authService.getUser();
+    if (!atual) return;
+    const novo = { ...atual, ...parcial };
+    authService.updateStoredUser(novo);
+    setUser(novo);
   }, []);
 
   // Revalida perfil no boot (usuário desativado / flags atualizadas / sessão expirada)
@@ -117,6 +129,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     userType: user?.tipo ?? null,
     loading,
     precisaTrocarSenha: !!user?.trocar_senha,
+    precisaVerificarContatos: !user?.trocar_senha && !!user?.verificar_contatos,
+    atualizarUsuario,
     login,
     confirmarCodigo,
     trocarSenha,
