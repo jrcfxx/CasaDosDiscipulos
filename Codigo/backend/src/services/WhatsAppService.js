@@ -6,6 +6,8 @@
  * Documentação: https://doc.evolution-api.com
  */
 
+import { SLOT_META, rotuloDeChave } from "../utils/escalaUnificada.js";
+
 const EVOLUTION_API_URL = process.env.EVOLUTION_API_URL || "";
 const EVOLUTION_INSTANCE = process.env.EVOLUTION_INSTANCE_NAME || "casadosdiscipulos";
 const EVOLUTION_API_KEY = process.env.EVOLUTION_API_KEY || "";
@@ -182,207 +184,198 @@ const LINK_ESCALA = `${SITE}/usuario/escala?ver=minhas`;
 /** Avisa que ninguém lê as respostas deste número */
 const RODAPE = "_Mensagem automática da Casa dos Discípulos. Não é preciso responder._";
 
-/** Labels amigáveis para campos de detalhes da atribuição */
+/** Nomes dos campos extras da participação */
 const LABELS_DETALHES = {
-  instrumento: "Instrumento",
   musicas: "Músicas",
   tom: "Tom",
   observacoes: "Observações",
-  funcao: "Função",
   equipamentos: "Equipamentos",
 };
 
-/**
- * Formata o objeto detalhes em linhas legíveis
- * @param {Object} detalhes - { instrumento, observacoes, funcao, etc. }
- */
-function formatarValor(val) {
-  const s = String(val).trim();
-  return s
-    .split(/[\s_]+/)
-    .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
-    .join(" ");
+const FUSO = "America/Sao_Paulo";
+
+/** Nome bonito da função: "violao" -> "Violão", "operador_som" -> "Operador de som" */
+function nomeDaFuncao(valor) {
+  const chave = String(valor || "").trim();
+  if (!chave) return "";
+  return SLOT_META[chave]?.nome || rotuloDeChave(chave);
 }
 
-function formatarDetalhes(detalhes) {
-  if (!detalhes || typeof detalhes !== "object") return [];
+/** Detalhes chegam como objeto ou como texto JSON */
+function lerDetalhes(d) {
+  if (!d) return null;
+  if (typeof d === "object") return d;
+  try {
+    return JSON.parse(d);
+  } catch {
+    return null;
+  }
+}
+
+/** "13h", "18h30" */
+function horaCurta(data) {
+  const [h, m] = new Date(data)
+    .toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: FUSO })
+    .split(":");
+  return m === "00" ? `${Number(h)}h` : `${Number(h)}h${m}`;
+}
+
+/** "domingo, 13 de dezembro" */
+function diaPorExtenso(data) {
+  return new Date(data).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: FUSO });
+}
+
+const diaIso = (data) => new Date(data).toLocaleDateString("en-CA", { timeZone: FUSO });
+
+/**
+ * "domingo, 13 de dezembro, às 18h30 (até 20h)". Se terminar em outro dia, diz qual.
+ * O ano só aparece quando não é o ano atual.
+ */
+function quandoFmt(evento) {
+  if (!evento?.data_hora) return null;
+  const ano = new Date(evento.data_hora).toLocaleDateString("pt-BR", { year: "numeric", timeZone: FUSO });
+  const anoAtual = new Date().toLocaleDateString("pt-BR", { year: "numeric", timeZone: FUSO });
+  let txt = `${diaPorExtenso(evento.data_hora)}${ano !== anoAtual ? ` de ${ano}` : ""}, às ${horaCurta(evento.data_hora)}`;
+  if (evento.data_hora_fim) {
+    const mesmoDia = diaIso(evento.data_hora) === diaIso(evento.data_hora_fim);
+    txt += mesmoDia
+      ? ` (até ${horaCurta(evento.data_hora_fim)})`
+      : ` (até ${diaPorExtenso(evento.data_hora_fim)}, ${horaCurta(evento.data_hora_fim)})`;
+  }
+  return txt;
+}
+
+/** Cada bloco é uma lista de linhas; blocos vazios somem e os demais ficam separados por linha em branco */
+function montar(blocos) {
+  return blocos
+    .map((b) => (Array.isArray(b) ? b.filter(Boolean).join("\n") : b))
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+const CABECALHO = "🏠 *Casa dos Discípulos*";
+const saudacao = (usuario) => `Olá, *${(usuario.nome || "Discípulo").split(/\s+/)[0]}*! 👋`;
+
+/** Linhas extras da participação (músicas, tom, observações...). Função e instrumento vão no cabeçalho. */
+function linhasExtras(detalhes) {
+  const d = lerDetalhes(detalhes);
+  if (!d) return [];
   const linhas = [];
-  for (const [chave, valor] of Object.entries(detalhes)) {
+  for (const [chave, valor] of Object.entries(d)) {
+    if (chave === "instrumento" || chave === "funcao") continue;
     if (valor === null || valor === undefined || String(valor).trim() === "") continue;
     const label = LABELS_DETALHES[chave] || chave.charAt(0).toUpperCase() + chave.slice(1).replace(/_/g, " ");
-    const valorFmt = chave === "musicas" || chave === "observacoes" || chave === "equipamentos"
-      ? String(valor).trim()
-      : formatarValor(valor);
-    linhas.push(`• ${label}: ${valorFmt}`);
+    linhas.push(`• ${label}: ${String(valor).trim()}`);
   }
   return linhas;
 }
 
+/** "Louvor — Vocal" ou só "Louvor" */
+function funcaoFmt(area, detalhes) {
+  const d = lerDetalhes(detalhes);
+  const f = nomeDaFuncao(d?.instrumento || d?.funcao);
+  return f && f.toLowerCase() !== String(area || "").toLowerCase() ? `${area} — *${f}*` : `*${area}*`;
+}
+
 /**
- * Envia notificação de escalação para o usuário
+ * Onde a pessoa serve: uma função ("📍 Louvor — Vocal") ou várias (lista).
+ * funcoes = [{ area, detalhes }]; sem ela usa areaNome/detalhes.
+ */
+function blocoFuncoes(areaNome, detalhes, funcoes) {
+  if (funcoes?.length > 1) {
+    return ["*Você vai servir em:*", ...funcoes.map((f) => `• ${funcaoFmt(f.area, f.detalhes)}`)];
+  }
+  const f = funcoes?.length === 1 ? funcoes[0] : { area: areaNome, detalhes };
+  return f.area ? [`📍 ${funcaoFmt(f.area, f.detalhes)}`] : [];
+}
+
+const blocoExtras = (detalhes, funcoes) => {
+  const d = funcoes?.length === 1 ? funcoes[0].detalhes : funcoes?.length > 1 ? null : detalhes;
+  const l = linhasExtras(d);
+  return l.length ? ["✨ *Sua participação:*", ...l] : [];
+};
+
+/**
+ * Avisa que a pessoa foi escalada.
  * @param {Object} usuario - { nome, telefone }
  * @param {Object} evento - { titulo, data_hora, data_hora_fim, descricao }
- * @param {string} areaNome - Nome da área
- * @param {Object} detalhesAtribuicao - { instrumento, observacoes, funcao, musicas, etc. }
+ * @param {string} areaNome - Nome da área (ou resumo, se houver várias)
+ * @param {Object} detalhesAtribuicao - { instrumento, funcao, musicas, tom, observacoes }
+ * @param {Array<{area:string, detalhes:Object}>} [funcoes] - quando serve em mais de uma função no evento
  */
-async function notificarEscalacao(usuario, evento, areaNome, detalhesAtribuicao = null) {
+async function notificarEscalacao(usuario, evento, areaNome, detalhesAtribuicao = null, funcoes = null) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-  const titulo = evento?.titulo || "Evento";
-
-  const opts = {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    weekday: "long",
-  };
-  const dataHoraFmt = evento?.data_hora
-    ? new Date(evento.data_hora).toLocaleDateString("pt-BR", opts)
-    : null;
-  const dataHoraFimFmt = evento?.data_hora_fim
-    ? new Date(evento.data_hora_fim).toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    : null;
-
-  const linhasDetalhes = formatarDetalhes(detalhesAtribuicao);
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "Você foi escalado(a)! Seguem os detalhes:",
-    "",
-    `📌 *${titulo}*`,
-    `📍 Área: ${areaNome}`,
-    dataHoraFmt ? `📅 ${dataHoraFmt}` : null,
-    dataHoraFimFmt ? `⏰ Até ${dataHoraFimFmt}` : null,
-    evento?.descricao ? `\n📝 ${evento.descricao}` : null,
-    linhasDetalhes.length ? `\n✨ *Sua participação:*\n${linhasDetalhes.join("\n")}` : null,
-    "",
-    `Veja tudo no sistema: ${LINK_ESCALA}`,
-    "",
+  const quando = quandoFmt(evento);
+  const mensagem = montar([
+    CABECALHO,
+    [saudacao(usuario), `Você foi escalado(a) para *${evento?.titulo || "um evento"}*.`],
+    [quando ? `📅 ${quando}` : null, ...blocoFuncoes(areaNome, detalhesAtribuicao, funcoes)],
+    evento?.descricao ? `📝 ${evento.descricao}` : null,
+    blocoExtras(detalhesAtribuicao, funcoes),
+    `Veja todas as suas escalas: ${LINK_ESCALA}`,
     RODAPE,
-  ].filter(Boolean);
-
-  const mensagem = linhas.join("\n");
+  ]);
   return enviarMensagem(usuario.telefone, mensagem);
 }
 
 /**
- * Envia notificação de atualização da atribuição (detalhes alterados)
+ * Avisa que a função, o instrumento ou os detalhes da participação mudaram.
  */
-async function notificarAtribuicaoAtualizada(usuario, evento, areaNome, detalhesNovos) {
+async function notificarAtribuicaoAtualizada(usuario, evento, areaNome, detalhesNovos, funcoes = null) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-  const titulo = evento?.titulo || "Evento";
-  const opts = { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", weekday: "long" };
-  const dataHoraFmt = evento?.data_hora ? new Date(evento.data_hora).toLocaleDateString("pt-BR", opts) : "";
-  const linhasDetalhes = formatarDetalhes(detalhesNovos);
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "⚠️ *Atualização na sua escala*",
-    "",
-    `Sua participação em *${titulo}* (${areaNome}) foi *atualizada*:`,
-    "",
-    dataHoraFmt ? `📅 ${dataHoraFmt}` : null,
-    linhasDetalhes.length ? `\n✨ *Novos detalhes:*\n${linhasDetalhes.join("\n")}` : null,
-    "",
+  const quando = quandoFmt(evento);
+  const mensagem = montar([
+    CABECALHO,
+    [saudacao(usuario), `⚠️ Sua participação em *${evento?.titulo || "um evento"}* foi *alterada*.`],
+    [quando ? `📅 ${quando}` : null, ...blocoFuncoes(areaNome, detalhesNovos, funcoes)],
+    blocoExtras(detalhesNovos, funcoes),
     `Confira no sistema: ${LINK_ESCALA}`,
-    "",
     RODAPE,
-  ].filter(Boolean);
-
-  return enviarMensagem(usuario.telefone, linhas.join("\n"));
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
 }
 
 /**
- * Envia notificação de remoção da escala
+ * Avisa que a pessoa saiu da escala.
  */
 async function notificarAtribuicaoRemovida(usuario, evento, areaNome) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-  const titulo = evento?.titulo || "Evento";
-  const dataFmt = evento?.data_hora
-    ? new Date(evento.data_hora).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-    : "";
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "📋 *Alteração na escala*",
-    "",
-    `Você foi *removido(a)* da escala de *${titulo}* (${areaNome})${dataFmt ? ` — ${dataFmt}` : ""}.`,
-    "",
-    "Caso tenha dúvidas, entre em contato com a liderança.",
-    "",
+  const quando = quandoFmt(evento);
+  const mensagem = montar([
+    CABECALHO,
+    [
+      saudacao(usuario),
+      `📋 Você foi *removido(a)* da escala de *${evento?.titulo || "um evento"}*${areaNome ? ` (${areaNome})` : ""}.`,
+    ],
+    quando ? `📅 ${quando}` : null,
+    "Se tiver dúvidas, fale com a liderança do seu ministério.",
     RODAPE,
-  ];
-
-  return enviarMensagem(usuario.telefone, linhas.join("\n"));
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
 }
 
 /**
- * Envia notificação de evento atualizado (para cada escalado)
- * @param {Object} usuario - { nome, telefone }
- * @param {Object} evento - dados do evento
- * @param {string} areaNome - nome da área (pode ser vazio se áreas foram substituídas)
- * @param {Object|null} detalhesAtribuicao - detalhes da participação (null se áreas foram reformuladas)
+ * Avisa que o evento mudou (data, horário, local, áreas).
+ * detalhesAtribuicao === null com várias funções/áreas reformuladas: pede para conferir no sistema.
  */
-async function notificarEventoAtualizado(usuario, evento, areaNome, detalhesAtribuicao) {
+async function notificarEventoAtualizado(usuario, evento, areaNome, detalhesAtribuicao, funcoes = null) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-  const titulo = evento?.titulo || "Evento";
-  const opts = { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", weekday: "long" };
-  const dataHoraFmt = evento?.data_hora ? new Date(evento.data_hora).toLocaleDateString("pt-BR", opts) : null;
-  const dataHoraFimFmt = evento?.data_hora_fim
-    ? new Date(evento.data_hora_fim).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-    : null;
-  const linhasDetalhes = formatarDetalhes(detalhesAtribuicao);
-  const areasReformuladas = detalhesAtribuicao === null;
-
-  const msgParticipacao = areasReformuladas
-    ? `O evento *${titulo}* teve alterações significativas (áreas reformuladas). Confira no sistema se sua participação foi mantida.`
-    : `O evento *${titulo}* teve alterações. Sua participação em *${areaNome}* continua confirmada.`;
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "🔄 *Evento atualizado*",
-    "",
-    msgParticipacao,
-    "",
-    `📌 *${titulo}*`,
-    areaNome ? `📍 Área: ${areaNome}` : null,
-    dataHoraFmt ? `📅 ${dataHoraFmt}` : null,
-    dataHoraFimFmt ? `⏰ Até ${dataHoraFimFmt}` : null,
-    evento?.descricao ? `\n📝 ${evento.descricao}` : null,
-    linhasDetalhes.length ? `\n✨ *Sua participação:*\n${linhasDetalhes.join("\n")}` : null,
-    "",
-    `Confira os detalhes no sistema: ${LINK_ESCALA}`,
-    "",
+  const quando = quandoFmt(evento);
+  const titulo = evento?.titulo || "um evento";
+  const reformulado = detalhesAtribuicao === null && !funcoes && !areaNome;
+  const aviso = reformulado
+    ? `🔄 O evento *${titulo}* mudou, e as áreas foram reorganizadas. Confira no sistema se você continua escalado(a).`
+    : `🔄 O evento *${titulo}* foi *atualizado*. Você continua escalado(a).`;
+  const mensagem = montar([
+    CABECALHO,
+    [saudacao(usuario), aviso],
+    [quando ? `📅 ${quando}` : null, ...(reformulado ? [] : blocoFuncoes(areaNome, detalhesAtribuicao, funcoes))],
+    evento?.descricao ? `📝 ${evento.descricao}` : null,
+    reformulado ? null : blocoExtras(detalhesAtribuicao, funcoes),
+    `Confira no sistema: ${LINK_ESCALA}`,
     RODAPE,
-  ].filter(Boolean);
-
-  return enviarMensagem(usuario.telefone, linhas.join("\n"));
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
 }
 
 /**
@@ -390,24 +383,16 @@ async function notificarEventoAtualizado(usuario, evento, areaNome, detalhesAtri
  */
 async function notificarEventoCancelado(usuario, eventoTitulo, dataFmt) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "❌ *Evento cancelado*",
-    "",
-    `O evento *${eventoTitulo}*${dataFmt ? ` (${dataFmt})` : ""} foi *cancelado* e removido da escala.`,
-    "",
-    "Você não precisa mais se apresentar para este evento. Em caso de dúvidas, fale com a liderança.",
-    "",
+  const mensagem = montar([
+    CABECALHO,
+    [
+      saudacao(usuario),
+      `❌ O evento *${eventoTitulo}*${dataFmt ? ` (${dataFmt})` : ""} foi *cancelado* e saiu da escala.`,
+    ],
+    "Você não precisa se apresentar. Se tiver dúvidas, fale com a liderança.",
     RODAPE,
-  ];
-
-  return enviarMensagem(usuario.telefone, linhas.join("\n"));
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
 }
 
 /**
@@ -418,27 +403,15 @@ async function notificarEventoCancelado(usuario, eventoTitulo, dataFmt) {
 async function notificarModulosPendentes(usuario, modulosPendentes) {
   if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
   if (!modulosPendentes?.length) return { ok: false, error: "Nenhum módulo pendente" };
-
-  const primeiroNome = (usuario.nome || "Discípulo").split(/\s+/)[0];
-  const listaModulos = modulosPendentes.map((m) => `  • ${m.titulo}`).join("\n");
-
-  const linhas = [
-    "🏠 *Casa dos Discípulos*",
-    "",
-    `Olá, *${primeiroNome}*! 👋`,
-    "",
-    "📚 *Lembrete: Escola de Discípulos*",
-    "",
-    `Você tem *${modulosPendentes.length} módulo(s)* pendente(s) na sua formação:`,
-    "",
-    listaModulos,
-    "",
-    "Estes módulos fazem parte do seu percurso. Acesse o sistema e conclua para avançar no seu nível.",
-    "",
+  const n = modulosPendentes.length;
+  const mensagem = montar([
+    CABECALHO,
+    [saudacao(usuario), `📚 Lembrete da Escola de Discípulos: você tem *${n} ${n === 1 ? "módulo pendente" : "módulos pendentes"}*:`],
+    modulosPendentes.map((m) => `• ${m.titulo}`),
+    `Continue de onde parou: ${SITE}/usuario/modulos`,
     RODAPE,
-  ];
-
-  return enviarMensagem(usuario.telefone, linhas.join("\n"));
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
 }
 
 export default {

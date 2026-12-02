@@ -138,6 +138,11 @@ services:
       # Nome que aparece em "Aparelhos conectados" no celular da Casa
       CONFIG_SESSION_PHONE_CLIENT: "Casa dos Discipulos"
       CONFIG_SESSION_PHONE_NAME: Chrome
+      # Versão do WhatsApp Web que a Evolution "imita". Se estiver velha, o celular recusa o QR com
+      # "Não foi possível conectar". Para atualizar: ponha EVOLUTION_PHONE_VERSION no .env
+      # (versões atuais: https://raw.githubusercontent.com/wppconnect-team/wa-version/main/versions.json,
+      # sem o "-alpha") e rode: docker compose up -d evolution
+      CONFIG_SESSION_PHONE_VERSION: ${EVOLUTION_PHONE_VERSION:-2.3000.1056908692}
       CACHE_LOCAL_ENABLED: "true"
       CACHE_REDIS_ENABLED: "false"
       CORS_ORIGIN: "*"

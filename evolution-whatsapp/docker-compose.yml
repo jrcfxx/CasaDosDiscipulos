@@ -27,7 +27,7 @@ services:
       SERVER_URL: http://localhost:8080
       QRCODE_LIMIT: "30"
       # Obrigatório para o QR Code aparecer (bug conhecido - issue #1602)
-      CONFIG_SESSION_PHONE_VERSION: "2.3000.1033541177"
+      CONFIG_SESSION_PHONE_VERSION: "2.3000.1056908692"
     networks:
       - evolution-net
 
