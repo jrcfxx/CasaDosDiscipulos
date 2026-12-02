@@ -135,7 +135,7 @@ class EscalaService {
           data_hora_fim: dados.data_hora_fim ? toMysqlDatetime(dados.data_hora_fim) : null,
           descricao: dados.descricao || null,
           ativo: dados.ativo !== undefined ? dados.ativo : true,
-          status: dados.status || ESCALA_STATUS.PUBLICADA,
+          status: dados.status || ESCALA_STATUS.RASCUNHO,
           id_criador: idUsuario,
         },
         trx
@@ -316,7 +316,7 @@ class EscalaService {
 
       if (!estavaPublicado && ficouPublicado) {
         // Publicação via edição: mesmo efeito do botão "Publicar"
-        await this._notificarPublicacao(eventoAtualizado);
+        await this._publicarAreas({ idsEventos: [parsed] }, idUsuarioLogado, tipoUsuario);
       } else if (estavaPublicado && ficouPublicado) {
         const houveAlteracaoRelevante =
           dados.titulo !== undefined ||
@@ -383,8 +383,9 @@ class EscalaService {
     });
 
     // Só avisa cancelamento de escala que as pessoas já conheciam (publicada)
-    if (atribuicoes.length > 0 && evento.status === ESCALA_STATUS.PUBLICADA) {
-      await this._notificarEventoCanceladoParaEscalados(atribuicoes, evento);
+    const conhecidas = atribuicoes.filter((a) => a.publicada_em);
+    if (conhecidas.length > 0 && evento.status === ESCALA_STATUS.PUBLICADA) {
+      await this._notificarEventoCanceladoParaEscalados(conhecidas, evento);
     }
   }
 
@@ -449,7 +450,8 @@ class EscalaService {
         );
         return nova;
       });
-      if (evento?.status === ESCALA_STATUS.PUBLICADA) {
+      // Área em rascunho: ninguém sabe ainda. Área publicada: o aviso fica em espera até a liderança enviar.
+      if (area.publicada_em) {
         await this._notificarEscalado(parsedUsuario, area.id_escala_evento, area.nome, atrib?.detalhes);
       }
       return atrib;
@@ -520,7 +522,7 @@ class EscalaService {
       return atualizada;
     });
 
-    if (evento?.status === ESCALA_STATUS.PUBLICADA) {
+    if (area?.publicada_em) {
       await this._notificarAtribuicaoAtualizada(
         atribuicao.id_usuario,
         evento,
@@ -554,7 +556,7 @@ class EscalaService {
       await EscalaRepository.excluirAtribuicao(parsed, trx);
     });
 
-    if (evento?.status === ESCALA_STATUS.PUBLICADA) {
+    if (area?.publicada_em) {
       await this._notificarAtribuicaoRemovida(atribuicao.id_usuario, evento, atribuicao.area_nome);
     }
   }
@@ -585,7 +587,9 @@ class EscalaService {
 
     // Mesmo critério da planilha e do calendário: ministério excluído/desativado sem ninguém escalado some
     const [{ areas: areasVisiveis }] = await this._ocultarMinisteriosRemovidos([{ areas: areasComAtribuicoes }]);
-    return { ...evento, areas: this._ocultarTelefonesSeMembro(areasVisiveis, tipoUsuario), ministerios };
+    const areasDoPerfil =
+      tipoUsuario === USER_TYPES.MEMBER ? areasVisiveis.filter((a) => a.publicada_em) : areasVisiveis;
+    return { ...evento, areas: this._ocultarTelefonesSeMembro(areasDoPerfil, tipoUsuario), ministerios };
   }
 
   /**
@@ -671,7 +675,10 @@ class EscalaService {
   // ---------- Visões ----------
   _filtrarRascunhosSeMembro(eventos, tipoUsuario) {
     if (tipoUsuario === USER_TYPES.MEMBER) {
-      return eventos.filter((e) => e.status !== ESCALA_STATUS.RASCUNHO);
+      // Membro só vê eventos publicados e, dentro deles, as áreas (ministérios) já publicadas
+      return eventos
+        .filter((e) => e.status !== ESCALA_STATUS.RASCUNHO)
+        .map((e) => ({ ...e, areas: (e.areas || []).filter((a) => a.publicada_em) }));
     }
     return eventos;
   }
@@ -1126,7 +1133,7 @@ class EscalaService {
         dados_depois: nova,
       });
       const evento = await EscalaRepository.buscarEventoPorId(atribuicao.id_escala_evento);
-      if (evento?.status === ESCALA_STATUS.PUBLICADA) {
+      if (areaDestino.publicada_em) {
         await this._notificarAtribuicaoAtualizada(
           atribuicao.id_usuario,
           evento,
@@ -1173,11 +1180,12 @@ class EscalaService {
       fimDoDia(adicionarDias(hoje, n))
     );
     if (!this._podeVerRascunho(solicitante?.tipo)) {
-      rows = rows.filter((r) => r.status !== ESCALA_STATUS.RASCUNHO);
+      rows = rows.filter((r) => r.status !== ESCALA_STATUS.RASCUNHO && r.publicada_em);
     }
     rows = rows.slice(0, 60);
     const idsEventos = [...new Set(rows.map((r) => r.id_escala_evento))];
-    const equipe = await EscalaRepository.listarEquipeDosEventos(idsEventos);
+    let equipe = await EscalaRepository.listarEquipeDosEventos(idsEventos);
+    if (!this._podeVerRascunho(solicitante?.tipo)) equipe = equipe.filter((p) => p.publicada_em);
     const porEvento = new Map();
     for (const p of equipe) {
       const ev = porEvento.get(p.id_escala_evento) || new Map();
@@ -1215,7 +1223,7 @@ class EscalaService {
     const fim = fimDoDia(dataFim);
     let rows = await EscalaRepository.listarEscalasDaPessoa(parsed, ini, fim);
     if (!this._podeVerRascunho(tipo)) {
-      rows = rows.filter((r) => r.status !== ESCALA_STATUS.RASCUNHO);
+      rows = rows.filter((r) => r.status !== ESCALA_STATUS.RASCUNHO && r.publicada_em);
     }
     const escalas = rows.map((r) => ({
       id: r.id_escala_atribuicao,
@@ -1398,27 +1406,24 @@ class EscalaService {
       throw err;
     }
 
-    // Avisa a pessoa (só sobre escalas publicadas, que ela conhece)
+    // Só áreas publicadas contam para a pessoa; os avisos ficam em espera até a liderança enviar
     const mesmoEvento = areaDestino.id_escala_evento === atribuicao.id_escala_evento;
+    const origemPublicada = !!areaOrigem?.publicada_em;
+    const destinoPublicado = !!areaDestino.publicada_em;
     if (mesmoEvento) {
-      if (eventoDestino?.status === ESCALA_STATUS.PUBLICADA) {
-        await this._notificarAtribuicaoAtualizada(
-          atribuicao.id_usuario,
-          eventoDestino,
-          areaDestino.nome,
-          detalhesFinais
-        );
+      if (origemPublicada && destinoPublicado) {
+        await this._notificarAtribuicaoAtualizada(atribuicao.id_usuario, eventoDestino, areaDestino.nome, detalhesFinais);
+      } else if (destinoPublicado) {
+        await this._notificarEscalado(atribuicao.id_usuario, eventoDestino.id_escala_evento, areaDestino.nome, detalhesFinais);
+      } else if (origemPublicada) {
+        await this._notificarAtribuicaoRemovida(atribuicao.id_usuario, eventoDestino, atribuicao.area_nome);
       }
     } else {
-      const eventoOrigem = await EscalaRepository.buscarEventoPorId(atribuicao.id_escala_evento);
-      if (eventoOrigem?.status === ESCALA_STATUS.PUBLICADA) {
-        await this._notificarAtribuicaoRemovida(
-          atribuicao.id_usuario,
-          eventoOrigem,
-          atribuicao.area_nome
-        );
+      if (origemPublicada) {
+        const eventoOrigem = await EscalaRepository.buscarEventoPorId(atribuicao.id_escala_evento);
+        await this._notificarAtribuicaoRemovida(atribuicao.id_usuario, eventoOrigem, atribuicao.area_nome);
       }
-      if (eventoDestino?.status === ESCALA_STATUS.PUBLICADA) {
+      if (destinoPublicado) {
         await this._notificarEscalado(
           atribuicao.id_usuario,
           eventoDestino.id_escala_evento,
@@ -1430,35 +1435,12 @@ class EscalaService {
     return nova;
   }
 
+  /** Publica todas as áreas em rascunho de um evento (admin: todas; líder: as do seu ministério) */
   async publicarEvento(id, idUsuarioLogado, tipoUsuario) {
-    this._assertAdmin(tipoUsuario);
     const parsed = this._parseId(id);
-    const evento = await this.getEventoById(parsed);
-    if (evento.status === ESCALA_STATUS.PUBLICADA) {
-      // Já publicada: não reenvia notificações
-      return this._enrichEvento(evento);
-    }
-    const atualizado = await knex.transaction(async (trx) => {
-      const ev = await EscalaRepository.atualizarEvento(
-        parsed,
-        { status: ESCALA_STATUS.PUBLICADA, ativo: true },
-        trx
-      );
-      await EscalaRepository.registrarHistorico(
-        {
-          id_escala_evento: parsed,
-          id_usuario: idUsuarioLogado,
-          acao: ESCALA_HISTORICO_ACAO.PUBLICACAO,
-          dados_antes: evento,
-          dados_depois: ev,
-        },
-        trx
-      );
-      return ev;
-    });
-    // Notificações só depois de gravado (fora da transação)
-    await this._notificarPublicacao(atualizado);
-    return this._enrichEvento(atualizado);
+    await this.getEventoById(parsed);
+    await this._publicarAreas({ idsEventos: [parsed] }, idUsuarioLogado, tipoUsuario);
+    return this._enrichEvento(await EscalaRepository.buscarEventoPorId(parsed));
   }
 
   async getHistorico(idEvento) {
@@ -1880,41 +1862,6 @@ class EscalaService {
   }
 
   /** Notificações da publicação: escalados recebem a escala; demais membros, o evento */
-  async _notificarPublicacao(evento) {
-    const idEvento = evento.id_escala_evento;
-    const atribuicoes = await EscalaRepository.listarAtribuicoesPorEvento(idEvento);
-    const escalados = new Set(atribuicoes.map((a) => a.id_usuario));
-    const dataFmt = formatarDataHoraPtBr(evento.data_hora);
-
-    // Uma inserção para todos (antes: 2 consultas por pessoa)
-    await NotificacaoModel.createMany(
-      atribuicoes.map((attr) => ({
-        id_usuario: attr.id_usuario,
-        tipo: "escalado",
-        id_escala_evento: idEvento,
-        titulo: `Você foi escalado(a) para ${evento.titulo}`,
-        mensagem: `${attr.area_nome} • ${dataFmt}`,
-        area_nome: attr.area_nome,
-      }))
-    );
-    // Uma mensagem por pessoa, mesmo que ela sirva em mais de uma função no mesmo evento
-    const contatos = await this._contatosWhatsApp([...escalados]);
-    for (const [idUsuario, attrs] of agruparPorPessoa(atribuicoes)) {
-      const c = contatos.get(idUsuario);
-      if (!c) continue;
-      const { area, detalhes, funcoes } = resumoDasFuncoes(attrs);
-      WhatsAppService.notificarEscalacao(c, evento, area, detalhes, funcoes).catch((err) =>
-        console.error("[WhatsApp] Erro ao notificar escalação:", err?.message || err)
-      );
-    }
-
-    const ministerios = await EscalaRepository.listarMinisteriosPorEvento(idEvento);
-    const idsMin = ministerios.map((m) => m.id_ministerio);
-    if (idsMin.length) {
-      await this._notificarEventoCriado(evento, idsMin, escalados);
-    }
-  }
-
   _assertAdmin(tipoUsuario) {
     if (tipoUsuario !== USER_TYPES.ADMIN) {
       throw new ForbiddenError("Apenas administradores podem realizar esta ação");
@@ -2055,127 +2002,325 @@ class EscalaService {
     return mapa;
   }
 
-  /**
-   * WhatsApp das mudanças na escala é AGRUPADO: quem monta a escala faz vários ajustes seguidos
-   * (troca de função, de data, volta atrás). Cada mudança reinicia uma espera (WHATSAPP_AGRUPAR_MS,
-   * padrão 2 min); quando para de mexer, a pessoa recebe UMA mensagem por evento, contando o resultado
-   * final: "escalado(a)" se não estava antes, "alterado" se já estava, "removido(a)" se saiu.
-   * Entrou e saiu dentro da espera: não manda nada. A fila fica na memória (reiniciar a API a perde).
-   */
-  _avisarPorWhatsApp(idUsuario, idEvento, tipo) {
-    if (!idUsuario || !idEvento || !WhatsAppService.estaConectado()) return;
-    if (!this._avisosPendentes) this._avisosPendentes = new Map();
-    const chave = `${idUsuario}:${idEvento}`;
-    const atual = this._avisosPendentes.get(chave) || {
-      idUsuario,
-      idEvento,
-      // Se a primeira mudança foi "adicionado", a pessoa não estava na escala antes
-      existiaAntes: tipo !== "adicionado",
-      timer: null,
-    };
-    if (atual.timer) clearTimeout(atual.timer);
-    const espera = Number(process.env.WHATSAPP_AGRUPAR_MS ?? 120000);
-    atual.timer = setTimeout(() => {
-      this._avisosPendentes.delete(chave);
-      this._enviarAvisoAgrupado(atual).catch((err) =>
-        console.error("[WhatsApp] Erro ao enviar aviso agrupado:", err?.message || err)
-      );
-    }, espera);
-    atual.timer.unref?.();
-    this._avisosPendentes.set(chave, atual);
-  }
+  // ====================================================================================
+  // Publicação por ministério e avisos em espera
+  //
+  // Rascunho: a área (ministério) do evento só aparece para a liderança e ninguém é avisado.
+  // Publicar: a área passa a valer para todos e cada pessoa recebe UMA mensagem com todas as datas.
+  // Depois de publicada, mudanças (trocar pessoa/função, remover) NÃO avisam na hora: ficam em espera
+  // (escala_aviso_pendente) e a liderança envia tudo de uma vez em "Enviar avisos".
+  // ====================================================================================
 
-  async _enviarAvisoAgrupado({ idUsuario, idEvento, existiaAntes }) {
-    const evento = await EscalaRepository.buscarEventoPorId(idEvento);
-    // Evento apagado ou de volta a rascunho: a pessoa não deve ser avisada de nada
-    if (!evento || evento.status !== ESCALA_STATUS.PUBLICADA) return;
-    const usuario = await UsuarioModel.getById(idUsuario);
-    // Só número confirmado por código
-    if (!usuario?.telefone || !usuario.telefone_verificado_em || !WhatsAppService.estaConectado()) return;
-    const contato = { nome: usuario.nome, telefone: usuario.telefone };
-
-    const todas = await EscalaRepository.listarAtribuicoesPorEvento(idEvento);
-    const minhas = todas.filter((a) => a.id_usuario === idUsuario);
-
-    if (!minhas.length) {
-      if (!existiaAntes) return; // entrou e saiu: ela nunca soube
-      return WhatsAppService.notificarAtribuicaoRemovida(contato, evento, "");
+  /** Guarda que a pessoa mudou naquele evento (aviso em espera). A primeira mudança define se ela já estava. */
+  async _registrarAvisoPendente(idUsuario, idEvento, tipo) {
+    if (!idUsuario || !idEvento) return;
+    const agora = new Date();
+    const existente = await knex("escala_aviso_pendente").where({ id_usuario: idUsuario, id_escala_evento: idEvento }).first();
+    if (existente) {
+      await knex("escala_aviso_pendente").where({ id: existente.id }).update({ atualizado_em: agora });
+      return;
     }
-    const { area, detalhes, funcoes } = resumoDasFuncoes(minhas);
-    const r = existiaAntes
-      ? await WhatsAppService.notificarAtribuicaoAtualizada(contato, evento, area, detalhes, funcoes)
-      : await WhatsAppService.notificarEscalacao(contato, evento, area, detalhes, funcoes);
-    if (r && !r.ok) console.error("[WhatsApp] Aviso da escala não enviado:", r.error);
-  }
-
-  async _notificarEscalado(idUsuario, idEvento, areaNome, detalhesAtribuicao = null) {
-    const evento = await EscalaRepository.buscarEventoPorId(idEvento);
-    if (!evento) return;
-    const dataFmt = formatarDataHoraPtBr(evento.data_hora);
-    await NotificacaoModel.create({
+    await knex("escala_aviso_pendente").insert({
       id_usuario: idUsuario,
-      tipo: "escalado",
       id_escala_evento: idEvento,
-      titulo: `Você foi escalado(a) para ${evento.titulo}`,
-      mensagem: `${areaNome} • ${dataFmt}`,
-      area_nome: areaNome,
+      // Se a primeira mudança foi "adicionado", a pessoa não estava na escala antes
+      existia_antes: tipo !== "adicionado",
+      criado_em: agora,
+      atualizado_em: agora,
     });
-
-    this._avisarPorWhatsApp(idUsuario, idEvento, "adicionado");
   }
 
-  async _notificarAtribuicaoAtualizada(idUsuario, evento, areaNome, detalhesNovos) {
-    await NotificacaoModel.create({
-      id_usuario: idUsuario,
-      tipo: "escala_atualizada",
-      id_escala_evento: evento?.id_escala_evento,
-      titulo: `Atualização na sua escala: ${evento?.titulo}`,
-      mensagem: `Sua participação em ${areaNome} foi atualizada. Confira os detalhes no sistema.`,
-      area_nome: areaNome,
-    });
-    this._avisarPorWhatsApp(idUsuario, evento?.id_escala_evento, "alterado");
+  async _notificarEscalado(idUsuario, idEvento) {
+    await this._registrarAvisoPendente(idUsuario, idEvento, "adicionado");
   }
 
-  async _notificarAtribuicaoRemovida(idUsuario, evento, areaNome) {
-    await NotificacaoModel.create({
-      id_usuario: idUsuario,
-      tipo: "escala_removida",
-      id_escala_evento: evento?.id_escala_evento,
-      titulo: `Você foi removido(a) da escala: ${evento?.titulo}`,
-      mensagem: `Área ${areaNome}. Entre em contato com a liderança em caso de dúvidas.`,
-      area_nome: areaNome,
-    });
-    this._avisarPorWhatsApp(idUsuario, evento?.id_escala_evento, "removido");
+  async _notificarAtribuicaoAtualizada(idUsuario, evento) {
+    await this._registrarAvisoPendente(idUsuario, evento?.id_escala_evento, "alterado");
   }
 
-  async _notificarEventoAtualizadoParaEscalados(atribuicoes, evento, areasSubstituidas = false) {
-    await NotificacaoModel.createMany(
-      atribuicoes.map((attr) => ({
-        id_usuario: attr.id_usuario,
-        tipo: "evento_atualizado",
-        id_escala_evento: evento?.id_escala_evento,
-        titulo: `Evento atualizado: ${evento?.titulo}`,
-        mensagem: areasSubstituidas
-          ? "O evento teve alterações nas áreas. Confira no sistema se sua participação foi mantida."
-          : `Sua participação em ${attr.area_nome} continua confirmada. Confira as alterações no sistema.`,
-        area_nome: attr.area_nome,
-      }))
-    );
-    const contatos = await this._contatosWhatsApp(atribuicoes.map((a) => a.id_usuario));
-    for (const [idUsuario, attrs] of agruparPorPessoa(atribuicoes)) {
+  async _notificarAtribuicaoRemovida(idUsuario, evento) {
+    await this._registrarAvisoPendente(idUsuario, evento?.id_escala_evento, "removido");
+  }
+
+  /** Mudança no próprio evento (data, horário, título): quem já sabe da escala entra nos avisos em espera */
+  async _notificarEventoAtualizadoParaEscalados(atribuicoes, evento) {
+    const ids = [...new Set(atribuicoes.filter((a) => a.publicada_em).map((a) => a.id_usuario))];
+    for (const id of ids) await this._registrarAvisoPendente(id, evento?.id_escala_evento, "alterado");
+  }
+
+  /**
+   * Situação final de cada aviso em espera: "nova" (não estava e agora está), "alterada" (já estava),
+   * "removida" (estava e saiu). Entrou e saiu, ou evento que voltou a rascunho: nada a avisar.
+   */
+  async _resolverAvisosPendentes() {
+    const pend = await knex("escala_aviso_pendente as p")
+      .join("usuario as u", "u.id_usuario", "p.id_usuario")
+      .select("p.id", "p.id_usuario", "p.id_escala_evento", "p.existia_antes", "u.nome", "u.telefone", "u.telefone_verificado_em", "u.ativo")
+      .orderBy("p.criado_em", "asc");
+    const eventos = new Map();
+    const atribs = new Map();
+    const itens = [];
+    for (const p of pend) {
+      if (!eventos.has(p.id_escala_evento)) {
+        eventos.set(p.id_escala_evento, await EscalaRepository.buscarEventoPorId(p.id_escala_evento));
+        atribs.set(p.id_escala_evento, await EscalaRepository.listarAtribuicoesPorEvento(p.id_escala_evento));
+      }
+      const evento = eventos.get(p.id_escala_evento);
+      let tipo = "nenhum";
+      let funcoes = [];
+      if (evento && evento.status === ESCALA_STATUS.PUBLICADA && p.ativo) {
+        const minhas = atribs.get(p.id_escala_evento).filter((a) => a.id_usuario === p.id_usuario && a.publicada_em);
+        if (minhas.length) {
+          funcoes = minhas.map((a) => ({ area: a.area_nome, detalhes: a.detalhes ?? null }));
+          tipo = p.existia_antes ? "alterada" : "nova";
+        } else if (p.existia_antes) {
+          tipo = "removida";
+        }
+      }
+      itens.push({ ...p, evento, tipo, funcoes });
+    }
+    return itens;
+  }
+
+  /** Quem vai receber o quê se a liderança enviar os avisos agora (não envia nada) */
+  async listarAvisosPendentes() {
+    const itens = (await this._resolverAvisosPendentes()).filter((i) => i.tipo !== "nenhum");
+    const pessoas = new Map();
+    for (const i of itens) {
+      const pe = pessoas.get(i.id_usuario) || {
+        id_usuario: i.id_usuario,
+        nome: i.nome,
+        recebeWhatsApp: !!(i.telefone && i.telefone_verificado_em),
+        itens: [],
+      };
+      pe.itens.push({
+        id_evento: i.id_escala_evento,
+        titulo: i.evento.titulo,
+        data_hora: i.evento.data_hora,
+        tipo: i.tipo,
+        funcoes: i.funcoes,
+      });
+      pessoas.set(i.id_usuario, pe);
+    }
+    const lista = [...pessoas.values()];
+    return {
+      totalPessoas: lista.length,
+      totalMudancas: itens.length,
+      semWhatsApp: lista.filter((p) => !p.recebeWhatsApp).length,
+      whatsAppConectado: WhatsAppService.estaConectado(),
+      pessoas: lista,
+    };
+  }
+
+  /** Envia os avisos em espera: sino para todos e UMA mensagem de WhatsApp por pessoa com tudo o que mudou */
+  async enviarAvisosPendentes() {
+    const resolvidos = await this._resolverAvisosPendentes();
+    const porPessoa = new Map();
+    for (const i of resolvidos) {
+      if (i.tipo === "nenhum") continue;
+      const pe = porPessoa.get(i.id_usuario) || { contato: i, nova: [], alterada: [], removida: [] };
+      pe[i.tipo].push({ evento: i.evento, funcoes: i.funcoes });
+      porPessoa.set(i.id_usuario, pe);
+    }
+
+    const sino = [];
+    for (const [idUsuario, pe] of porPessoa) {
+      for (const tipo of ["nova", "alterada", "removida"]) {
+        for (const it of pe[tipo]) {
+          const dataFmt = formatarDataHoraPtBr(it.evento.data_hora);
+          const area = it.funcoes.map((f) => f.area).join(", ");
+          sino.push(
+            tipo === "nova"
+              ? { id_usuario: idUsuario, tipo: "escalado", id_escala_evento: it.evento.id_escala_evento, titulo: `Você foi escalado(a) para ${it.evento.titulo}`, mensagem: `${area} • ${dataFmt}`, area_nome: area }
+              : tipo === "alterada"
+                ? { id_usuario: idUsuario, tipo: "escala_atualizada", id_escala_evento: it.evento.id_escala_evento, titulo: `Atualização na sua escala: ${it.evento.titulo}`, mensagem: `Sua participação mudou (${dataFmt}). Confira os detalhes no sistema.`, area_nome: area }
+                : { id_usuario: idUsuario, tipo: "escala_removida", id_escala_evento: it.evento.id_escala_evento, titulo: `Você foi removido(a) da escala: ${it.evento.titulo}`, mensagem: `${dataFmt}. Entre em contato com a liderança em caso de dúvidas.`, area_nome: "" }
+          );
+        }
+      }
+    }
+    if (sino.length) await NotificacaoModel.createMany(sino);
+
+    let whatsapp = 0;
+    if (WhatsAppService.estaConectado()) {
+      for (const pe of porPessoa.values()) {
+        const c = pe.contato;
+        if (!c.telefone || !c.telefone_verificado_em) continue;
+        whatsapp += 1;
+        WhatsAppService.notificarResumoEscala(
+          { nome: c.nome, telefone: c.telefone },
+          { cabecalho: "Sua escala mudou:", novas: pe.nova, alteradas: pe.alterada, removidas: pe.removida }
+        ).catch((err) => console.error("[WhatsApp] Erro ao enviar aviso da escala:", err?.message || err));
+      }
+    }
+
+    if (resolvidos.length) await knex("escala_aviso_pendente").whereIn("id", resolvidos.map((r) => r.id)).del();
+    return { pessoas: porPessoa.size, mudancas: sino.length, whatsapp };
+  }
+
+  /** Quem pode publicar o quê: admin publica tudo; líder, só os ministérios que lidera */
+  async _ministeriosPermitidosParaPublicar(idUsuarioLogado, tipoUsuario) {
+    if (tipoUsuario === USER_TYPES.ADMIN) return null;
+    if (tipoUsuario !== USER_TYPES.LEADER) throw new ForbiddenError("Apenas a liderança pode publicar a escala");
+    const meus = await MinisterioModel.getMinisteriosByUsuario(idUsuarioLogado);
+    const ids = new Set(meus.map((m) => Number(m.id_ministerio)));
+    if (!ids.size) throw new ForbiddenError("Você não lidera nenhum ministério");
+    return ids;
+  }
+
+  /** Áreas em rascunho dentro do que a pessoa escolheu publicar (período, eventos e/ou ministérios) */
+  async _areasParaPublicar({ inicio, fim, idsEventos, idsMinisterios }, idUsuarioLogado, tipoUsuario) {
+    const permitidos = await this._ministeriosPermitidosParaPublicar(idUsuarioLogado, tipoUsuario);
+    const q = knex("escala_area as ar")
+      .join("escala_evento as e", "e.id_escala_evento", "ar.id_escala_evento")
+      .whereNull("ar.publicada_em")
+      .where("e.ativo", true)
+      .whereNot("e.status", ESCALA_STATUS.CONCLUIDA)
+      .select("ar.id_escala_area", "ar.nome as area_nome", "ar.id_ministerio", "e.id_escala_evento", "e.titulo", "e.data_hora", "e.status")
+      .orderBy("e.data_hora", "asc");
+    if (idsEventos?.length) {
+      q.whereIn("e.id_escala_evento", idsEventos.map(Number));
+    } else {
+      exigirDataIso(inicio);
+      exigirDataIso(fim);
+      q.where("e.data_hora", ">=", inicioDoDia(inicio)).where("e.data_hora", "<=", fimDoDia(fim));
+    }
+    const filtro = idsMinisterios?.length ? new Set(idsMinisterios.map(Number)) : null;
+    return (await q).filter((r) => {
+      const idMin = r.id_ministerio != null ? Number(r.id_ministerio) : null;
+      if (permitidos && !(idMin != null && permitidos.has(idMin))) return false;
+      if (filtro && !(idMin != null && filtro.has(idMin))) return false;
+      return true;
+    });
+  }
+
+  /** Conferência antes de publicar: o que vai ao ar, quantas pessoas serão avisadas e o que está faltando */
+  async resumoPublicacao(params, idUsuarioLogado, tipoUsuario) {
+    const areas = await this._areasParaPublicar(params, idUsuarioLogado, tipoUsuario);
+    const idsAreas = areas.map((a) => a.id_escala_area);
+    const atribs = idsAreas.length
+      ? await knex("escala_atribuicao as at")
+          .join("usuario as u", "u.id_usuario", "at.id_usuario")
+          .whereIn("at.id_escala_area", idsAreas)
+          .select("at.id_escala_area", "at.id_usuario", "u.nome", "u.telefone", "u.telefone_verificado_em")
+      : [];
+    const porArea = new Map();
+    for (const a of atribs) porArea.set(a.id_escala_area, (porArea.get(a.id_escala_area) || 0) + 1);
+
+    const eventos = new Map();
+    for (const a of areas) {
+      const ev = eventos.get(a.id_escala_evento) || {
+        id: a.id_escala_evento,
+        titulo: a.titulo,
+        data_hora: a.data_hora,
+        areas: [],
+        pessoas: new Set(),
+      };
+      ev.areas.push({ id: a.id_escala_area, nome: a.area_nome, pessoas: porArea.get(a.id_escala_area) || 0 });
+      eventos.set(a.id_escala_evento, ev);
+    }
+    for (const a of atribs) {
+      const area = areas.find((x) => x.id_escala_area === a.id_escala_area);
+      eventos.get(area.id_escala_evento).pessoas.add(a.id_usuario);
+    }
+    const pessoas = new Map(atribs.map((a) => [a.id_usuario, a]));
+    const lista = [...eventos.values()].map((e) => ({
+      id: e.id,
+      titulo: e.titulo,
+      data_hora: e.data_hora,
+      areas: e.areas,
+      totalPessoas: e.pessoas.size,
+      areasVazias: e.areas.filter((x) => x.pessoas === 0).map((x) => x.nome),
+    }));
+    return {
+      totalEventos: lista.length,
+      totalAreas: areas.length,
+      totalPessoas: pessoas.size,
+      semWhatsApp: [...pessoas.values()].filter((p) => !(p.telefone && p.telefone_verificado_em)).length,
+      whatsAppConectado: WhatsAppService.estaConectado(),
+      eventosSemNinguem: lista.filter((e) => e.totalPessoas === 0).length,
+      areasVazias: lista.reduce((n, e) => n + e.areasVazias.length, 0),
+      eventos: lista,
+    };
+  }
+
+  async publicarEscala(params, idUsuarioLogado, tipoUsuario) {
+    return this._publicarAreas(params, idUsuarioLogado, tipoUsuario);
+  }
+
+  async _publicarAreas(params, idUsuarioLogado, tipoUsuario) {
+    const areas = await this._areasParaPublicar(params, idUsuarioLogado, tipoUsuario);
+    if (!areas.length) return { eventos: 0, areas: 0, pessoas: 0 };
+    const agora = new Date();
+    const idsAreas = areas.map((a) => a.id_escala_area);
+    const idsEventos = [...new Set(areas.map((a) => a.id_escala_evento))];
+    const eventosEmRascunho = [...new Set(areas.filter((a) => a.status === ESCALA_STATUS.RASCUNHO).map((a) => a.id_escala_evento))];
+
+    await knex.transaction(async (trx) => {
+      await trx("escala_area").whereIn("id_escala_area", idsAreas).update({ publicada_em: agora });
+      if (eventosEmRascunho.length) {
+        await trx("escala_evento")
+          .whereIn("id_escala_evento", eventosEmRascunho)
+          .update({ status: ESCALA_STATUS.PUBLICADA, ativo: true });
+      }
+      for (const idEv of idsEventos) {
+        await EscalaRepository.registrarHistorico(
+          {
+            id_escala_evento: idEv,
+            id_usuario: idUsuarioLogado,
+            acao: ESCALA_HISTORICO_ACAO.PUBLICACAO,
+            dados_depois: { areas: areas.filter((a) => a.id_escala_evento === idEv).map((a) => a.area_nome) },
+          },
+          trx
+        );
+      }
+    });
+
+    // Quem está nas áreas recém-publicadas: sino por evento e UMA mensagem de WhatsApp com todas as datas
+    const novas = new Set(idsAreas);
+    const porPessoa = new Map();
+    const sino = [];
+    for (const idEv of idsEventos) {
+      const evento = await EscalaRepository.buscarEventoPorId(idEv);
+      const atribs = await EscalaRepository.listarAtribuicoesPorEvento(idEv);
+      const dataFmt = formatarDataHoraPtBr(evento.data_hora);
+      const escalados = new Set();
+      for (const idUsuario of new Set(atribs.filter((a) => novas.has(a.id_escala_area)).map((a) => a.id_usuario))) {
+        escalados.add(idUsuario);
+        const minhas = atribs.filter((a) => a.id_usuario === idUsuario && a.publicada_em);
+        const area = [...new Set(minhas.map((a) => a.area_nome))].join(", ");
+        sino.push({
+          id_usuario: idUsuario,
+          tipo: "escalado",
+          id_escala_evento: idEv,
+          titulo: `Você foi escalado(a) para ${evento.titulo}`,
+          mensagem: `${area} • ${dataFmt}`,
+          area_nome: area,
+        });
+        const item = porPessoa.get(idUsuario) || [];
+        item.push({ evento, funcoes: minhas.map((a) => ({ area: a.area_nome, detalhes: a.detalhes ?? null })) });
+        porPessoa.set(idUsuario, item);
+        // O que estava em espera para este evento é coberto por esta mensagem
+        await knex("escala_aviso_pendente").where({ id_usuario: idUsuario, id_escala_evento: idEv }).del();
+      }
+      // Primeira publicação do evento: o sino avisa os ministérios envolvidos que o evento existe
+      if (eventosEmRascunho.includes(idEv)) {
+        const ministerios = await EscalaRepository.listarMinisteriosPorEvento(idEv);
+        const idsMin = ministerios.map((m) => m.id_ministerio);
+        if (idsMin.length) await this._notificarEventoCriado(evento, idsMin, escalados);
+      }
+    }
+    if (sino.length) await NotificacaoModel.createMany(sino);
+
+    const contatos = await this._contatosWhatsApp([...porPessoa.keys()]);
+    for (const [idUsuario, itens] of porPessoa) {
       const c = contatos.get(idUsuario);
       if (!c) continue;
-      const { area, detalhes, funcoes } = resumoDasFuncoes(attrs);
-      WhatsAppService.notificarEventoAtualizado(
-        c,
-        evento,
-        areasSubstituidas ? "" : area,
-        areasSubstituidas ? null : detalhes,
-        areasSubstituidas ? null : funcoes
-      ).catch((err) =>
-        console.error("[WhatsApp] Erro ao notificar evento atualizado:", err?.message || err)
+      WhatsAppService.notificarResumoEscala(c, { cabecalho: "A escala foi publicada! Você foi escalado(a) em:", novas: itens }).catch((err) =>
+        console.error("[WhatsApp] Erro ao notificar publicação:", err?.message || err)
       );
     }
+    return { eventos: idsEventos.length, areas: idsAreas.length, pessoas: porPessoa.size };
   }
 
   async _notificarEventoCanceladoParaEscalados(atribuicoes, evento) {

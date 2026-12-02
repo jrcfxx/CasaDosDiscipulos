@@ -166,6 +166,8 @@ export function montarSlotsDaArea(area, limitesPorChave = null) {
       areaNome: area.nome,
       id_ministerio: area.id_ministerio ?? null,
       podeGerenciar: !!area.podeGerenciar,
+      /** false = rascunho: só a liderança vê e ninguém foi avisado */
+      publicada: !!area.publicada_em,
       membros: membrosAttr.map((a, i) => membroUnificado(a, i + 1, chave)),
     };
   });

@@ -102,7 +102,53 @@ export interface SlotInstrumento {
   areaNome: string;
   id_ministerio?: number | null;
   podeGerenciar: boolean;
+  /** false = rascunho: só a liderança vê e ninguém foi avisado */
+  publicada?: boolean;
   membros: SlotMembro[];
+}
+
+export interface ResumoPublicacao {
+  totalEventos: number;
+  totalAreas: number;
+  totalPessoas: number;
+  semWhatsApp: number;
+  whatsAppConectado: boolean;
+  eventosSemNinguem: number;
+  areasVazias: number;
+  eventos: {
+    id: number;
+    titulo: string;
+    data_hora: string;
+    totalPessoas: number;
+    areasVazias: string[];
+    areas: { id: number; nome: string; pessoas: number }[];
+  }[];
+}
+
+export interface AvisosPendentes {
+  totalPessoas: number;
+  totalMudancas: number;
+  semWhatsApp: number;
+  whatsAppConectado: boolean;
+  pessoas: {
+    id_usuario: number;
+    nome: string;
+    recebeWhatsApp: boolean;
+    itens: {
+      id_evento: number;
+      titulo: string;
+      data_hora: string;
+      tipo: "nova" | "alterada" | "removida";
+      funcoes: { area: string }[];
+    }[];
+  }[];
+}
+
+export interface PublicarEscalaParams {
+  inicio?: string;
+  fim?: string;
+  ids_eventos?: number[];
+  ids_ministerios?: number[];
 }
 
 export interface EventoUnificado {
@@ -383,6 +429,28 @@ const escalaService = {
       detalhes,
       forcarMovimento: forcarMovimento || undefined,
     });
+    return response.data;
+  },
+
+  /** Conferência antes de publicar: o que vai ao ar e quantas pessoas serão avisadas */
+  async resumoPublicacao(params: PublicarEscalaParams): Promise<ResumoPublicacao> {
+    const response = await apiClient.post("/escala/publicar/resumo", params);
+    return response.data;
+  },
+
+  async publicarEscala(params: PublicarEscalaParams): Promise<{ eventos: number; areas: number; pessoas: number }> {
+    const response = await apiClient.post("/escala/publicar", params);
+    return response.data;
+  },
+
+  /** Mudanças em escala já publicada que ainda não foram avisadas */
+  async getAvisosPendentes(): Promise<AvisosPendentes> {
+    const response = await apiClient.get("/escala/avisos-pendentes");
+    return response.data;
+  },
+
+  async enviarAvisosPendentes(): Promise<{ pessoas: number; mudancas: number; whatsapp: number }> {
+    const response = await apiClient.post("/escala/avisos-pendentes/enviar");
     return response.data;
   },
 

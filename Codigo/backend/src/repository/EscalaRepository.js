@@ -124,7 +124,8 @@ const EscalaRepository = {
         "u.telefone as usuario_telefone",
         "ar.nome as area_nome",
         "ar.id_escala_evento",
-        "ar.id_ministerio"
+        "ar.id_ministerio",
+        "ar.publicada_em"
       )
       .where("ar.id_escala_evento", idEvento);
     return rows.map(parseDetalhes);
@@ -141,6 +142,7 @@ const EscalaRepository = {
         "ar.id_escala_evento",
         "ar.id_escala_area",
         "ar.nome as area_nome",
+        "ar.publicada_em",
         "a.id_usuario",
         "a.detalhes",
         "u.nome as usuario_nome"
@@ -167,6 +169,7 @@ const EscalaRepository = {
         "u.email as usuario_email",
         "u.telefone as usuario_telefone",
         "ar.nome as area_nome",
+        "ar.publicada_em",
         "e.id_escala_evento",
         "e.titulo",
         "e.data_hora",

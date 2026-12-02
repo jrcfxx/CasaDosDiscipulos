@@ -1,0 +1,261 @@
+/* Faixa de publicação da escala e janelas de publicar / enviar avisos */
+.ep-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ep-barra__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 250, 238, 0.05);
+  border: 1px dashed rgba(255, 250, 238, 0.28);
+  color: #fffaee;
+}
+
+.ep-barra__item p {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: rgba(255, 250, 238, 0.85);
+}
+
+.ep-barra__item--avisos {
+  border-style: solid;
+  border-color: rgba(238, 154, 24, 0.6);
+  background: rgba(238, 154, 24, 0.1);
+}
+
+.ep-barra__selo {
+  flex-shrink: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ep-barra__selo--rascunho {
+  background: rgba(211, 234, 255, 0.16);
+  color: #d3eaff;
+}
+
+.ep-barra__selo--ok {
+  background: rgba(159, 211, 184, 0.16);
+  color: #9fd3b8;
+}
+
+.ep-barra__selo--aviso {
+  background: #ee9a18;
+  color: #1d2226;
+}
+
+/* ----- Janelas ----- */
+.ep-dialogo {
+  max-width: 560px;
+}
+
+.ep-ajuda {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 250, 238, 0.8);
+}
+
+.ep-vazio {
+  padding: 1.2rem;
+  text-align: center;
+  border: 1px dashed rgba(255, 250, 238, 0.3);
+  border-radius: 10px;
+  color: rgba(255, 250, 238, 0.8);
+}
+
+.ep-grupo {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.ep-grupo legend {
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 238, 0.7);
+}
+
+.ep-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ep-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 238, 0.28);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ep-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ep-chip.ativo {
+  background: #d3eaff;
+  border-color: #d3eaff;
+  color: #1d2226;
+}
+
+.ep-chip:focus-within {
+  outline: 2px solid #d3eaff;
+  outline-offset: 2px;
+}
+
+.ep-eventos {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 250, 238, 0.14);
+  border-radius: 10px;
+}
+
+.ep-eventos li {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid rgba(255, 250, 238, 0.1);
+}
+
+.ep-eventos li:first-child {
+  border-top: 0;
+}
+
+.ep-eventos li.off {
+  opacity: 0.45;
+}
+
+.ep-eventos label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.ep-eventos__quando {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ep-eventos__nome {
+  font-weight: 600;
+}
+
+.ep-eventos__detalhe {
+  display: block;
+  margin: 0.15rem 0 0 1.6rem;
+  font-size: 0.8rem;
+  color: rgba(255, 250, 238, 0.7);
+}
+
+.ep-alerta-texto {
+  color: #ee9a18;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ep-conferencia {
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(211, 234, 255, 0.1);
+}
+
+.ep-conferencia p {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.ep-conferencia p:last-child {
+  margin-bottom: 0;
+}
+
+.ep-alerta {
+  color: #ee9a18;
+  font-weight: 600;
+}
+
+.ep-info {
+  color: rgba(255, 250, 238, 0.75);
+  font-size: 0.82rem !important;
+}
+
+.ep-pessoas {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ep-pessoas ul {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0 0 0 0.9rem;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ep-pessoas__nome {
+  font-weight: 700;
+}
+
+.ep-pessoas__sem,
+.ep-pessoas__funcao {
+  font-weight: 400;
+  color: rgba(255, 250, 238, 0.65);
+}
+
+.ep-tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ep-tag--nova {
+  background: rgba(159, 211, 184, 0.2);
+  color: #9fd3b8;
+}
+
+.ep-tag--alterada {
+  background: rgba(211, 234, 255, 0.2);
+  color: #d3eaff;
+}
+
+.ep-tag--removida {
+  background: rgba(242, 166, 156, 0.2);
+  color: #f2a69c;
+}

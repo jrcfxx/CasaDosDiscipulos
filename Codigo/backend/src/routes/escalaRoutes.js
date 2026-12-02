@@ -21,6 +21,7 @@ import {
   atualizarTemplateSchema,
   aplicarTemplateSchema,
   moverMembroUnificadoSchema,
+  publicarEscalaSchema,
 } from "../validations/escalaValidation.js";
 
 const router = Router();
@@ -123,7 +124,18 @@ router.post(
   validate(validarAtribuicaoSchema),
   EscalaController.validarAtribuicao
 );
-router.post("/eventos/:id/publicar", adminOnly, EscalaController.publicarEvento);
+router.post("/eventos/:id/publicar", adminAndLiderMinisterio, EscalaController.publicarEvento);
+
+// Publicar a escala por período/ministério (admin: tudo; líder: o seu ministério) e avisos em espera
+router.post(
+  "/publicar/resumo",
+  adminAndLiderMinisterio,
+  validate(publicarEscalaSchema),
+  EscalaController.resumoPublicacao
+);
+router.post("/publicar", adminAndLiderMinisterio, validate(publicarEscalaSchema), EscalaController.publicarEscala);
+router.get("/avisos-pendentes", adminAndLiderMinisterio, EscalaController.avisosPendentes);
+router.post("/avisos-pendentes/enviar", adminAndLiderMinisterio, EscalaController.enviarAvisosPendentes);
 router.post(
   "/eventos/:id/copiar",
   adminOnly,

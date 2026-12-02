@@ -220,6 +220,7 @@ const Celula = React.memo(function Celula({
       className={[
         "pl-cel",
         !slot ? "pl-cel--na" : "",
+        slot && slot.publicada === false ? "pl-cel--rascunho" : "",
         editavel ? "pl-cel--editavel" : "",
         selecionada ? "pl-cel--sel" : "",
         isOver && !mesmoLugar ? (lotado ? "pl-cel--drop-cheio" : "pl-cel--drop") : "",
@@ -811,6 +812,11 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
       ) : (
         <>
           <p className="pl-resumo">
+            {podeEditar && (
+              <span className="pl-legenda" aria-label="Legenda">
+                <span className="pl-legenda__amostra" aria-hidden /> listrado = rascunho (só a liderança vê)
+              </span>
+            )}
             {linhas.length} {linhas.length === 1 ? "evento" : "eventos"} · {totalPreenchidas} de {totalCelulas} funções
             preenchidas
             {podeEditar && (
@@ -888,6 +894,11 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
                     mesAnterior = chaveMes;
                     const dia = new Date(ano, mm - 1, dd).getDay();
                     const passado = ev.data < hoje;
+                    // Situação da linha: rascunho (nada publicado), parcial (alguns ministérios) ou publicado
+                    const slotsEv = Object.values(ev.instrumentos || {});
+                    const nRasc = slotsEv.filter((x) => x.publicada === false).length;
+                    const situacao: "rascunho" | "parcial" | "publicado" =
+                      nRasc === 0 ? "publicado" : nRasc === slotsEv.length ? "rascunho" : "parcial";
                     return (
                       <React.Fragment key={ev.id}>
                         {novoMes && (
@@ -902,7 +913,7 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
                         <tr
                           className={`pl-linha${l % 2 ? " pl-linha--par" : ""}${passado ? " pl-linha--passada" : ""}${
                             ev.data === hoje ? " pl-linha--hoje" : ""
-                          }`}
+                          }${situacao === "rascunho" ? " pl-linha--rascunho" : ""}`}
                         >
                           <th scope="row" className="pl-data">
                             <button type="button" onClick={() => onAbrirEvento(ev.id)} title="Abrir o evento">
@@ -913,10 +924,11 @@ const EscalaPlanilha: React.FC<PlanilhaProps> = ({
                                   {ev.horaInicio ? ` ${ev.horaInicio.slice(0, 5)}` : ""}
                                 </small>
                               </span>
-                              {(titulos.length > 1 && !filtroEvento) || ev.status === "rascunho" ? (
+                              {(titulos.length > 1 && !filtroEvento) || situacao !== "publicado" ? (
                                 <span className="pl-data__evento">
                                   {titulos.length > 1 && !filtroEvento && ev.nome}
-                                  {ev.status === "rascunho" && <em className="pl-rascunho">rascunho</em>}
+                                  {situacao === "rascunho" && <em className="pl-rascunho">rascunho</em>}
+                                  {situacao === "parcial" && <em className="pl-rascunho pl-rascunho--parcial">parte em rascunho</em>}
                                 </span>
                               ) : null}
                             </button>

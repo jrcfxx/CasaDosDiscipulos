@@ -116,6 +116,14 @@ export const aplicarTemplateSchema = Joi.object({
   titulo: Joi.string().min(1).max(255).optional(),
 }).custom(validarFimAposInicio);
 
+/** Publicar a escala: por período (inicio+fim) ou por eventos; opcionalmente só alguns ministérios */
+export const publicarEscalaSchema = Joi.object({
+  inicio: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/),
+  fim: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/),
+  ids_eventos: Joi.array().items(Joi.number().integer().positive()).max(500),
+  ids_ministerios: Joi.array().items(Joi.number().integer().positive()).max(100),
+}).or("ids_eventos", "inicio");
+
 export const copiarDiaSchema = Joi.object({
   data_origem: Joi.string()
     .pattern(/^\d{4}-\d{2}-\d{2}$/)

@@ -360,6 +360,53 @@ class EscalaController {
     }
   }
 
+  /** Conferência antes de publicar: o que vai ao ar e quantas pessoas serão avisadas */
+  async resumoPublicacao(req, res, next) {
+    try {
+      const b = req.body || {};
+      res.json(
+        await EscalaService.resumoPublicacao(
+          { inicio: b.inicio, fim: b.fim || b.inicio, idsEventos: b.ids_eventos, idsMinisterios: b.ids_ministerios },
+          req.usuario?.id_usuario,
+          req.usuario?.tipo
+        )
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async publicarEscala(req, res, next) {
+    try {
+      const b = req.body || {};
+      res.json(
+        await EscalaService.publicarEscala(
+          { inicio: b.inicio, fim: b.fim || b.inicio, idsEventos: b.ids_eventos, idsMinisterios: b.ids_ministerios },
+          req.usuario?.id_usuario,
+          req.usuario?.tipo
+        )
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async avisosPendentes(req, res, next) {
+    try {
+      res.json(await EscalaService.listarAvisosPendentes());
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async enviarAvisosPendentes(req, res, next) {
+    try {
+      res.json(await EscalaService.enviarAvisosPendentes());
+    } catch (err) {
+      next(err);
+    }
+  }
+
   async publicarEvento(req, res, next) {
     try {
       res.json(

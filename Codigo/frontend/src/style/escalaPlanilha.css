@@ -615,3 +615,40 @@
     display: none;
   }
 }
+
+/* ----- Rascunho (ainda não publicado): listrado, só a liderança vê ----- */
+.pl-cel--rascunho:not(.pl-cel--na) {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(211, 234, 255, 0.07) 0,
+    rgba(211, 234, 255, 0.07) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.pl-linha--rascunho .pl-data {
+  box-shadow: inset 4px 0 0 rgba(211, 234, 255, 0.5), 1px 0 0 var(--pl-borda-forte);
+}
+
+.pl-rascunho--parcial {
+  background: rgba(238, 154, 24, 0.16);
+  color: #ee9a18;
+}
+
+.pl-legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.6rem;
+  font-weight: 400;
+  color: var(--pl-suave);
+}
+
+.pl-legenda__amostra {
+  width: 1.1rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  border: 1px solid var(--pl-borda-forte);
+  background-image: repeating-linear-gradient(135deg, rgba(211, 234, 255, 0.45) 0, rgba(211, 234, 255, 0.45) 3px, transparent 3px, transparent 6px);
+}

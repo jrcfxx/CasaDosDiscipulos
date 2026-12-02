@@ -31,6 +31,7 @@ import EscalaAgenda from "../components/escala/EscalaAgenda";
 import EscalaCalendario from "../components/escala/EscalaCalendario";
 import MinhasEscalas from "../components/escala/MinhasEscalas";
 import MenuAcoes from "../components/escala/MenuAcoes";
+import EscalaPublicacao from "../components/escala/EscalaPublicacao";
 import FiltroMinisterios from "../components/escala/FiltroMinisterios";
 import FocusTrap from "../components/ui/FocusTrap";
 import BotoesExportar from "../components/ui/BotoesExportar";
@@ -270,6 +271,8 @@ const EscalaUser: React.FC = () => {
   );
 
   const conteudoCarregadoRef = useRef(false);
+  // Sobe a cada recarga da escala: a faixa de publicação se atualiza junto
+  const [versaoEscala, setVersaoEscala] = useState(0);
   useEffect(() => {
     conteudoCarregadoRef.current = false;
   }, [visao, ano, mes, qtdMeses]);
@@ -291,6 +294,7 @@ const EscalaUser: React.FC = () => {
         setAgenda(await escalaService.getVisualizacaoMes(ano, mes, "completo", idsFiltro));
       }
       conteudoCarregadoRef.current = true;
+      setVersaoEscala((v) => v + 1);
     } catch {
       showToast("Erro ao carregar eventos", "error");
     } finally {
@@ -900,6 +904,20 @@ const EscalaUser: React.FC = () => {
               />
             </div>
           </div>
+
+          {podeEditar && (
+            <EscalaPublicacao
+              inicio={periodoAtual()[0]}
+              fim={periodoAtual()[1]}
+              ministerios={ministeriosFiltraveis.map((m) => ({ id: m.id_ministerio, nome: m.nome }))}
+              versao={versaoEscala}
+              onMudou={() => {
+                marcarAlteracao();
+                fetchEventos();
+              }}
+              onAviso={showToast}
+            />
+          )}
 
           {loading ? (
             <div className="esc-carregando" aria-busy="true" aria-label="Carregando a escala">

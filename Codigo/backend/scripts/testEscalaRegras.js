@@ -143,7 +143,7 @@ async function main() {
   // 4) Publicar notifica uma única vez
   await EscalaService.publicarEvento(ev.id_escala_evento, admin.id_usuario, ADMIN);
   const n1 = await notifs(pessoa.id_usuario, ev.id_escala_evento);
-  ok(n1 === 2, `publicação notifica cada função da pessoa (${n1})`);
+  ok(n1 === 1, `publicação notifica a pessoa uma vez por evento, mesmo com 2 funções (${n1})`);
   await EscalaService.publicarEvento(ev.id_escala_evento, admin.id_usuario, ADMIN);
   ok((await notifs(pessoa.id_usuario, ev.id_escala_evento)) === n1, "republicar não reenvia");
 

@@ -395,6 +395,60 @@ async function notificarEventoCancelado(usuario, eventoTitulo, dataFmt) {
   return enviarMensagem(usuario.telefone, mensagem);
 }
 
+/** "dom, 06/12 · 18h30" */
+function dataCurta(evento) {
+  const dia = new Date(evento.data_hora)
+    .toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: FUSO })
+    .replace(/\./g, "")
+    .replace(/,\s*/, ", ")
+    .replace(/^(\S+)\s+/, "$1, ")
+    .replace(/,,/, ",");
+  return `${dia} · ${horaCurta(evento.data_hora)}`;
+}
+
+const MAX_ITENS_POR_BLOCO = 25;
+
+function blocoDeEventos(titulo, itens, comFuncao) {
+  if (!itens?.length) return null;
+  const ordenados = [...itens].sort((x, y) => new Date(x.evento.data_hora) - new Date(y.evento.data_hora));
+  const linhas = [];
+  for (const it of ordenados.slice(0, MAX_ITENS_POR_BLOCO)) {
+    linhas.push(`• *${dataCurta(it.evento)}* — ${it.evento.titulo}`);
+    if (comFuncao) {
+      for (const f of it.funcoes || []) linhas.push(`   ${funcaoFmt(f.area, f.detalhes)}`);
+    }
+  }
+  if (ordenados.length > MAX_ITENS_POR_BLOCO) {
+    linhas.push(`… e mais ${ordenados.length - MAX_ITENS_POR_BLOCO}. Veja tudo no sistema.`);
+  }
+  return [titulo, ...linhas];
+}
+
+/**
+ * UMA mensagem por pessoa com tudo o que mudou na escala dela (publicação ou envio de avisos em espera).
+ * novas/alteradas/removidas = [{ evento, funcoes: [{ area, detalhes }] }]
+ */
+async function notificarResumoEscala(usuario, { cabecalho, novas = [], alteradas = [], removidas = [] }) {
+  if (!usuario?.telefone) return { ok: false, error: "Usuário sem telefone" };
+  if (!novas.length && !alteradas.length && !removidas.length) return { ok: false, error: "Nada a avisar" };
+  const secoes = [
+    blocoDeEventos(novas.length && (alteradas.length || removidas.length) ? "*Você foi escalado(a):*" : null, novas, true),
+    blocoDeEventos(alteradas.length ? "*Sua participação mudou:*" : null, alteradas, true),
+    blocoDeEventos(removidas.length ? "*Você saiu da escala de:*" : null, removidas, false),
+  ];
+  // Quando só há escalas novas, o cabeçalho já diz isso e a lista vem direto
+  const soNovas = novas.length && !alteradas.length && !removidas.length;
+  const lista = soNovas ? [blocoDeEventos(null, novas, true)] : secoes;
+  const mensagem = montar([
+    CABECALHO,
+    [saudacao(usuario), cabecalho || "Sua escala foi atualizada:"],
+    ...lista.map((b) => (b ? b.filter(Boolean) : null)),
+    `Veja todas as suas escalas: ${LINK_ESCALA}`,
+    RODAPE,
+  ]);
+  return enviarMensagem(usuario.telefone, mensagem);
+}
+
 /**
  * Envia lembrete semanal de módulos pendentes (Escola de Discípulos)
  * @param {Object} usuario - { nome, telefone }
@@ -426,6 +480,7 @@ export default {
   notificarEventoAtualizado,
   notificarEventoCancelado,
   notificarModulosPendentes,
+  notificarResumoEscala,
   normalizarTelefone,
   estaConfigurado,
 };
