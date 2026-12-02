@@ -52,7 +52,8 @@ const verificacaoService = {
 
   async enviar(canal: Canal): Promise<{ reenviar_em_seg?: number; ja_verificado?: boolean }> {
     try {
-      return (await api.post(`/verificacao/${canal}/enviar`)).data;
+      // Enviar espera o servidor de e-mail/WhatsApp aceitar: pode levar mais que os 10 s padrão
+      return (await api.post(`/verificacao/${canal}/enviar`, undefined, { timeout: 30000 })).data;
     } catch (e) {
       throw erro(e, "Não foi possível enviar o código.");
     }

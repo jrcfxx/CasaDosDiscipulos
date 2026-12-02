@@ -1,14 +1,20 @@
 /**
- * Envio de e-mails (SMTP da caixa do domínio na Hostinger, ex.: nao-responda@casadosdiscipulos.com.br).
+ * Envio de e-mails da Casa (remetente nao-responda@casadosdiscipulos.com.br).
  *
- * .env (só no servidor; nunca no Git):
+ * Dois jeitos, nesta ordem:
+ *  1. Brevo pela API (HTTPS, porta 443): é o usado em produção, porque a DigitalOcean bloqueia as
+ *     portas de SMTP (25/465/587) do servidor.
+ *       BREVO_API_KEY=xkeysib-...           (Brevo > SMTP & API > Chaves de API)
+ *       EMAIL_REMETENTE="Casa dos Discípulos <nao-responda@casadosdiscipulos.com.br>"
+ *     O domínio precisa estar autenticado na Brevo (registros DNS na Hostinger).
+ *  2. SMTP (ex.: caixa da Hostinger), onde as portas não são bloqueadas:
  *   SMTP_HOST=smtp.hostinger.com
  *   SMTP_PORT=465
  *   SMTP_USUARIO=nao-responda@casadosdiscipulos.com.br
  *   SMTP_SENHA=...                      (senha da caixa de e-mail)
  *   EMAIL_REMETENTE="Casa dos Discípulos <nao-responda@casadosdiscipulos.com.br>"
  *
- * Sem SMTP configurado, o e-mail fica "indisponível" e a verificação por e-mail não é exigida
+ * Sem nenhum dos dois, o e-mail fica "indisponível" e a verificação por e-mail não é exigida
  * (ninguém fica travado). Em desenvolvimento, VERIFICACAO_DEV_CONSOLE=true mostra o código no log.
  */
 import nodemailer from "nodemailer";
@@ -17,14 +23,51 @@ const HOST = process.env.SMTP_HOST || "";
 const PORTA = Number(process.env.SMTP_PORT) || 465;
 const USUARIO = process.env.SMTP_USUARIO || "";
 const SENHA = process.env.SMTP_SENHA || "";
+const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const REMETENTE = process.env.EMAIL_REMETENTE || (USUARIO ? `Casa dos Discípulos <${USUARIO}>` : "");
+
+/** "Nome <email@x>" -> { name, email } */
+export function separarRemetente(texto) {
+  const m = String(texto || "").trim().match(/^"?([^"<]*?)"?\s*<([^>]+)>$/);
+  if (m) return { name: m[1].trim() || "Casa dos Discípulos", email: m[2].trim() };
+  return { name: "Casa dos Discípulos", email: String(texto || "").trim() };
+}
 
 export function modoConsole() {
   return process.env.NODE_ENV !== "production" && String(process.env.VERIFICACAO_DEV_CONSOLE).toLowerCase() === "true";
 }
 
+function usaBrevo() {
+  return Boolean(BREVO_API_KEY && separarRemetente(REMETENTE).email);
+}
+
 function estaConfigurado() {
-  return Boolean(HOST && USUARIO && SENHA);
+  return usaBrevo() || Boolean(HOST && USUARIO && SENHA);
+}
+
+/** Envio pela API transacional da Brevo (https://developers.brevo.com/reference/sendtransacemail) */
+async function enviarPelaBrevo({ para, assunto, texto, html }) {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      sender: separarRemetente(REMETENTE),
+      to: [{ email: para }],
+      subject: assunto,
+      htmlContent: html,
+      textContent: texto,
+      headers: { "Auto-Submitted": "auto-generated", "X-Auto-Response-Suppress": "All" },
+    }),
+    // Desiste antes da tela (que espera até 30 s pelo envio)
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) {
+    const corpo = await res.json().catch(() => ({}));
+    // Só o código do erro vai para o log (sem chave nem dados pessoais)
+    const erro = new Error(`Brevo HTTP ${res.status}${corpo?.code ? ` (${corpo.code})` : ""}`);
+    erro.code = corpo?.code || `HTTP_${res.status}`;
+    throw erro;
+  }
 }
 
 let transporte = null;
@@ -37,9 +80,10 @@ function obterTransporte() {
       auth: { user: USUARIO, pass: SENHA },
       // Exige TLS válido (sem aceitar certificado falso no meio do caminho)
       tls: { minVersion: "TLSv1.2", rejectUnauthorized: true },
-      connectionTimeout: 15000,
-      greetingTimeout: 10000,
-      socketTimeout: 20000,
+      // Desiste antes da tela (que espera até 30 s pelo envio) para a pessoa ver uma mensagem clara
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000,
     });
   }
   return transporte;
@@ -125,6 +169,11 @@ const EmailService = {
       return { ok: false, error: "E-mail não configurado" };
     }
     try {
+      if (usaBrevo()) {
+        await enviarPelaBrevo({ para: destino, assunto, texto, html });
+        console.log("[E-mail] Código enviado (Brevo) para", mascararEmail(destino));
+        return { ok: true };
+      }
       await obterTransporte().sendMail({
         from: REMETENTE,
         to: destino,
