@@ -24,9 +24,7 @@ const UsuarioModel = {
       "ultimo_login",
       "lider_celula",
       "lider_ministerio",
-      "email_verificado_em",
-      "telefone_verificado_em",
-      "whatsapp_dispensado_em"
+      "email_verificado_em"
     );
   },
 
@@ -53,9 +51,7 @@ const UsuarioModel = {
         "lider_celula",
         "lider_ministerio",
         "trocar_senha",
-        "email_verificado_em",
-        "telefone_verificado_em",
-        "whatsapp_dispensado_em"
+        "email_verificado_em"
       )
       .first();
   },

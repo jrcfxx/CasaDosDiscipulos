@@ -32,7 +32,7 @@ Centraliza formação, gestão de células e engajamento da comunidade — com a
 |---|---|
 | **Formação** | Módulos, quizzes e ranking |
 | **Células** | Lições, formulários e relatórios |
-| **Escala** | Ministérios, calendário e WhatsApp |
+| **Escala** | Ministérios, planilha, rascunho/publicação e avisos |
 | **Acesso** | WCAG 2.1 · JWT · papéis admin / líder / membro |
 
 <p align="center">

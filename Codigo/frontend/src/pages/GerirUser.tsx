@@ -148,23 +148,11 @@ export default function GerenciarUsuarios() {
     setToastVariant(variant);
   };
 
-  // Situação do e-mail e do WhatsApp da Casa (para a secretaria saber se os avisos estão saindo)
+  // Situação do envio de e-mail (para a secretaria saber se os códigos de confirmação estão saindo)
   const [canais, setCanais] = useState<CanaisVerificacao | null>(null);
   useEffect(() => {
     verificacaoService.canais().then(setCanais).catch(() => setCanais(null));
   }, []);
-
-  /** Volta a pedir a confirmação do WhatsApp de quem tinha declarado que não usa */
-  const pedirWhatsAppDeNovo = async (u: Usuario) => {
-    if (!u.id_usuario) return;
-    try {
-      await verificacaoService.retirarDispensa(u.id_usuario);
-      showToast(`${u.nome.split(" ")[0]} vai precisar confirmar o WhatsApp no próximo acesso.`, "success");
-      fetchUsuarios();
-    } catch (e) {
-      showToast(e instanceof Error ? e.message : "Não foi possível salvar.", "error");
-    }
-  };
 
   async function fetchUsuarios() {
     try {
@@ -859,18 +847,6 @@ export default function GerenciarUsuarios() {
                       <span className="gr-canal__ponto" aria-hidden />
                       E-mail {canais.email ? "funcionando" : "não configurado"}
                     </span>
-                    <span
-                      className={`gr-canal${canais.whatsapp ? " gr-canal--ok" : canais.whatsapp_detalhe.configurado ? " gr-canal--alerta" : ""}`}
-                    >
-                      <span className="gr-canal__ponto" aria-hidden />
-                      {canais.whatsapp && !canais.whatsapp_detalhe.configurado
-                        ? "WhatsApp em modo de teste (códigos no log do servidor)"
-                        : canais.whatsapp
-                        ? "WhatsApp da Casa conectado"
-                        : canais.whatsapp_detalhe.configurado
-                          ? "WhatsApp da Casa desconectado: avisos e confirmação pelo WhatsApp pausados"
-                          : "WhatsApp não configurado"}
-                    </span>
                   </div>
                 )}
                 <p className="gr-contagem" role="status" aria-live="polite">
@@ -915,25 +891,6 @@ export default function GerenciarUsuarios() {
                                   {u.email_verificado_em ? <Icone nome="check" tamanho={11} /> : null}
                                   E-mail {u.email_verificado_em ? "confirmado" : "a confirmar"}
                                 </span>
-                                {u.telefone_verificado_em ? (
-                                  <span className="gr-contato gr-contato--ok">
-                                    <Icone nome="check" tamanho={11} /> WhatsApp confirmado
-                                  </span>
-                                ) : u.whatsapp_dispensado_em ? (
-                                  <span className="gr-contato gr-contato--aviso">
-                                    Não usa WhatsApp
-                                    <button
-                                      type="button"
-                                      className="gr-contato__acao"
-                                      onClick={() => pedirWhatsAppDeNovo(u)}
-                                      title="A pessoa vai precisar confirmar um número de WhatsApp no próximo acesso"
-                                    >
-                                      Pedir de novo
-                                    </button>
-                                  </span>
-                                ) : (
-                                  <span className="gr-contato">{u.telefone ? "WhatsApp a confirmar" : "Sem WhatsApp cadastrado"}</span>
-                                )}
                               </span>
                             )}
                           </div>

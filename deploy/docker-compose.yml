@@ -50,13 +50,6 @@ services:
       # Protege o segredo do 2FA guardado no banco (openssl rand -base64 48). Não troque depois de definir.
       CHAVE_CRIPTOGRAFIA: ${CHAVE_CRIPTOGRAFIA:-}
       CORS_ORIGIN: ${CORS_ORIGIN:-}
-      EVOLUTION_API_URL: http://evolution:8080
-      EVOLUTION_INSTANCE_NAME: ${EVOLUTION_INSTANCE_NAME:-casadosdiscipulos}
-      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
-      # Liga envios pelo WhatsApp (e a verificação do número) depois de conectar a instância da Evolution
-      WHATSAPP_ENABLED: ${WHATSAPP_ENABLED:-false}
-      # Lembrete de módulos pendentes pelo WhatsApp (desligado: mensagens em massa arriscam o número)
-      WHATSAPP_LEMBRETE_MODULOS: ${WHATSAPP_LEMBRETE_MODULOS:-false}
       # E-mail (códigos de verificação). Em produção vai pela API da Brevo (HTTPS), porque a
       # DigitalOcean bloqueia as portas de SMTP. Sem BREVO_API_KEY nem SMTP_SENHA, não é exigido.
       BREVO_API_KEY: ${BREVO_API_KEY:-}
@@ -106,59 +99,9 @@ services:
     networks:
       - app-net
 
-  # ============ EVOLUTION API - WhatsApp ============
-  # Porta só em localhost: use SSH tunnel para o QR Code
-  #   ssh -L 8080:127.0.0.1:8080 usuario@SEU_IP
-  # Depois acesse http://localhost:8080 no seu computador.
-  # Após conectar o WhatsApp, pode remover a publicação da porta.
-  evolution:
-    # Fixe a versão em EVOLUTION_IMAGE no .env (uma atualização automática pode quebrar o WhatsApp)
-    image: ${EVOLUTION_IMAGE:-evoapicloud/evolution-api:latest}
-    container_name: casadiscipulos_evolution
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
-    environment:
-      SERVER_URL: ${EVOLUTION_SERVER_URL:-http://127.0.0.1:8080}
-      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
-      # Evolution v2 exige provider (mysql|postgresql); reutiliza o MySQL do stack
-      DATABASE_ENABLED: "true"
-      DATABASE_PROVIDER: mysql
-      DATABASE_CONNECTION_URI: mysql://${DB_USER}:${DB_PASSWORD}@mysql:3306/evolution
-      DATABASE_CONNECTION_CLIENT_NAME: evolution
-      # Guarda só a sessão da instância. O sistema só ENVIA mensagens: não precisa guardar mensagens
-      # recebidas, conversas nem contatos das pessoas (LGPD: menos dado pessoal parado no servidor)
-      DATABASE_SAVE_DATA_INSTANCE: "true"
-      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
-      DATABASE_SAVE_MESSAGE_UPDATE: "false"
-      DATABASE_SAVE_DATA_CONTACTS: "false"
-      DATABASE_SAVE_DATA_CHATS: "false"
-      DATABASE_SAVE_DATA_LABELS: "false"
-      DATABASE_SAVE_DATA_HISTORIC: "false"
-      # Nome que aparece em "Aparelhos conectados" no celular da Casa
-      CONFIG_SESSION_PHONE_CLIENT: "Casa dos Discipulos"
-      CONFIG_SESSION_PHONE_NAME: Chrome
-      # Versão do WhatsApp Web que a Evolution "imita". Se estiver velha, o celular recusa o QR com
-      # "Não foi possível conectar". Para atualizar: ponha EVOLUTION_PHONE_VERSION no .env
-      # (versões atuais: https://raw.githubusercontent.com/wppconnect-team/wa-version/main/versions.json,
-      # sem o "-alpha") e rode: docker compose up -d evolution
-      CONFIG_SESSION_PHONE_VERSION: ${EVOLUTION_PHONE_VERSION:-2.3000.1056908692}
-      CACHE_LOCAL_ENABLED: "true"
-      CACHE_REDIS_ENABLED: "false"
-      CORS_ORIGIN: "*"
-      LOG_LEVEL: INFO
-    depends_on:
-      mysql:
-        condition: service_healthy
-    volumes:
-      - evolution_instances:/evolution/instances
-    networks:
-      - app-net
-
 volumes:
   mysql_data:
   backend_uploads:
-  evolution_instances:
 
 networks:
   app-net:

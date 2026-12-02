@@ -437,10 +437,6 @@ const UsuarioService = {
         }
         dadosAtualizacao.telefone = telNorm;
       }
-      if ((dadosAtualizacao.telefone || null) !== (normalizarTelefone(usuarioAntigo.telefone) || null)) {
-        dadosAtualizacao.telefone_verificado_em = null;
-        if (dadosAtualizacao.telefone) dadosAtualizacao.whatsapp_dispensado_em = null;
-      }
     }
 
     // Permissões de líder (lider_celula = Secretaria, lider_ministerio = Escala)

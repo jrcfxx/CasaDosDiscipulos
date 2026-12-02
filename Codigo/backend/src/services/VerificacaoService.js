@@ -1,25 +1,23 @@
 /**
- * Verificação de e-mail e WhatsApp por código de 6 dígitos.
+ * Verificação de e-mail por código de 6 dígitos.
  *
  * Segurança:
  *  - código gerado com aleatoriedade criptográfica (crypto.randomInt);
  *  - no banco fica só o HMAC-SHA256 do código, amarrado à pessoa, ao canal e ao destino
  *    (um código enviado para um e-mail não confirma outro);
  *  - vale 10 minutos, aceita no máximo 5 tentativas e um código novo invalida o anterior;
- *  - reenvio só depois de 60 s e no máximo 5 envios por hora por canal (além do limite por IP);
+ *  - reenvio só depois de 60 s e no máximo 5 envios por hora (além do limite por IP);
  *  - comparação em tempo constante; mensagens de erro não revelam o código nem detalhes internos;
- *  - mudar o e-mail ou o telefone zera a verificação daquele contato (ver UsuarioService.update);
+ *  - mudar o e-mail zera a verificação (ver UsuarioService.update);
  *  - tudo fica no registro de segurança (sem o código).
  *
- * Só é exigido o canal que está funcionando: sem SMTP ou sem WhatsApp conectado, ninguém fica preso.
+ * Só é exigido se o envio de e-mail está funcionando: sem Brevo/SMTP configurado, ninguém fica preso.
  */
 import crypto from "node:crypto";
 import knex from "../database/index.js";
 import EmailService, { modoConsole } from "./EmailService.js";
-import WhatsAppService from "./WhatsAppService.js";
 import RegistroSegurancaService, { EVENTOS, ipDaRequisicao } from "./RegistroSegurancaService.js";
 import { ValidationError, TooManyRequestsError, ConflictError, UnauthorizedError } from "../utils/AppError.js";
-import { normalizarTelefone } from "../utils/formatUtils.js";
 import bcrypt from "bcrypt";
 
 export const VALIDADE_MIN = 10;
@@ -27,28 +25,16 @@ const MAX_TENTATIVAS = 5;
 const INTERVALO_REENVIO_SEG = 60;
 const MAX_ENVIOS_POR_HORA = 5;
 
-export const CANAIS = ["email", "whatsapp"];
-
-/** WhatsApp pode ser exigido? (celular da Casa conectado agora, ou modo console em desenvolvimento) */
-function whatsappDisponivel() {
-  return WhatsAppService.estaConectado() || modoConsole();
-}
+export const CANAIS = ["email"];
 
 export function canaisDisponiveis() {
-  return { email: EmailService.disponivel(), whatsapp: whatsappDisponivel() };
+  return { email: EmailService.disponivel() };
 }
 
-/**
- * O que falta a pessoa confirmar (só canais funcionando).
- * O WhatsApp não é exigido de quem declarou que não usa.
- */
+/** O que falta a pessoa confirmar (só se o envio de e-mail está funcionando) */
 export function contatosPendentes(usuario) {
   if (!usuario) return [];
-  const disp = canaisDisponiveis();
-  const falta = [];
-  if (disp.email && !usuario.email_verificado_em) falta.push("email");
-  if (disp.whatsapp && !usuario.telefone_verificado_em && !usuario.whatsapp_dispensado_em) falta.push("whatsapp");
-  return falta;
+  return canaisDisponiveis().email && !usuario.email_verificado_em ? ["email"] : [];
 }
 
 function chaveHmac() {
@@ -74,30 +60,18 @@ function iguais(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
-/** "(31) 99999-0000" a partir de 5531999990000 */
-export function formatarTelefone(e164) {
-  const d = String(e164 || "").replace(/\D/g, "").replace(/^55/, "");
-  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return d;
-}
-
 async function carregarUsuario(id_usuario) {
   const u = await knex("usuario")
     .where({ id_usuario })
-    .select(
-      "id_usuario", "nome", "email", "telefone", "senha",
-      "email_verificado_em", "telefone_verificado_em", "whatsapp_dispensado_em"
-    )
+    .select("id_usuario", "nome", "email", "senha", "email_verificado_em")
     .first();
   if (!u) throw new UnauthorizedError("Faça login para continuar.");
   return u;
 }
 
-/** Destino atual do canal (o código vale só para ele) */
-function destinoDe(usuario, canal) {
-  if (canal === "email") return String(usuario.email || "").trim().toLowerCase();
-  return normalizarTelefone(usuario.telefone) || "";
+/** Destino atual (o código vale só para ele) */
+function destinoDe(usuario) {
+  return String(usuario.email || "").trim().toLowerCase();
 }
 
 /** Segundos até poder pedir outro código (0 = já pode) e envios na última hora */
@@ -131,10 +105,9 @@ const VerificacaoService = {
   async status(id_usuario) {
     const u = await carregarUsuario(id_usuario);
     const disp = canaisDisponiveis();
-    const [envEmail, envWhats] = await Promise.all([situacaoDeEnvio(id_usuario, "email"), situacaoDeEnvio(id_usuario, "whatsapp")]);
-    const [ativoEmail, ativoWhats] = await Promise.all([
-      codigoAtivo(id_usuario, "email", destinoDe(u, "email")),
-      destinoDe(u, "whatsapp") ? codigoAtivo(id_usuario, "whatsapp", destinoDe(u, "whatsapp")) : null,
+    const [envEmail, ativoEmail] = await Promise.all([
+      situacaoDeEnvio(id_usuario, "email"),
+      codigoAtivo(id_usuario, "email", destinoDe(u)),
     ]);
     return {
       pendentes: contatosPendentes(u),
@@ -147,29 +120,17 @@ const VerificacaoService = {
         codigo_enviado: Boolean(ativoEmail),
         reenviar_em_seg: envEmail.espera,
       },
-      whatsapp: {
-        disponivel: disp.whatsapp,
-        telefone: u.telefone ? formatarTelefone(u.telefone) : null,
-        verificado: Boolean(u.telefone_verificado_em),
-        verificado_em: u.telefone_verificado_em,
-        dispensado: Boolean(u.whatsapp_dispensado_em),
-        codigo_enviado: Boolean(ativoWhats),
-        reenviar_em_seg: envWhats.espera,
-      },
     };
   },
 
   /** Gera e envia um código novo (invalida os anteriores do mesmo canal) */
   async enviar(id_usuario, canal, req) {
     if (!CANAIS.includes(canal)) throw new ValidationError("Canal inválido");
-    if (!canaisDisponiveis()[canal]) {
-      throw new ValidationError(canal === "email" ? "O envio de e-mails está fora do ar no momento." : "O WhatsApp da Casa está fora do ar no momento.");
-    }
+    if (!canaisDisponiveis()[canal]) throw new ValidationError("O envio de e-mails está fora do ar no momento.");
     const u = await carregarUsuario(id_usuario);
-    const destino = destinoDe(u, canal);
-    if (!destino) throw new ValidationError("Cadastre um número de WhatsApp com DDD para receber o código.");
-    if (canal === "email" && u.email_verificado_em) return { ja_verificado: true };
-    if (canal === "whatsapp" && u.telefone_verificado_em) return { ja_verificado: true };
+    const destino = destinoDe(u);
+    if (!destino) throw new ValidationError("Cadastre um e-mail para receber o código.");
+    if (u.email_verificado_em) return { ja_verificado: true };
 
     const { espera } = await situacaoDeEnvio(id_usuario, canal);
     if (espera > 0) {
@@ -201,10 +162,7 @@ const VerificacaoService = {
       });
     });
 
-    const r =
-      canal === "email"
-        ? await EmailService.enviarCodigo(destino, { nome: u.nome, codigo, minutos: VALIDADE_MIN })
-        : await enviarWhatsApp(destino, u.nome, codigo);
+    const r = await EmailService.enviarCodigo(destino, { nome: u.nome, codigo, minutos: VALIDADE_MIN });
 
     await RegistroSegurancaService.registrar(req, {
       evento: EVENTOS.VERIFICACAO_CODIGO_ENVIADO,
@@ -216,18 +174,7 @@ const VerificacaoService = {
     if (!r.ok) {
       // Não conta como envio: libera pedir de novo
       await knex("verificacao_contato").where({ id: idNovo }).del();
-      if (r.semWhatsApp) {
-        const erro = new ValidationError(
-          "Esse número não tem WhatsApp. Confira o número em \"Corrigir\" ou, se você não usa WhatsApp, toque em \"Não uso WhatsApp\"."
-        );
-        erro.codigo = "SEM_WHATSAPP";
-        throw erro;
-      }
-      throw new ValidationError(
-        canal === "email"
-          ? "Não conseguimos enviar o e-mail agora. Confira o endereço ou tente de novo em instantes."
-          : "Não conseguimos enviar a mensagem no WhatsApp agora. Confira o número ou tente de novo em instantes."
-      );
+      throw new ValidationError("Não conseguimos enviar o e-mail agora. Confira o endereço ou tente de novo em instantes.");
     }
     return { enviado: true, reenviar_em_seg: INTERVALO_REENVIO_SEG, validade_min: VALIDADE_MIN };
   },
@@ -239,7 +186,7 @@ const VerificacaoService = {
     if (codigo.length !== 6) throw new ValidationError("O código tem 6 números.");
 
     const u = await carregarUsuario(id_usuario);
-    const destino = destinoDe(u, canal);
+    const destino = destinoDe(u);
     const ativo = destino ? await codigoAtivo(id_usuario, canal, destino) : null;
     if (!ativo) {
       const erro = new ValidationError("Este código expirou ou não vale mais. Peça um código novo.");
@@ -267,12 +214,10 @@ const VerificacaoService = {
       throw erro;
     }
 
-    const coluna = canal === "email" ? "email_verificado_em" : "telefone_verificado_em";
     await knex.transaction(async (trx) => {
       const marcados = await trx("verificacao_contato").where({ id: ativo.id }).whereNull("usado_em").update({ usado_em: trx.fn.now() });
       if (!marcados) throw new ValidationError("Este código já foi usado. Peça um código novo.");
-      const extras = canal === "whatsapp" ? { whatsapp_dispensado_em: null } : {};
-      await trx("usuario").where({ id_usuario }).update({ [coluna]: trx.fn.now(), ...extras });
+      await trx("usuario").where({ id_usuario }).update({ email_verificado_em: trx.fn.now() });
     });
     await RegistroSegurancaService.registrar(req, {
       evento: EVENTOS.CONTATO_VERIFICADO,
@@ -300,59 +245,6 @@ const VerificacaoService = {
     return this.status(id_usuario);
   },
 
-  /** Corrigir/cadastrar o próprio WhatsApp na tela de verificação */
-  async trocarTelefone(id_usuario, telefoneNovo, req) {
-    const telefone = normalizarTelefone(telefoneNovo);
-    if (!telefone) throw new ValidationError("Digite o número com DDD, só números (ex.: 31999990000).");
-    const u = await carregarUsuario(id_usuario);
-    if (telefone !== normalizarTelefone(u.telefone)) {
-      await knex("usuario").where({ id_usuario }).update({ telefone, telefone_verificado_em: null, whatsapp_dispensado_em: null });
-      await knex("verificacao_contato").where({ id_usuario, canal: "whatsapp" }).whereNull("usado_em").update({ invalidado_em: knex.fn.now() });
-      await RegistroSegurancaService.registrar(req, { evento: EVENTOS.TELEFONE_ALTERADO, id_usuario, id_ator: id_usuario, detalhes: { na_verificacao: true } });
-    }
-    return this.status(id_usuario);
-  },
-
-  /** "Não uso WhatsApp": libera só com o e-mail; a secretaria vê e pode desfazer */
-  async dispensarWhatsApp(id_usuario, req) {
-    await knex("usuario").where({ id_usuario }).update({ whatsapp_dispensado_em: knex.fn.now() });
-    await knex("verificacao_contato").where({ id_usuario, canal: "whatsapp" }).whereNull("usado_em").update({ invalidado_em: knex.fn.now() });
-    await RegistroSegurancaService.registrar(req, { evento: EVENTOS.WHATSAPP_DISPENSADO, id_usuario, id_ator: id_usuario });
-    return this.status(id_usuario);
-  },
-
-  /** Secretaria: volta a pedir a verificação do WhatsApp de quem tinha dispensado */
-  async retirarDispensa(id_usuario, req) {
-    await knex("usuario").where({ id_usuario }).update({ whatsapp_dispensado_em: null });
-    await RegistroSegurancaService.registrar(req, {
-      evento: EVENTOS.WHATSAPP_DISPENSA_RETIRADA,
-      id_usuario,
-      id_ator: req?.usuario?.id_usuario ?? null,
-    });
-  },
 };
-
-async function enviarWhatsApp(destino, nome, codigo) {
-  const primeiro = String(nome || "").trim().split(/\s+/)[0] || "discípulo";
-  const texto = [
-    `*Casa dos Discípulos*`,
-    "",
-    `Olá, ${primeiro}! Seu código para confirmar este WhatsApp é:`,
-    "",
-    `*${codigo}*`,
-    "",
-    `Ele vale por ${VALIDADE_MIN} minutos. Não compartilhe com ninguém: a Casa nunca pede este código.`,
-    "Se não foi você, ignore esta mensagem.",
-  ].join("\n");
-  if (!WhatsAppService.estaConectado()) {
-    if (modoConsole()) {
-      console.log(`[WhatsApp · desenvolvimento] Código para ${String(destino).slice(0, 4)}*****: ${codigo}`);
-      return { ok: true };
-    }
-    return { ok: false, error: "WhatsApp não configurado" };
-  }
-  // Fura a fila dos avisos: a pessoa está esperando o código na tela
-  return WhatsAppService.enviarMensagem(destino, texto, { prioridade: true });
-}
 
 export default VerificacaoService;

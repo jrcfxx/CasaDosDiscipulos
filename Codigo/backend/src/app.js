@@ -30,8 +30,6 @@ import falaAiRoutes from "./routes/falaAiRoutes.js";
 import segurancaRoutes from "./routes/segurancaRoutes.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import { verificarAmbiente } from "./config/ambiente.js";
-import { iniciarJobModulosWhatsApp } from "./jobs/whatsappModulosJob.js";
-import WhatsAppService from "./services/WhatsAppService.js";
 import { iniciarJobConcluirEscalas } from "./jobs/escalaConcluirJob.js";
 import { iniciarJobLimpezaSeguranca } from "./jobs/segurancaLimpezaJob.js";
 
@@ -121,7 +119,7 @@ app.use("/api/auth", AuthRoutes);
 // Rotas de usuários
 app.use("/api/usuarios", usuarioRoutes);
 
-// Verificação de e-mail e WhatsApp da própria conta
+// Verificação de e-mail da própria conta
 app.use("/api/verificacao", verificacaoRoutes);
 
 // Rotas de Módulos (Escola de Discípulos)
@@ -184,8 +182,6 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
-  WhatsAppService.iniciarMonitor(); // confere a cada minuto se o celular da Casa está conectado
-  iniciarJobModulosWhatsApp();
   iniciarJobConcluirEscalas();
   iniciarJobLimpezaSeguranca();
 });

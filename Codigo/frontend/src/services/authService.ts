@@ -34,7 +34,7 @@ export interface Usuario {
   trocar_senha?: boolean;
   /** verificação em duas etapas (app autenticador) ligada */
   totp_ativo?: boolean;
-  /** falta confirmar e-mail e/ou WhatsApp por código */
+  /** falta confirmar o e-mail por código */
   verificar_contatos?: boolean;
 }
 

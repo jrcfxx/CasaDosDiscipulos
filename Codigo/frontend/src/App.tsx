@@ -112,7 +112,7 @@ export default function App() {
       {/* Primeiro acesso / senha redefinida: criar a própria senha */}
       <Route path="/criar-senha" element={<CriarSenha />} />
 
-      {/* Confirmar e-mail e WhatsApp por código (contas novas e antigas) */}
+      {/* Confirmar o e-mail por código (contas novas e antigas) */}
       <Route path="/verificar-contatos" element={<VerificarContatos />} />
 
       {/* ==================== ROTAS PROTEGIDAS - ADMIN ==================== */}

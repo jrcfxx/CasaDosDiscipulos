@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Icone from "../ui/Icone";
+import { useDentroDaTela } from "./useDentroDaTela";
 
 export interface ItemMenu {
   rotulo: string;
@@ -19,7 +20,9 @@ const MenuAcoes: React.FC<{ rotulo?: string; itens: ItemMenu[]; alinhar?: "esque
 }) => {
   const [aberto, setAberto] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
+  const lista = useRef<HTMLDivElement>(null);
   const id = useId();
+  useDentroDaTela(lista, aberto);
 
   useEffect(() => {
     if (!aberto) return;
@@ -61,6 +64,7 @@ const MenuAcoes: React.FC<{ rotulo?: string; itens: ItemMenu[]; alinhar?: "esque
       </button>
       {aberto && (
         <div
+          ref={lista}
           id={id}
           role="menu"
           tabIndex={-1}

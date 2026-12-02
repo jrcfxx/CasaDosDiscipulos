@@ -49,7 +49,6 @@ JWT_SECRET=...   # openssl rand -hex 32
 ```
 
 - HTTPS obrigatório  
-- Evolution apenas em `127.0.0.1:8080`  
 - Firewall: 22 · 80 · 443  
 - Backups de MySQL e uploads  
 

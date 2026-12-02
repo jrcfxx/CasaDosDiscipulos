@@ -5,14 +5,12 @@
  */
 import knex from "../src/database/index.js";
 import EscalaService from "../src/services/EscalaService.js";
-import WhatsAppService from "../src/services/WhatsAppService.js";
 import { USER_TYPES } from "../src/utils/constants.js";
 
 if (process.env.NODE_ENV === "production") {
   console.error("Não rode este teste em produção.");
   process.exit(1);
 }
-WhatsAppService.estaConfigurado = () => false; // nunca envia de verdade
 
 const ADMIN = USER_TYPES.ADMIN;
 const MEMBER = USER_TYPES.MEMBER;

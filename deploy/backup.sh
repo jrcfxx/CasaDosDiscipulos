@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Backup — Casa dos Discípulos
-# Salva o banco (todas as bases: app + evolution) e os arquivos enviados (uploads).
+# Salva o banco (todas as bases) e os arquivos enviados (uploads).
 #
 # Uso manual:   bash backup.sh
 # Agendamento:  bash backup.sh --instalar-cron   (todo dia às 03:00, horário do servidor)

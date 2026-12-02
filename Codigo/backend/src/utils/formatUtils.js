@@ -3,7 +3,7 @@
  */
 
 /**
- * Normaliza telefone para armazenamento (apenas dígitos, válido para WhatsApp)
+ * Normaliza telefone para armazenamento (apenas dígitos, só números, com DDD)
  * Aceita: (11) 99999-9999, 11 999999999, 31993200734, etc.
  * @param {string} telefone
  * @returns {string|null} Apenas dígitos (10-11 para BR) ou null se inválido/vazio

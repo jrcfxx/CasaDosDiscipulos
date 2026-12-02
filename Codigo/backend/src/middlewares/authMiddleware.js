@@ -15,7 +15,7 @@ const LIBERADAS_SEM_SENHA_PROPRIA = new Set([
   "GET /api/usuarios/perfil",
 ]);
 
-/** Rotas liberadas enquanto a pessoa ainda precisa confirmar e-mail/WhatsApp */
+/** Rotas liberadas enquanto a pessoa ainda precisa confirmar o e-mail */
 const LIBERADAS_SEM_VERIFICACAO = new Set(["POST /api/auth/logout", "GET /api/usuarios/perfil", "POST /api/auth/senha"]);
 const PREFIXO_VERIFICACAO = "/api/verificacao";
 
@@ -117,10 +117,10 @@ const verificarToken = async (req, res, next) => {
         return next(erro);
       }
     } else if (contatosPendentes(usuario).length) {
-      // Depois da senha: confirmar e-mail e WhatsApp antes de usar o resto do sistema
+      // Depois da senha: confirmar o e-mail antes de usar o resto do sistema
       const caminho = `${req.baseUrl}${req.path}`;
       if (!caminho.startsWith(PREFIXO_VERIFICACAO) && !LIBERADAS_SEM_VERIFICACAO.has(rota)) {
-        const erro = new ForbiddenError("Confirme seu e-mail e seu WhatsApp para continuar.");
+        const erro = new ForbiddenError("Confirme seu e-mail para continuar.");
         erro.codigo = "VERIFICAR_CONTATOS";
         return next(erro);
       }

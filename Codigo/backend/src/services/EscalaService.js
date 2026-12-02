@@ -2,7 +2,6 @@ import EscalaRepository from "../repository/EscalaRepository.js";
 import MinisterioModel from "../models/MinisterioModel.js";
 import NotificacaoModel from "../models/NotificacaoModel.js";
 import UsuarioModel from "../models/UsuarioModel.js";
-import WhatsAppService from "./WhatsAppService.js";
 import ValidadorEscala from "./ValidadorEscala.js";
 import knex from "../database/index.js";
 import {
@@ -58,25 +57,6 @@ function exigirDataIso(data) {
   if (!d || d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) {
     throw new ValidationError("Data inválida (use AAAA-MM-DD)");
   }
-}
-
-/** Atribuições agrupadas por pessoa (Map id_usuario -> atribuições), na ordem em que aparecem */
-export function agruparPorPessoa(atribuicoes) {
-  const mapa = new Map();
-  for (const a of atribuicoes || []) {
-    if (!mapa.has(a.id_usuario)) mapa.set(a.id_usuario, []);
-    mapa.get(a.id_usuario).push(a);
-  }
-  return mapa;
-}
-
-/** Uma função: área e detalhes dela. Várias: "Louvor, Mídia e Recepção" (detalhes ficam no sistema) */
-export function resumoDasFuncoes(attrs) {
-  const nomes = [...new Set(attrs.map((a) => a.area_nome).filter(Boolean))];
-  const funcoes = attrs.map((a) => ({ area: a.area_nome, detalhes: a.detalhes ?? null }));
-  if (attrs.length === 1) return { area: attrs[0].area_nome, detalhes: attrs[0].detalhes ?? null, funcoes };
-  const area = nomes.length > 1 ? `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}` : nomes[0] || "";
-  return { area, detalhes: null, funcoes };
 }
 
 class EscalaService {
@@ -1984,24 +1964,6 @@ class EscalaService {
     );
   }
 
-  /**
-   * Nome e telefone de quem pode receber WhatsApp (uma consulta para todos).
-   * Só números confirmados por código: informação da escala nunca vai para número errado.
-   */
-  async _contatosWhatsApp(idsUsuarios) {
-    const mapa = new Map();
-    if (!WhatsAppService.estaConectado() || !idsUsuarios?.length) return mapa;
-    const rows = await knex("usuario")
-      .whereIn("id_usuario", idsUsuarios)
-      .where("ativo", true)
-      .whereNotNull("telefone")
-      .where("telefone", "!=", "")
-      .whereNotNull("telefone_verificado_em")
-      .select("id_usuario", "nome", "telefone");
-    for (const r of rows) mapa.set(r.id_usuario, { nome: r.nome, telefone: r.telefone });
-    return mapa;
-  }
-
   // ====================================================================================
   // Publicação por ministério e avisos em espera
   //
@@ -2055,7 +2017,7 @@ class EscalaService {
   async _resolverAvisosPendentes() {
     const pend = await knex("escala_aviso_pendente as p")
       .join("usuario as u", "u.id_usuario", "p.id_usuario")
-      .select("p.id", "p.id_usuario", "p.id_escala_evento", "p.existia_antes", "u.nome", "u.telefone", "u.telefone_verificado_em", "u.ativo")
+      .select("p.id", "p.id_usuario", "p.id_escala_evento", "p.existia_antes", "u.nome", "u.ativo")
       .orderBy("p.criado_em", "asc");
     const eventos = new Map();
     const atribs = new Map();
@@ -2090,7 +2052,6 @@ class EscalaService {
       const pe = pessoas.get(i.id_usuario) || {
         id_usuario: i.id_usuario,
         nome: i.nome,
-        recebeWhatsApp: !!(i.telefone && i.telefone_verificado_em),
         itens: [],
       };
       pe.itens.push({
@@ -2106,19 +2067,17 @@ class EscalaService {
     return {
       totalPessoas: lista.length,
       totalMudancas: itens.length,
-      semWhatsApp: lista.filter((p) => !p.recebeWhatsApp).length,
-      whatsAppConectado: WhatsAppService.estaConectado(),
       pessoas: lista,
     };
   }
 
-  /** Envia os avisos em espera: sino para todos e UMA mensagem de WhatsApp por pessoa com tudo o que mudou */
+  /** Envia os avisos em espera: cada pessoa recebe no sino o que mudou para ela */
   async enviarAvisosPendentes() {
     const resolvidos = await this._resolverAvisosPendentes();
     const porPessoa = new Map();
     for (const i of resolvidos) {
       if (i.tipo === "nenhum") continue;
-      const pe = porPessoa.get(i.id_usuario) || { contato: i, nova: [], alterada: [], removida: [] };
+      const pe = porPessoa.get(i.id_usuario) || { nova: [], alterada: [], removida: [] };
       pe[i.tipo].push({ evento: i.evento, funcoes: i.funcoes });
       porPessoa.set(i.id_usuario, pe);
     }
@@ -2141,21 +2100,8 @@ class EscalaService {
     }
     if (sino.length) await NotificacaoModel.createMany(sino);
 
-    let whatsapp = 0;
-    if (WhatsAppService.estaConectado()) {
-      for (const pe of porPessoa.values()) {
-        const c = pe.contato;
-        if (!c.telefone || !c.telefone_verificado_em) continue;
-        whatsapp += 1;
-        WhatsAppService.notificarResumoEscala(
-          { nome: c.nome, telefone: c.telefone },
-          { cabecalho: "Sua escala mudou:", novas: pe.nova, alteradas: pe.alterada, removidas: pe.removida }
-        ).catch((err) => console.error("[WhatsApp] Erro ao enviar aviso da escala:", err?.message || err));
-      }
-    }
-
     if (resolvidos.length) await knex("escala_aviso_pendente").whereIn("id", resolvidos.map((r) => r.id)).del();
-    return { pessoas: porPessoa.size, mudancas: sino.length, whatsapp };
+    return { pessoas: porPessoa.size, mudancas: sino.length };
   }
 
   /** Quem pode publicar o quê: admin publica tudo; líder, só os ministérios que lidera */
@@ -2202,7 +2148,7 @@ class EscalaService {
       ? await knex("escala_atribuicao as at")
           .join("usuario as u", "u.id_usuario", "at.id_usuario")
           .whereIn("at.id_escala_area", idsAreas)
-          .select("at.id_escala_area", "at.id_usuario", "u.nome", "u.telefone", "u.telefone_verificado_em")
+          .select("at.id_escala_area", "at.id_usuario", "u.nome")
       : [];
     const porArea = new Map();
     for (const a of atribs) porArea.set(a.id_escala_area, (porArea.get(a.id_escala_area) || 0) + 1);
@@ -2236,8 +2182,6 @@ class EscalaService {
       totalEventos: lista.length,
       totalAreas: areas.length,
       totalPessoas: pessoas.size,
-      semWhatsApp: [...pessoas.values()].filter((p) => !(p.telefone && p.telefone_verificado_em)).length,
-      whatsAppConectado: WhatsAppService.estaConectado(),
       eventosSemNinguem: lista.filter((e) => e.totalPessoas === 0).length,
       areasVazias: lista.reduce((n, e) => n + e.areasVazias.length, 0),
       eventos: lista,
@@ -2276,9 +2220,9 @@ class EscalaService {
       }
     });
 
-    // Quem está nas áreas recém-publicadas: sino por evento e UMA mensagem de WhatsApp com todas as datas
+    // Quem está nas áreas recém-publicadas: um aviso no sino por evento
     const novas = new Set(idsAreas);
-    const porPessoa = new Map();
+    const pessoasAvisadas = new Set();
     const sino = [];
     for (const idEv of idsEventos) {
       const evento = await EscalaRepository.buscarEventoPorId(idEv);
@@ -2297,10 +2241,8 @@ class EscalaService {
           mensagem: `${area} • ${dataFmt}`,
           area_nome: area,
         });
-        const item = porPessoa.get(idUsuario) || [];
-        item.push({ evento, funcoes: minhas.map((a) => ({ area: a.area_nome, detalhes: a.detalhes ?? null })) });
-        porPessoa.set(idUsuario, item);
-        // O que estava em espera para este evento é coberto por esta mensagem
+        pessoasAvisadas.add(idUsuario);
+        // O que estava em espera para este evento é coberto por este aviso
         await knex("escala_aviso_pendente").where({ id_usuario: idUsuario, id_escala_evento: idEv }).del();
       }
       // Primeira publicação do evento: o sino avisa os ministérios envolvidos que o evento existe
@@ -2312,19 +2254,10 @@ class EscalaService {
     }
     if (sino.length) await NotificacaoModel.createMany(sino);
 
-    const contatos = await this._contatosWhatsApp([...porPessoa.keys()]);
-    for (const [idUsuario, itens] of porPessoa) {
-      const c = contatos.get(idUsuario);
-      if (!c) continue;
-      WhatsAppService.notificarResumoEscala(c, { cabecalho: "A escala foi publicada! Você foi escalado(a) em:", novas: itens }).catch((err) =>
-        console.error("[WhatsApp] Erro ao notificar publicação:", err?.message || err)
-      );
-    }
-    return { eventos: idsEventos.length, areas: idsAreas.length, pessoas: porPessoa.size };
+    return { eventos: idsEventos.length, areas: idsAreas.length, pessoas: pessoasAvisadas.size };
   }
 
   async _notificarEventoCanceladoParaEscalados(atribuicoes, evento) {
-    const dataFmt = formatarDataHoraPtBr(evento?.data_hora);
     await NotificacaoModel.createMany(
       atribuicoes.map((attr) => ({
         id_usuario: attr.id_usuario,
@@ -2335,13 +2268,6 @@ class EscalaService {
         area_nome: attr.area_nome,
       }))
     );
-    // Uma mensagem por pessoa, mesmo que ela estivesse em mais de uma função
-    const contatos = await this._contatosWhatsApp([...new Set(atribuicoes.map((a) => a.id_usuario))]);
-    for (const c of contatos.values()) {
-      WhatsAppService.notificarEventoCancelado(c, evento?.titulo || "Evento", dataFmt).catch((err) =>
-        console.error("[WhatsApp] Erro ao notificar evento cancelado:", err?.message || err)
-      );
-    }
   }
 }
 

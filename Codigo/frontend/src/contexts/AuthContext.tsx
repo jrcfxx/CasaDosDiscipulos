@@ -30,7 +30,7 @@ interface AuthContextValue {
   trocarSenha: (senhaAtual: string, novaSenha: string) => Promise<Usuario>;
   logout: () => void;
   refreshUser: () => void;
-  /** Falta confirmar e-mail/WhatsApp (depois da senha) */
+  /** Falta confirmar o e-mail (depois da senha) */
   precisaVerificarContatos: boolean;
   /** Atualiza campos do usuário guardado (ex.: contatos confirmados) */
   atualizarUsuario: (parcial: Partial<Usuario>) => void;

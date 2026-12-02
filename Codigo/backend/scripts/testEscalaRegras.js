@@ -5,7 +5,6 @@
  */
 import knex from "../src/database/index.js";
 import EscalaService from "../src/services/EscalaService.js";
-import WhatsAppService from "../src/services/WhatsAppService.js";
 import { USER_TYPES } from "../src/utils/constants.js";
 
 if (process.env.NODE_ENV === "production") {
@@ -13,8 +12,6 @@ if (process.env.NODE_ENV === "production") {
   process.exit(1);
 }
 
-// Nunca envia WhatsApp de verdade durante o teste
-WhatsAppService.estaConfigurado = () => false;
 
 const ADMIN = USER_TYPES.ADMIN;
 let falhas = 0;

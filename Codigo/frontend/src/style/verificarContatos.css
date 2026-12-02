@@ -10,61 +10,6 @@
   gap: 1rem;
 }
 
-/* ---------- Etapas (E-mail → WhatsApp) ---------- */
-.vc-etapas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.vc-etapa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ent-creme-suave);
-}
-
-.vc-etapa + .vc-etapa::before {
-  content: "";
-  width: 28px;
-  height: 1.5px;
-  margin-right: 0.15rem;
-  background: rgba(255, 250, 240, 0.25);
-}
-
-.vc-etapa__marca {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 250, 240, 0.3);
-  font-size: 0.75rem;
-}
-
-.vc-etapa--atual {
-  color: var(--ent-creme);
-}
-
-.vc-etapa--atual .vc-etapa__marca {
-  border-color: var(--ent-ouro);
-  color: var(--ent-ouro);
-  box-shadow: 0 0 0 4px rgba(193, 211, 227, 0.14);
-}
-
-.vc-etapa--feita .vc-etapa__marca {
-  border-color: var(--ent-ouro);
-  background: var(--ent-ouro);
-  color: #00326c;
-}
-
-/* ---------- Texto e destino ---------- */
 .vc-texto {
   margin: 0;
   font-size: 0.95rem;

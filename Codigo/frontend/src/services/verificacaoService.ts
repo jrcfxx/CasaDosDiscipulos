@@ -2,7 +2,7 @@ import api from "./apiClient";
 import { getErrorMessage } from "../utils/errorUtils";
 import type { AxiosError } from "axios";
 
-export type Canal = "email" | "whatsapp";
+export type Canal = "email";
 
 export interface StatusVerificacao {
   pendentes: Canal[];
@@ -15,21 +15,10 @@ export interface StatusVerificacao {
     codigo_enviado: boolean;
     reenviar_em_seg: number;
   };
-  whatsapp: {
-    disponivel: boolean;
-    telefone: string | null;
-    verificado: boolean;
-    verificado_em: string | null;
-    dispensado: boolean;
-    codigo_enviado: boolean;
-    reenviar_em_seg: number;
-  };
 }
 
 export interface CanaisVerificacao {
   email: boolean;
-  whatsapp: boolean;
-  whatsapp_detalhe: { configurado: boolean; conectado: boolean; estado: string; checado_em: string | null };
 }
 
 /** Erro da API com a mensagem para a pessoa e o código do motivo (CODIGO_INCORRETO, AGUARDE...) */
@@ -56,9 +45,9 @@ const verificacaoService = {
     }
   },
 
-  async enviar(canal: Canal): Promise<{ reenviar_em_seg?: number; ja_verificado?: boolean }> {
+  async enviar(canal: Canal = "email"): Promise<{ reenviar_em_seg?: number; ja_verificado?: boolean }> {
     try {
-      // Enviar espera o servidor de e-mail/WhatsApp aceitar: pode levar mais que os 10 s padrão
+      // Enviar espera o servidor de e-mail aceitar: pode levar mais que os 10 s padrão
       return (await api.post(`/verificacao/${canal}/enviar`, undefined, { timeout: 30000 })).data;
     } catch (e) {
       throw erro(e, "Não foi possível enviar o código.");
@@ -81,34 +70,9 @@ const verificacaoService = {
     }
   },
 
-  async trocarTelefone(telefone: string): Promise<StatusVerificacao> {
-    try {
-      return (await api.put<StatusVerificacao>("/verificacao/telefone", { telefone })).data;
-    } catch (e) {
-      throw erro(e, "Não foi possível trocar o número.");
-    }
-  },
-
-  async dispensarWhatsApp(): Promise<StatusVerificacao> {
-    try {
-      return (await api.post<StatusVerificacao>("/verificacao/whatsapp/dispensar")).data;
-    } catch (e) {
-      throw erro(e, "Não foi possível salvar.");
-    }
-  },
-
-  /** Secretaria: e-mail e WhatsApp da Casa estão funcionando? */
-  async canais(atualizar = false): Promise<CanaisVerificacao> {
-    return (await api.get<CanaisVerificacao>("/verificacao/canais", { params: atualizar ? { atualizar: 1 } : undefined })).data;
-  },
-
-  /** Secretaria: volta a pedir o WhatsApp de quem tinha dispensado */
-  async retirarDispensa(idUsuario: number): Promise<void> {
-    try {
-      await api.post(`/verificacao/usuarios/${idUsuario}/retirar-dispensa`);
-    } catch (e) {
-      throw erro(e, "Não foi possível salvar.");
-    }
+  /** Secretaria: o envio de e-mail está funcionando? */
+  async canais(): Promise<CanaisVerificacao> {
+    return (await api.get<CanaisVerificacao>("/verificacao/canais")).data;
   },
 };
 

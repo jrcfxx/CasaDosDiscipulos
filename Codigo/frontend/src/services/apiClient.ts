@@ -67,7 +67,7 @@ api.interceptors.response.use(
       }
     }
 
-    // Falta confirmar e-mail/WhatsApp: o servidor só libera a verificação (vale também para
+    // Falta confirmar o e-mail: o servidor só libera a verificação (vale também para
     // quem já estava conectado antes desta regra existir)
     if (status === 403 && error.response?.data?.codigo === "VERIFICAR_CONTATOS") {
       try {

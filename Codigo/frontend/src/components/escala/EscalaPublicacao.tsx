@@ -150,7 +150,7 @@ const ModalPublicar: React.FC<{
     let vivo = true;
     setResumo(null);
     if (!idsMin.length) {
-      setResumo({ totalEventos: 0, totalAreas: 0, totalPessoas: 0, semWhatsApp: 0, whatsAppConectado: true, eventosSemNinguem: 0, areasVazias: 0, eventos: [] });
+      setResumo({ totalEventos: 0, totalAreas: 0, totalPessoas: 0, eventosSemNinguem: 0, areasVazias: 0, eventos: [] });
       return;
     }
     escalaService
@@ -217,7 +217,7 @@ const ModalPublicar: React.FC<{
             Publicar a escala
           </h3>
           <p className="ep-ajuda">
-            Confira o que vai ao ar. Quem foi escalado recebe <strong>uma mensagem só</strong>, com todas as datas dele.
+            Confira o que vai ao ar. Quem foi escalado é avisado no sino do sistema.
           </p>
 
           {ministerios.length > 1 && (
@@ -275,15 +275,6 @@ const ModalPublicar: React.FC<{
                 {resumo.areasVazias > 0 && (
                   <p className="ep-alerta">⚠ {plural(resumo.areasVazias, "ministério está", "ministérios estão")} sem ninguém em algum evento.</p>
                 )}
-                {resumo.semWhatsApp > 0 && (
-                  <p className="ep-info">
-                    {plural(resumo.semWhatsApp, "pessoa não tem", "pessoas não têm")} WhatsApp confirmado: {resumo.semWhatsApp === 1 ? "verá" : "verão"}{" "}
-                    a escala no sistema, sem mensagem.
-                  </p>
-                )}
-                {!resumo.whatsAppConectado && (
-                  <p className="ep-info">O WhatsApp da Casa está desconectado agora: as mensagens não serão enviadas.</p>
-                )}
               </div>
             </>
           )}
@@ -329,7 +320,7 @@ const ModalAvisos: React.FC<{
     try {
       const r = await escalaService.enviarAvisosPendentes();
       onEnviado(
-        `Avisos enviados: ${plural(r.pessoas, "pessoa", "pessoas")}${r.whatsapp ? `, ${plural(r.whatsapp, "mensagem de WhatsApp", "mensagens de WhatsApp")}` : ""}.`
+        `Avisos enviados para ${plural(r.pessoas, "pessoa", "pessoas")}.`
       );
     } catch (e) {
       onErro(getErrorMessage(e, "Não foi possível enviar os avisos."));
@@ -354,15 +345,14 @@ const ModalAvisos: React.FC<{
             Avisos em espera
           </h3>
           <p className="ep-ajuda">
-            Estas mudanças já valem na escala, mas ninguém foi avisado. Cada pessoa recebe <strong>uma mensagem só</strong>{" "}
-            com tudo o que mudou para ela.
+            Estas mudanças já valem na escala, mas ninguém foi avisado. Ao enviar, cada pessoa recebe no sino do sistema{" "}
+            <strong>o que mudou para ela</strong>.
           </p>
           <ul className="ep-pessoas">
             {avisos.pessoas.map((p) => (
               <li key={p.id_usuario}>
                 <div className="ep-pessoas__nome">
                   {p.nome}
-                  {!p.recebeWhatsApp && <span className="ep-pessoas__sem"> · sem WhatsApp confirmado</span>}
                 </div>
                 <ul>
                   {p.itens.map((i) => (
@@ -376,9 +366,6 @@ const ModalAvisos: React.FC<{
               </li>
             ))}
           </ul>
-          {!avisos.whatsAppConectado && (
-            <p className="ep-info">O WhatsApp da Casa está desconectado agora: só o sino do sistema será avisado.</p>
-          )}
           <div className="escala-dialog-actions">
             <button type="button" className="escala-dialog-btn escala-dialog-btn-secondary" onClick={onFechar} disabled={enviando}>
               Voltar

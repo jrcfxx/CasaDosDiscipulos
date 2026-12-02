@@ -1254,7 +1254,7 @@
   }
 }
 
-/* Confirmação dos contatos (e-mail / WhatsApp) na lista de pessoas */
+/* Confirmação do e-mail na lista de pessoas */
 .gr-contatos {
   display: flex;
   flex-wrap: wrap;
@@ -1280,30 +1280,7 @@
   color: #c1d3e3;
 }
 
-.gr-contato--aviso {
-  border-color: rgba(239, 153, 25, 0.45);
-  color: #f3b55a;
-}
-
-.gr-contato__acao {
-  margin-left: 0.2rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #fffaf0;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.gr-contato__acao:focus-visible {
-  outline: 2px solid #c1d3e3;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Situação do e-mail e do WhatsApp da Casa */
+/* Situação do envio de e-mail */
 .gr-canais {
   display: flex;
   flex-wrap: wrap;
@@ -1339,11 +1316,3 @@
   background: #7fd1a0;
 }
 
-.gr-canal--alerta {
-  border-color: rgba(240, 130, 120, 0.5);
-  color: #ffd2cc;
-}
-
-.gr-canal--alerta .gr-canal__ponto {
-  background: #f08278;
-}

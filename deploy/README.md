@@ -4,7 +4,7 @@
 
 # Deploy
 
-Docker · Nginx · MySQL · Evolution
+Docker · Nginx · MySQL
 
 <img src="../Documentacao/assets/header-line.svg" alt="" width="200" />
 
@@ -134,7 +134,7 @@ docker compose exec backend npm run uploads:otimizar
 
 ## Backup e restauração
 
-`backup.sh` salva o banco inteiro (app + WhatsApp) e os uploads em `/opt/backups/casadosdiscipulos`,
+`backup.sh` salva o banco inteiro e os uploads em `/opt/backups/casadosdiscipulos`,
 mantendo 14 dias. Ative uma vez no servidor:
 
 ```bash
@@ -154,17 +154,6 @@ gunzip -c /opt/backups/casadosdiscipulos/banco_AAAA-MM-DD_HHMM.sql.gz | docker c
 docker compose exec -T backend tar -C /app -xzf - < /opt/backups/casadosdiscipulos/uploads_AAAA-MM-DD_HHMM.tar.gz
 ```
 
-## WhatsApp (Evolution)
-
-Mensagens saem por uma fila: uma de cada vez, com 3 s de intervalo (`WHATSAPP_INTERVALO_MS`) e
-timeout de 15 s (`WHATSAPP_TIMEOUT_MS`), para não bloquear o número nem travar a API.
-Fixe a versão da Evolution no `.env` para que uma atualização não quebre o WhatsApp:
-
-```bash
-docker inspect --format '{{index .RepoDigests 0}}' evoapicloud/evolution-api:latest
-# copie o resultado para o .env:  EVOLUTION_IMAGE=evoapicloud/evolution-api@sha256:...
-```
-
 Horários: todo o sistema usa **horário de Brasília** (`TZ=America/Sao_Paulo` no backend e sessão MySQL em `-03:00`).
 
 ---
@@ -176,7 +165,6 @@ Horários: todo o sistema usa **horário de Brasília** (`TZ=America/Sao_Paulo` 
 | web | Nginx + React |
 | backend | API |
 | mysql | Banco (rede interna) |
-| evolution | WhatsApp (`127.0.0.1:8080`) |
 
 ---
 

@@ -27,7 +27,6 @@ Usuário → Nginx (80/443) → React + proxy /api · /uploads
                 ↓
            Backend → MySQL
                 ↓
-           Evolution (WhatsApp · localhost:8080)
 ```
 
 Código: [`deploy/`](../deploy/) · script [`deploy.sh`](../deploy/deploy.sh)
@@ -41,7 +40,6 @@ Código: [`deploy/`](../deploy/) · script [`deploy.sh`](../deploy/deploy.sh)
 | VPS 2 GB | DigitalOcean / Hetzner |
 | Domínio | Painel de `casadosdiscipulos.org` ou Registro.br |
 | SSH | Seu computador |
-| WhatsApp | Celular da igreja |
 
 Orçamento: [Relatório de custos](./RELATORIO_CUSTOS_E_DEPLOY.md)
 
@@ -72,8 +70,7 @@ chmod +x deploy.sh && ./deploy.sh
 docker compose exec backend node ./src/seeds/runSeeds.js
 ```
 
-**5 · HTTPS + WhatsApp** — Certbot → `nginx/ssl/` → `./deploy.sh --enable-ssl`  
-WhatsApp: `ssh -L 8080:127.0.0.1:8080 root@SEU_IP` → `http://localhost:8080`
+**5 · HTTPS** — Certbot → `nginx/ssl/` → `./deploy.sh --enable-ssl`  
 
 ---
 

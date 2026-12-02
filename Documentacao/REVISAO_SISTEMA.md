@@ -73,3 +73,5 @@ fluxos da Escala e métricas de qualidade. Telas grandes (`GerirUser`, `Formular
 2. Voltar a ter lint no frontend (o ESLint vinha do Create React App e saiu com a migração para o Vite).
 
 **Bug encontrado durante a divisão (corrigido):** na aba Respostas dos formulários, o filtro de datas lia “yyyy-mm-dd” como UTC — a resposta do último dia ficava de fora e a da véspera entrava. Coberto por teste.
+
+> **Nota (02/12/2026):** o envio de mensagens por WhatsApp (Evolution) foi **removido** do sistema, a pedido da Casa. Os itens O1–O4 e O8 acima falam desse código e ficam como histórico. Os avisos agora são só no sino do sistema e a confirmação de contato é só por e-mail.

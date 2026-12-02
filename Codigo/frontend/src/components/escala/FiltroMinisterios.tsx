@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Icone from "../ui/Icone";
+import { useDentroDaTela } from "./useDentroDaTela";
 
 export interface OpcaoMinisterio {
   id: number;
@@ -19,7 +20,9 @@ const FiltroMinisterios: React.FC<{
 }> = ({ opcoes, selecionados, onAlternar, onTodos }) => {
   const [aberto, setAberto] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
+  const painel = useRef<HTMLDivElement>(null);
   const idLista = useId();
+  useDentroDaTela(painel, aberto);
 
   useEffect(() => {
     if (!aberto) return;
@@ -62,7 +65,7 @@ const FiltroMinisterios: React.FC<{
         <Icone nome="abrir" tamanho={16} />
       </button>
       {aberto && (
-        <div className="esc-filtro-min__painel" id={idLista} role="group" aria-label="Escolha os ministérios">
+        <div ref={painel} className="esc-filtro-min__painel" id={idLista} role="group" aria-label="Escolha os ministérios">
           <label className="esc-filtro-min__opcao esc-filtro-min__opcao--todos">
             <input type="checkbox" checked={todos} onChange={onTodos} />
             Todos os ministérios

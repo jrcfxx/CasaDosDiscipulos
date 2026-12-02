@@ -25,7 +25,6 @@ O que gastar, o que fazer e por quê
 | VPS 2 GB (DigitalOcean) | ~US$ 12/mês | Sim |
 | Domínio | R$ 0 se já tiverem · ~R$ 40/ano se novo | Condicional |
 | HTTPS (Let's Encrypt) | Grátis | Sim |
-| WhatsApp (Evolution no VPS) | Sem custo extra | Se quiserem avisos |
 | Código / deploy | Já no repositório | — |
 
 **1º ano típico (domínio já da igreja):** ~US$ 144 de servidor.
@@ -36,10 +35,9 @@ O que gastar, o que fazer e por quê
 
 | Gasto | Motivo |
 |-------|--------|
-| VPS 2 GB | Site + API + MySQL + WhatsApp 24h |
+| VPS 2 GB | Site + API + MySQL 24h |
 | Domínio | URL profissional + HTTPS |
 | HTTPS | Login e dados seguros |
-| Evolution | Notificações já previstas no produto |
 
 ---
 
@@ -47,7 +45,7 @@ O que gastar, o que fazer e por quê
 
 **Fase A — Igreja:** aprovar custo · confirmar domínio · criar Droplet · DNS `app` → IP · responsável pela fatura
 
-**Fase B — Técnico:** Docker · `./deploy.sh` · seed · SSL · QR WhatsApp · testes
+**Fase B — Técnico:** Docker · `./deploy.sh` · seed · SSL · testes
 
 **Fase C — Contínuo:** pagar VPS · backups · `git pull` + `./deploy.sh`
 

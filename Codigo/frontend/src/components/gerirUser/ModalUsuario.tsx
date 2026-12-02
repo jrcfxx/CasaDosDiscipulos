@@ -132,7 +132,7 @@ const ModalUsuario: React.FC<Props> = ({
             />
           </div>
           <div className="gr-campo">
-            <label htmlFor={`${id}-telefone`}>Telefone / WhatsApp</label>
+            <label htmlFor={`${id}-telefone`}>Telefone</label>
             <input
               id={`${id}-telefone`}
               type="tel"

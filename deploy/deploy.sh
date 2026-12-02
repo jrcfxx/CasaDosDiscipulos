@@ -36,7 +36,7 @@ echo "=== Casa dos Discípulos — Deploy ==="
 if [ ! -f .env ]; then
   echo "Erro: arquivo .env não encontrado."
   echo "  cp .env.example .env"
-  echo "  # edite DB_PASSWORD, JWT_SECRET, EVOLUTION_API_KEY, CORS_ORIGIN"
+  echo "  # edite DB_PASSWORD, JWT_SECRET, CORS_ORIGIN"
   exit 1
 fi
 
@@ -68,7 +68,6 @@ require_var DB_USER
 require_var DB_PASSWORD
 require_var DB_NAME
 require_var JWT_SECRET
-require_var EVOLUTION_API_KEY
 
 if [ "${#JWT_SECRET}" -lt 32 ]; then
   echo "Erro: JWT_SECRET deve ter no mínimo 32 caracteres (gere com: openssl rand -hex 32)."
@@ -162,8 +161,6 @@ if [ "$READY" -eq 1 ]; then
   echo ""
   echo "=== Deploy concluído ==="
   echo "Site:  http://SEU_IP (ou https://${DOMAIN:-seu-dominio} após SSL)"
-  echo "WhatsApp (no servidor): ssh -L 8080:127.0.0.1:8080 usuario@SEU_IP"
-  echo "           depois abra http://localhost:8080"
   echo "Logs:  $COMPOSE logs -f"
 else
   echo "Aviso: /api/health ainda não respondeu. Verifique:"

@@ -111,8 +111,6 @@ export interface ResumoPublicacao {
   totalEventos: number;
   totalAreas: number;
   totalPessoas: number;
-  semWhatsApp: number;
-  whatsAppConectado: boolean;
   eventosSemNinguem: number;
   areasVazias: number;
   eventos: {
@@ -128,12 +126,9 @@ export interface ResumoPublicacao {
 export interface AvisosPendentes {
   totalPessoas: number;
   totalMudancas: number;
-  semWhatsApp: number;
-  whatsAppConectado: boolean;
   pessoas: {
     id_usuario: number;
     nome: string;
-    recebeWhatsApp: boolean;
     itens: {
       id_evento: number;
       titulo: string;
@@ -449,7 +444,7 @@ const escalaService = {
     return response.data;
   },
 
-  async enviarAvisosPendentes(): Promise<{ pessoas: number; mudancas: number; whatsapp: number }> {
+  async enviarAvisosPendentes(): Promise<{ pessoas: number; mudancas: number }> {
     const response = await apiClient.post("/escala/avisos-pendentes/enviar");
     return response.data;
   },

@@ -25,11 +25,8 @@ export interface Usuario {
   lider_celula?: boolean;
   lider_ministerio?: boolean;
   ultimo_login?: string | null;
-  /** Quando a pessoa confirmou o e-mail / o WhatsApp por código (null = ainda não) */
+  /** Quando a pessoa confirmou o e-mail por código (null = ainda não) */
   email_verificado_em?: string | null;
-  telefone_verificado_em?: string | null;
-  /** A pessoa declarou que não usa WhatsApp */
-  whatsapp_dispensado_em?: string | null;
 }
 
 export interface UsuarioModal {

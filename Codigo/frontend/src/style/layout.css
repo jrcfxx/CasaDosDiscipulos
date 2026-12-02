@@ -270,7 +270,7 @@
   font-family: var(--font-primary);
   font-size: 0.8rem;
   font-weight: 400;
-  color: #999;
+  color: rgba(255, 250, 238, 0.7);
   margin: 0;
   line-height: 1.5;
 }
@@ -284,7 +284,7 @@
 
 .footer-cnpj {
   font-size: 0.7rem;
-  color: #999;
+  color: rgba(255, 250, 238, 0.7);
 }
 
 .footer-col-title {
@@ -306,7 +306,7 @@
 
 .footer-contribua-sub {
   font-size: 0.7rem;
-  color: #999;
+  color: rgba(255, 250, 238, 0.7);
 }
 
 .footer-contribua-link {
@@ -333,7 +333,7 @@
   font-family: var(--font-primary);
   font-size: 0.7rem;
   font-weight: 300;
-  color: #999;
+  color: rgba(255, 250, 238, 0.7);
   margin: 0;
   text-align: center;
 }

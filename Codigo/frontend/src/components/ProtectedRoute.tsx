@@ -45,7 +45,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return <Navigate to="/criar-senha" replace />;
   }
 
-  // Depois da senha: confirmar e-mail e WhatsApp
+  // Depois da senha: confirmar o e-mail
   if (precisaVerificarContatos) {
     authService.definirRetorno(location.pathname + location.search);
     return <Navigate to="/verificar-contatos" replace />;

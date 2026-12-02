@@ -29,7 +29,7 @@ Frontend (React · TypeScript · Montserrat)
 Backend (Express · Controllers · Services · Models)
         │  Knex
         ▼
-MySQL 8  (+ Evolution WhatsApp, opcional)
+MySQL 8
 ```
 
 Em produção, o **Nginx** serve o React e faz proxy de `/api` e `/uploads`.

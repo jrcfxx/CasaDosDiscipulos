@@ -420,7 +420,7 @@ function CartaoDados({
           </div>
 
           <div className="pf-campo">
-            <label htmlFor={`${id}-telefone`}>Telefone / WhatsApp</label>
+            <label htmlFor={`${id}-telefone`}>Telefone</label>
             <input
               {...campo("telefone")}
               type="tel"

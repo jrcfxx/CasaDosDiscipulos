@@ -26,7 +26,8 @@ export const ROTULOS_EVENTO: Record<string, string> = {
   verificacao_codigo_enviado: "Pediu código de confirmação",
   verificacao_codigo_errado: "Digitou código de confirmação errado",
   contato_verificado: "Contato confirmado",
-  telefone_alterado: "WhatsApp alterado",
+  telefone_alterado: "Telefone alterado",
+  // Registros antigos (o WhatsApp deixou de ser usado, mas o histórico continua legível)
   whatsapp_dispensado: "Declarou que não usa WhatsApp",
   whatsapp_dispensa_retirada: "Secretaria pediu o WhatsApp de novo",
 };
@@ -42,8 +43,8 @@ export const FILTROS_EVENTO: Array<{ valor: string; rotulo: string }> = [
   { valor: "sessao_encerrada,sessoes_encerradas,logout", rotulo: "Saídas e aparelhos" },
   { valor: "acesso_negado", rotulo: "Acessos negados" },
   {
-    valor: "verificacao_codigo_enviado,verificacao_codigo_errado,contato_verificado,telefone_alterado,whatsapp_dispensado,whatsapp_dispensa_retirada",
-    rotulo: "Confirmação de e-mail e WhatsApp",
+    valor: "verificacao_codigo_enviado,verificacao_codigo_errado,contato_verificado,telefone_alterado",
+    rotulo: "Confirmação do e-mail",
   },
 ];
 

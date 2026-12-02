@@ -48,8 +48,6 @@ Casa dos Discípulos — guias técnicos e de operação
 | Documento | Descrição |
 |-----------|-----------|
 | [Acessibilidade](./ACESSIBILIDADE.md) | WCAG 2.1 |
-| [WhatsApp](./WHATSAPP.md) | Notificações Evolution |
-| [WhatsApp local](./CONFIGURAR_WHATSAPP_LOCAL.md) | Setup na máquina |
 | [Especificação](./ESPECIFICACAO_E_PLANO_REFATORACAO.md) | Módulos do sistema |
 
 ### Código

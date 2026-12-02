@@ -74,7 +74,7 @@ export function semSenha(usuario) {
     ...resto,
     trocar_senha: Boolean(usuario.trocar_senha),
     totp_ativo: Boolean(usuario.totp_ativo),
-    // Falta confirmar e-mail/WhatsApp (a tela leva para a verificação)
+    // Falta confirmar o e-mail (a tela leva para a verificação)
     verificar_contatos: contatosPendentes(usuario).length > 0,
   };
 }

@@ -1,5 +1,5 @@
 /**
- * Teste de integração da verificação de e-mail e WhatsApp (banco de DESENVOLVIMENTO).
+ * Teste de integração da verificação de e-mail (banco de DESENVOLVIMENTO).
  * Cria uma conta de teste, confere as regras de segurança e apaga tudo no final.
  * Uso: VERIFICACAO_DEV_CONSOLE=true node scripts/testVerificacao.js
  */
@@ -51,7 +51,7 @@ const [id] = await knex("usuario").insert({
 
 try {
   let u = await knex("usuario").where({ id_usuario: id }).first();
-  ok(contatosPendentes(u).join(",") === "email,whatsapp", "conta nova começa com e-mail e WhatsApp pendentes");
+  ok(contatosPendentes(u).join(",") === "email", "conta nova começa com o e-mail pendente");
 
   // envio e armazenamento
   await VerificacaoService.enviar(id, "email", req);
@@ -81,38 +81,36 @@ try {
   await VerificacaoService.enviar(id, "email", req);
   const anterior = ultimoCodigo;
   const st = await VerificacaoService.confirmar(id, "email", anterior, req);
-  ok(st.email.verificado && st.pendentes.join(",") === "whatsapp", "código certo confirma o e-mail");
+  ok(st.email.verificado && st.pendentes.length === 0, "código certo confirma o e-mail");
   const e5 = await espera(() => VerificacaoService.confirmar(id, "email", anterior, req));
   ok(e5 !== null, "o mesmo código não pode ser usado duas vezes");
 
-  // expiração
+  // expiração: troca o e-mail (zera a verificação) e deixa o código vencer
+  const emailB = `exp.${email}`;
+  await UsuarioService.update(id, { email: emailB });
   await knex("verificacao_contato").where({ id_usuario: id }).update({ criado_em: knex.raw("NOW() - INTERVAL 2 MINUTE") });
-  await VerificacaoService.enviar(id, "whatsapp", req);
-  const codWhats = ultimoCodigo;
-  await knex("verificacao_contato").where({ id_usuario: id, canal: "whatsapp" }).update({ expira_em: knex.raw("NOW() - INTERVAL 1 SECOND") });
-  const e6 = await espera(() => VerificacaoService.confirmar(id, "whatsapp", codWhats, req));
+  await VerificacaoService.enviar(id, "email", req);
+  const codExp = ultimoCodigo;
+  await knex("verificacao_contato").where({ id_usuario: id, canal: "email" }).whereNull("usado_em").update({ expira_em: knex.raw("NOW() - INTERVAL 1 SECOND") });
+  const e6 = await espera(() => VerificacaoService.confirmar(id, "email", codExp, req));
   ok(e6?.codigo === "CODIGO_EXPIRADO", "código vencido (mais de 10 min) não vale");
 
   // limite por hora
-  await knex("verificacao_contato").where({ id_usuario: id, canal: "whatsapp" }).del();
+  await knex("verificacao_contato").where({ id_usuario: id, canal: "email" }).del();
   for (let i = 0; i < 5; i++) {
     await knex("verificacao_contato").insert({
-      id_usuario: id, canal: "whatsapp", destino: "x", codigo_hash: "0".repeat(64),
+      id_usuario: id, canal: "email", destino: "x", codigo_hash: "0".repeat(64),
       expira_em: knex.raw("NOW()"), criado_em: knex.raw(`NOW() - INTERVAL ${10 + i * 5} MINUTE`),
     });
   }
-  const e7 = await espera(() => VerificacaoService.enviar(id, "whatsapp", req));
+  const e7 = await espera(() => VerificacaoService.enviar(id, "email", req));
   ok(e7?.statusCode === 429 && /minutos/.test(e7.message), "mais de 5 códigos na mesma hora é bloqueado");
-  await knex("verificacao_contato").where({ id_usuario: id, canal: "whatsapp" }).del();
+  await knex("verificacao_contato").where({ id_usuario: id, canal: "email" }).del();
 
-  // dispensa e mudança de contato
-  await VerificacaoService.dispensarWhatsApp(id, req);
-  u = await knex("usuario").where({ id_usuario: id }).first();
-  ok(contatosPendentes(u).length === 0, "\"Não uso WhatsApp\" libera com o e-mail confirmado");
-
+  // mudar o telefone não mexe na verificação do e-mail (WhatsApp deixou de ser usado)
   await UsuarioService.update(id, { telefone: "31977776666" });
   u = await knex("usuario").where({ id_usuario: id }).first();
-  ok(!u.whatsapp_dispensado_em && contatosPendentes(u).includes("whatsapp"), "cadastrar um número desfaz a dispensa e pede verificação");
+  ok(contatosPendentes(u).join(",") === "email", "trocar o telefone não muda o que falta confirmar");
 
   await UsuarioService.update(id, { email: `novo.${email}` });
   u = await knex("usuario").where({ id_usuario: id }).first();
@@ -122,7 +120,7 @@ try {
   ok(e8 && /Senha incorreta/.test(e8.message), "corrigir o e-mail na tela de verificação exige a senha");
 
   const log = await knex("log_seguranca").where({ id_usuario: id }).pluck("evento");
-  ok(log.includes("verificacao_codigo_enviado") && log.includes("contato_verificado") && log.includes("whatsapp_dispensado"), "tudo fica no registro de segurança");
+  ok(log.includes("verificacao_codigo_enviado") && log.includes("contato_verificado"), "tudo fica no registro de segurança");
   const detalhes = await knex("log_seguranca").where({ id_usuario: id }).pluck("detalhes");
   ok(!detalhes.some((d) => d && /\b\d{6}\b/.test(String(d))), "o registro de segurança não guarda códigos");
 } finally {
