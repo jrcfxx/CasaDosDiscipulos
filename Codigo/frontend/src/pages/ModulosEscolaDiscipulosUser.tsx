@@ -16,6 +16,7 @@ import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarRanking } from "../utils/exportacoes";
 import { useAuth } from "../hooks/useAuth";
 import { formatarConteudoCampo } from "../utils/moduloConteudoUtils";
+import BotaoPdfModulo from "../components/modulos/BotaoPdfModulo";
 import moduloService from "../services/moduloService";
 import Icone, { type NomeIcone } from "../components/ui/Icone";
 
@@ -289,9 +290,12 @@ const ModulosEscolaDiscipulosUser: React.FC = () => {
               </p>
             )}
 
-            <h3 className="sc-subtitulo">
-              <Icone nome="lista" tamanho={17} /> O que tem neste módulo
-            </h3>
+            <div className="su-titulo-acao">
+              <h3 className="sc-subtitulo">
+                <Icone nome="lista" tamanho={17} /> O que tem neste módulo
+              </h3>
+              {selLiberado && <BotaoPdfModulo modulo={sel} />}
+            </div>
             {sel.campos && sel.campos.length > 0 ? (
               selLiberado ? (
                 <ol className="ec-previa">

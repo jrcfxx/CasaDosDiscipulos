@@ -14,6 +14,7 @@ import { ASSETS_BASE } from "../config/api";
 import type { Modulo, Campo } from "../types";
 import Icone from "../components/ui/Icone";
 import TextoFormatado from "../components/ui/TextoFormatado";
+import BotaoPdfModulo from "../components/modulos/BotaoPdfModulo";
 import { minutosDeLeitura } from "../utils/textoFormatado";
 
 const QUESTOES_TIPOS = ["multipla_escolha", "verdadeiro_falso", "discursiva", "checkbox", "select"];
@@ -559,7 +560,10 @@ const PreencherModulosEscolaDiscipulosUser: React.FC = () => {
       ]}
     >
       <div className="su-fazer">
-        <BotaoVoltar />
+        <div className="su-titulo-acao">
+          <BotaoVoltar />
+          <BotaoPdfModulo modulo={modulo} />
+        </div>
 
         {moduloJaConcluido && (
           <p className="su-aviso su-aviso--ok" role="status">

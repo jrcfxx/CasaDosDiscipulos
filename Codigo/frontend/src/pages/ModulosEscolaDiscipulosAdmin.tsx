@@ -41,6 +41,7 @@ import ConfirmModal from "../components/ui/ConfirmModal";
 import DarPontosModal from "../components/ui/DarPontosModal";
 import Toast from "../components/ui/Toast";
 import { formatarConteudoCampo } from "../utils/moduloConteudoUtils";
+import BotaoPdfModulo from "../components/modulos/BotaoPdfModulo";
 import moduloService, { type QuizVinculado } from "../services/moduloService";
 import usuarioService from "../services/usuarioService";
 import { Modulo } from "../types";
@@ -343,6 +344,7 @@ const ModulosEscolaDiscipulosAdmin: React.FC = () => {
                   >
                     <Icone nome="editar" tamanho={15} /> Editar módulo
                   </button>
+                  <BotaoPdfModulo modulo={selectedModulo} />
                   <button
                     type="button"
                     className="sc-btn sc-btn--perigo"

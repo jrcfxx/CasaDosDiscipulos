@@ -9,16 +9,21 @@
  *     texto, então a fonte da marca sai igual à tela);
  *  3. escolhe retrato ou paisagem e o tamanho que usam menos páginas com texto legível, e divide em
  *     páginas A4 só em alturas que não atravessam nenhum cartão, linha ou dia.
+ * Antes da foto, o conteúdo é reorganizado na largura da folha (e não na largura da tela), para
+ * o texto sair praticamente no tamanho real. Cabeçalho e rodapé são desenhados finos, com as
+ * fontes da marca, para sobrar espaço para o conteúdo.
  * Um aviso cobre a tela enquanto isso. As bibliotecas só são baixadas no clique.
  */
 
-import logoCasa from "../assets/logo_casa.png";
+import { COR, dataDeHoje, desenharSimbolo, usarFontesDaMarca, FONTE } from "./pdfMarca";
 
 export interface OpcoesPdf {
   /** Orientação preferida em caso de empate (a escolha final é a que usa menos páginas) */
   paisagem?: boolean;
   /** Elemento a exportar (padrão: o conteúdo principal da página) */
   alvo?: HTMLElement | null;
+  /** Recebe o arquivo em vez de baixar (usado para conferir o resultado) */
+  aoGerar?: (arquivo: Blob) => void;
 }
 
 /** Blocos que não podem ser cortados no meio (só os mais internos contam; ver blocosFolha) */
@@ -64,13 +69,15 @@ const GRUPOS_JUNTOS = [
 ].join(",");
 
 /** Margem da página em pontos (1 pt = 1/72 pol.) */
-const MARGEM = 24;
+const MARGEM = 20;
 /** A4 em pontos */
 const A4 = { curto: 595.28, longo: 841.89 };
 /** Não amplia além do tamanho real (1 px de tela = 0,75 pt) */
 const ESCALA_MAX = 0.75;
-/** Menor escala para encaixar tudo numa página só (texto de 14 px vira ~6,3 pt) */
-const ESCALA_MIN_UMA_PAGINA = 0.45;
+/** Menor escala para encaixar tudo numa página só (texto de 14 px vira ~7,7 pt) */
+const ESCALA_MIN_UMA_PAGINA = 0.55;
+/** Escala com que o conteúdo é diagramado na folha (texto de 14 px vira ~10 pt) */
+const ESCALA_ALVO = 0.72;
 
 export function nomeArquivoPdf(nome: string): string {
   const limpo = nome.replace(/[<>:"/\\|?*]+/g, " ").replace(/\s+/g, " ").trim() || "documento";
@@ -152,33 +159,21 @@ export function paginar(
   return fatias;
 }
 
-/** Proporção (altura / largura) do cabeçalho e do rodapé, para reservar espaço em cada página */
+/** Alturas (pt) do cabeçalho e do rodapé de cada página: uma linha fina cada */
 export interface Moldura {
   cabecalho: number;
   rodape: number;
 }
 
+export const MOLDURA: Moldura = { cabecalho: 24, rodape: 12 };
+
 /** Espaço entre cabeçalho/rodapé e o conteúdo, em pt */
 const ESPACO_MOLDURA = 10;
 
-/** Alturas (pt) do cabeçalho e do rodapé numa página; o rodapé não passa de 18% da página */
-export function alturasMoldura(larguraUtil: number, alturaPagina: number, moldura?: Moldura) {
-  if (!moldura) return { cabecalho: 0, rodape: 0 };
-  return {
-    cabecalho: Math.min(larguraUtil * moldura.cabecalho, 64),
-    rodape: moldura.rodape ? Math.min(larguraUtil * moldura.rodape, alturaPagina * 0.18) : 0,
-  };
-}
-
 /** Altura útil para o conteúdo, descontando margens, cabeçalho e rodapé */
-export function alturaParaConteudo(alturaPagina: number, larguraUtil: number, moldura?: Moldura): number {
-  const m = alturasMoldura(larguraUtil, alturaPagina, moldura);
-  return (
-    alturaPagina -
-    MARGEM * 2 -
-    (m.cabecalho ? m.cabecalho + ESPACO_MOLDURA : 0) -
-    (m.rodape ? m.rodape + ESPACO_MOLDURA : 0)
-  );
+export function alturaParaConteudo(alturaPagina: number, _larguraUtil: number, moldura?: Moldura): number {
+  if (!moldura) return alturaPagina - MARGEM * 2;
+  return alturaPagina - MARGEM * 2 - moldura.cabecalho - moldura.rodape - ESPACO_MOLDURA * 2;
 }
 
 export interface Layout {
@@ -199,11 +194,13 @@ export function escolherLayout(
   folhas: [number, number][],
   preferePaisagem = false,
   grupos: [number, number][] = [],
-  moldura?: Moldura
+  moldura?: Moldura,
+  /** Orientações permitidas (padrão: as duas) */
+  orientacoes: boolean[] = [false, true]
 ): Layout {
   const opcoes: Layout[] = [];
   const cortesFolhas = cortesValidos(folhas, altura);
-  for (const paisagem of [false, true]) {
+  for (const paisagem of orientacoes) {
     const larguraUtil = (paisagem ? A4.longo : A4.curto) - MARGEM * 2;
     const alturaUtil = alturaParaConteudo(paisagem ? A4.curto : A4.longo, larguraUtil, moldura);
     const escala = Math.min(ESCALA_MAX, larguraUtil / largura);
@@ -388,28 +385,68 @@ async function capturar(
   return canvas;
 }
 
-/** Cabeçalho de cada página: logo da Casa à esquerda; título e data à direita */
-function montarCabecalho(titulo: string, fundo: string): HTMLElement {
-  const el = document.createElement("div");
-  el.style.cssText =
-    "position:fixed;left:-20000px;top:0;width:1000px;box-sizing:border-box;padding:14px 4px 14px;" +
-    `display:flex;align-items:center;justify-content:space-between;gap:24px;background:${fundo};` +
-    "border-bottom:1px solid rgba(235,235,235,.16);font-family:Montserrat,system-ui,sans-serif";
-  const logo = document.createElement("img");
-  logo.src = logoCasa;
-  logo.alt = "Casa dos Discípulos";
-  logo.style.cssText = "height:58px;width:auto;display:block";
-  const textos = document.createElement("div");
-  textos.style.cssText = "text-align:right;min-width:0";
-  const t = document.createElement("div");
-  t.textContent = titulo;
-  t.style.cssText = "color:#ebebeb;font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em";
-  const d = document.createElement("div");
-  d.textContent = `Gerado em ${new Date().toLocaleDateString("pt-BR")}`;
-  d.style.cssText = "color:#c1d3e3;font-size:13px;margin-top:4px;font-weight:600";
-  textos.append(t, d);
-  el.append(logo, textos);
-  return el;
+/** Conteúdo diagramado na largura da folha (e não na da tela). Devolve a função que desfaz. */
+function diagramarNaFolha(alvo: HTMLElement, largura: number): () => void {
+  const antes = alvo.getAttribute("style");
+  alvo.style.setProperty("width", `${largura}px`, "important");
+  alvo.style.setProperty("max-width", "none", "important");
+  alvo.style.setProperty("min-width", "0", "important");
+  alvo.style.setProperty("box-sizing", "border-box", "important");
+  return () => {
+    if (antes === null) alvo.removeAttribute("style");
+    else alvo.setAttribute("style", antes);
+  };
+}
+
+/**
+ * Cabeçalho e rodapé finos, desenhados no próprio PDF (texto nítido):
+ * símbolo da Casa + "CASA DOS DISCÍPULOS" à esquerda, título e data à direita; rodapé com o site
+ * e o número da página.
+ */
+async function desenharMoldura(
+  pdf: import("jspdf").jsPDF,
+  marca: boolean,
+  titulo: string,
+  pagina: number,
+  total: number
+) {
+  const L = pdf.internal.pageSize.getWidth();
+  const A = pdf.internal.pageSize.getHeight();
+  const fonte = (estilo: "normal" | "bold" | "semi", tam: number) => {
+    if (!marca) pdf.setFont("helvetica", estilo === "semi" ? "bold" : estilo);
+    else if (estilo === "semi") pdf.setFont(FONTE.semi, "normal");
+    else pdf.setFont(FONTE.texto, estilo);
+    pdf.setFontSize(tam);
+  };
+  const topo = MARGEM;
+  await desenharSimbolo(pdf, MARGEM, topo, 15, COR.marinho);
+  fonte("semi", 6.5);
+  pdf.setTextColor(...COR.azul);
+  pdf.setCharSpace(1.2);
+  pdf.text("CASA DOS DISCÍPULOS", MARGEM + 21, topo + 10);
+  const larguraMarca = pdf.getTextWidth("CASA DOS DISCÍPULOS") + 19 * 1.2 + 21;
+  pdf.setCharSpace(0);
+
+  const data = dataDeHoje();
+  fonte("normal", 7.5);
+  pdf.setTextColor(200, 205, 205);
+  const larguraData = pdf.getTextWidth(data);
+  pdf.text(data, L - MARGEM, topo + 10, { align: "right" });
+  fonte("bold", 9);
+  pdf.setTextColor(...COR.creme);
+  const espacoTitulo = L - MARGEM * 2 - larguraMarca - larguraData - 30;
+  const t = pdf.splitTextToSize(titulo, Math.max(80, espacoTitulo))[0] as string;
+  pdf.text(t, L - MARGEM - larguraData - 12, topo + 10, { align: "right" });
+  pdf.setDrawColor(70, 84, 98);
+  pdf.setLineWidth(0.5);
+  pdf.line(MARGEM, topo + MOLDURA.cabecalho - 2, L - MARGEM, topo + MOLDURA.cabecalho - 2);
+
+  fonte("normal", 6.5);
+  pdf.setTextColor(170, 178, 178);
+  pdf.text("casadosdiscipulos.com.br", MARGEM, A - MARGEM + 2);
+  fonte("semi", 6.8);
+  pdf.setTextColor(...COR.azul);
+  pdf.text(`${pagina} / ${total}`, L - MARGEM, A - MARGEM + 2, { align: "right" });
 }
 
 /** Aviso por cima da tela enquanto o layout de PDF está aplicado */
@@ -437,32 +474,21 @@ export async function exportarPdf(nomeArquivo: string, opcoes: OpcoesPdf = {}): 
   const fundo = getComputedStyle(document.body).backgroundColor || "rgb(42, 47, 47)";
   const tirarAviso = mostrarAviso();
   const estilo = document.createElement("style");
+  // O painel de abertura da tela (título grande, abas) repete o que o cabeçalho do PDF já diz:
+  // fica de fora, e o conteúdo aproveita a página
   estilo.textContent = `${regrasDeImpressao()}
-    #main-content { padding-top: 16px !important; padding-bottom: 16px !important; }`;
+    #main-content { padding-top: 12px !important; padding-bottom: 12px !important; }
+    #main-content .sc-topo, #main-content .sc-abas, #main-content .pt-abertura { display: none !important; }
+    /* Calendário: no papel vale a grade do mês; o painel do dia escolhido e a seleção ficam de fora */
+    #main-content .cal { grid-template-columns: 1fr !important; }
+    #main-content .cal-painel { display: none !important; }
+    #main-content .cal-celula--selecionada { box-shadow: none !important; background: transparent !important; }`;
   const scrollAntes = window.scrollY;
   let desfazerLargura: () => void = () => {};
 
   try {
-    // Rodapé: o mesmo do site (capturado antes do layout de impressão, que o esconde)
-    const elRodape = document.querySelector<HTMLElement>(".cd-footer");
-    const rodape =
-      elRodape && elRodape.offsetHeight > 0
-        ? await capturar(toSvg, elRodape, elRodape.offsetWidth, elRodape.offsetHeight, 2, fundo, fontes)
-        : null;
-    // Cabeçalho: logo + título + data
-    const elCabecalho = montarCabecalho(nomeArquivo, fundo);
-    document.body.appendChild(elCabecalho);
-    const logoImg = elCabecalho.querySelector("img")!;
-    await Promise.race([logoImg.decode().catch(() => undefined), new Promise((ok) => setTimeout(ok, 3000))]);
-    const cabecalho = await capturar(toSvg, elCabecalho, 1000, elCabecalho.offsetHeight, 2, fundo, fontes, {
-      position: "static",
-      left: "0",
-    });
-    elCabecalho.remove();
-    const moldura: Moldura = {
-      cabecalho: cabecalho.height / cabecalho.width,
-      rodape: rodape ? rodape.height / rodape.width : 0,
-    };
+    const paisagem = !!opcoes.paisagem;
+    const larguraUtilPt = (paisagem ? A4.longo : A4.curto) - MARGEM * 2;
 
     document.head.appendChild(estilo);
     document.body.classList.add("gerando-pdf");
@@ -470,12 +496,20 @@ export async function exportarPdf(nomeArquivo: string, opcoes: OpcoesPdf = {}): 
     if (document.fonts?.ready) await document.fonts.ready;
     // setTimeout, não requestAnimationFrame: em aba em segundo plano o rAF não dispara
     await new Promise((ok) => setTimeout(ok, 60));
-    desfazerLargura = abrirConteudoLargo(alvo);
+    // Diagrama na largura da folha; o que ainda for largo demais (tabela, semana) é aberto
+    const desfazerFolha = diagramarNaFolha(alvo, Math.round(larguraUtilPt / ESCALA_ALVO));
+    desfazerLargura = desfazerFolha;
+    await new Promise((ok) => setTimeout(ok, 30));
+    const desfazerAberto = abrirConteudoLargo(alvo);
+    desfazerLargura = () => {
+      desfazerAberto();
+      desfazerFolha();
+    };
     await new Promise((ok) => setTimeout(ok, 30));
 
     const largura = Math.max(alvo.scrollWidth, alvo.offsetWidth);
     const altura = alvo.scrollHeight;
-    const layout = escolherLayout(largura, altura, blocosFolha(alvo), !!opcoes.paisagem, medirGrupos(alvo), moldura);
+    const layout = escolherLayout(largura, altura, blocosFolha(alvo), paisagem, medirGrupos(alvo), MOLDURA, [paisagem]);
 
     // Resolução: ~2,4 px de imagem por pt do PDF, dentro dos limites de canvas dos navegadores
     const resolucao = Math.max(
@@ -485,22 +519,17 @@ export async function exportarPdf(nomeArquivo: string, opcoes: OpcoesPdf = {}): 
 
     const canvas = await capturar(toSvg, alvo, largura, altura, resolucao, fundo, fontes);
 
-    const pdf = new jsPDF({ orientation: layout.paisagem ? "landscape" : "portrait", unit: "pt", format: "a4" });
+    const pdf = new jsPDF({ orientation: layout.paisagem ? "landscape" : "portrait", unit: "pt", format: "a4", compress: true });
+    const marca = await usarFontesDaMarca(pdf);
     const larguraPag = pdf.internal.pageSize.getWidth();
     const alturaPag = pdf.internal.pageSize.getHeight();
     const larguraConteudo = largura * layout.escala;
     const x = (larguraPag - larguraConteudo) / 2; // centralizado na página
-    const [r, g, b] = (fundo.match(/\d+/g) || ["2", "2", "2"]).map(Number);
-    const larguraUtil = larguraPag - MARGEM * 2;
-    const m = alturasMoldura(larguraUtil, alturaPag, moldura);
-    const imgCabecalho = cabecalho.toDataURL("image/jpeg", 0.92);
-    const imgRodape = rodape ? rodape.toDataURL("image/jpeg", 0.92) : null;
-    const larguraRodape = rodape ? Math.min(larguraUtil, m.rodape / moldura.rodape) : 0;
-    const larguraCabecalho = Math.min(larguraUtil, m.cabecalho / moldura.cabecalho);
-    const topoConteudo = MARGEM + (m.cabecalho ? m.cabecalho + ESPACO_MOLDURA : 0);
+    const [r, g, b] = (fundo.match(/\d+/g) || ["42", "47", "47"]).map(Number);
+    const topoConteudo = MARGEM + MOLDURA.cabecalho + ESPACO_MOLDURA;
     const total = layout.fatias.length;
 
-    layout.fatias.forEach(([ini, fim], n) => {
+    for (const [n, [ini, fim]] of layout.fatias.entries()) {
       const fatia = document.createElement("canvas");
       fatia.width = canvas.width;
       fatia.height = Math.max(1, Math.round((fim - ini) * resolucao));
@@ -510,19 +539,13 @@ export async function exportarPdf(nomeArquivo: string, opcoes: OpcoesPdf = {}): 
       if (n > 0) pdf.addPage();
       pdf.setFillColor(r, g, b);
       pdf.rect(0, 0, larguraPag, alturaPag, "F");
-      // Cabeçalho e rodapé: a mesma imagem em todas as páginas (o "alias" embute uma vez só no arquivo)
-      pdf.addImage(imgCabecalho, "JPEG", (larguraPag - larguraCabecalho) / 2, MARGEM, larguraCabecalho, m.cabecalho, "cabecalho");
       pdf.addImage(fatia.toDataURL("image/jpeg", 0.9), "JPEG", x, topoConteudo, larguraConteudo, (fim - ini) * layout.escala);
-      if (imgRodape) {
-        pdf.addImage(imgRodape, "JPEG", (larguraPag - larguraRodape) / 2, alturaPag - MARGEM - m.rodape, larguraRodape, m.rodape, "rodape");
-      }
-      pdf.setFontSize(7);
-      pdf.setTextColor(150, 158, 160);
-      pdf.text(`Página ${n + 1} de ${total}`, larguraPag - MARGEM, alturaPag - 9, { align: "right" });
-    });
+      await desenharMoldura(pdf, marca, nomeArquivo, n + 1, total);
+    }
 
     pdf.setProperties({ title: nomeArquivo, creator: "Casa dos Discípulos" });
-    pdf.save(nomeArquivoPdf(nomeArquivo));
+    if (opcoes.aoGerar) opcoes.aoGerar(pdf.output("blob"));
+    else pdf.save(nomeArquivoPdf(nomeArquivo));
   } finally {
     desfazerLargura();
     estilo.remove();

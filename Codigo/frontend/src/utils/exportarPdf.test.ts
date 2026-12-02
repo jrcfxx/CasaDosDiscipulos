@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { cortesValidos, escolherCorte, escolherLayout, nomeArquivoPdf, paginar } from "./exportarPdf";
+import { MOLDURA, alturaParaConteudo, cortesValidos, escolherCorte, escolherLayout, nomeArquivoPdf, paginar } from "./exportarPdf";
 
 describe("cortes válidos", () => {
   it("colunas lado a lado: não corta no meio de um cartão da coluna vizinha", () => {
@@ -56,7 +56,7 @@ describe("escolha de orientação e tamanho", () => {
   });
   it("nunca passa da largura da página (nada cortado nas laterais)", () => {
     const l = escolherLayout(2400, 900, [[0, 900]]);
-    const larguraUtil = (l.paisagem ? 841.89 : 595.28) - 48;
+    const larguraUtil = (l.paisagem ? 841.89 : 595.28) - 40; // margens de 20 pt
     expect(2400 * l.escala).toBeLessThanOrEqual(larguraUtil + 0.01);
   });
   it("conteúdo longo: várias páginas com texto legível, sem encolher demais", () => {
@@ -70,5 +70,15 @@ describe("escolha de orientação e tamanho", () => {
 describe("nome do arquivo", () => {
   it("tira caracteres inválidos e põe .pdf", () => {
     expect(nomeArquivoPdf("Escala: Nov/2026")).toBe("Escala Nov 2026.pdf");
+  });
+});
+
+describe("cabeçalho e rodapé finos", () => {
+  it("deixam mais de 88% da altura do A4 para o conteúdo", () => {
+    expect(alturaParaConteudo(841.89, 555, MOLDURA) / 841.89).toBeGreaterThan(0.88);
+  });
+  it("só a orientação pedida é usada quando ela é fixada", () => {
+    const l = escolherLayout(1100, 700, [[0, 700]], false, [], MOLDURA, [false]);
+    expect(l.paisagem).toBe(false);
   });
 });
