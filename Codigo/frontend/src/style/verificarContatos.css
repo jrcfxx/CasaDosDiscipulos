@@ -250,3 +250,8 @@
     animation: none;
   }
 }
+
+/* "E-MAIL" não quebra no hífen */
+.vc-sem-quebra {
+  white-space: nowrap;
+}

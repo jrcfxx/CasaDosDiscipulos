@@ -418,7 +418,15 @@ const VerificarContatos: React.FC = () => {
             </div>
           ) : (
             <>
-              <h1>{canal ? `Confirme seu ${NO_TITULO[canal]}` : "Confirme seus contatos"}</h1>
+              <h1>
+                {canal ? (
+                  <>
+                    Confirme seu <span className="vc-sem-quebra">{NO_TITULO[canal]}</span>
+                  </>
+                ) : (
+                  "Confirme seus contatos"
+                )}
+              </h1>
               <p className="login-form__subtitle">
                 {disponiveis.length > 1
                   ? "É rapidinho: um código para o seu e-mail e outro para o seu WhatsApp. Assim os avisos da Casa chegam até você e sua conta fica mais protegida."
