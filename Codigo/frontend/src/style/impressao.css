@@ -1,6 +1,6 @@
 /**
- * Impressão / "Salvar como PDF" (utils/exportarPdf.ts).
- * Some com menus, rodapé, botões e elementos flutuantes; mantém as cores da tela (a escala é
+ * Impressão pelo navegador (Ctrl+P). Os botões "Exportar PDF" não usam isto: geram o PDF a partir
+ * dos dados (utils/pdfDocumento.ts). Some com menus, rodapé, botões e elementos flutuantes; mantém as cores da tela (a escala é
  * escura) e evita cortar cartões e linhas de tabela no meio da página.
  * Para esconder qualquer outro elemento só no PDF: className="no-print".
  */

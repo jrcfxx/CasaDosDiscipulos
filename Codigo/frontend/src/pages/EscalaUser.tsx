@@ -37,7 +37,6 @@ import FiltroMinisterios from "../components/escala/FiltroMinisterios";
 import FocusTrap from "../components/ui/FocusTrap";
 import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarEscala } from "../utils/exportacoes";
-import { exportarPdf } from "../utils/exportarPdf";
 import EscalaGradeDnd from "../components/escala/EscalaGradeDnd";
 import EscalaPlanilha from "../components/escala/EscalaPlanilha";
 import ModalConflitos from "../components/escala/ModalConflitos";
@@ -754,8 +753,21 @@ const EscalaUser: React.FC = () => {
   const exportarPdfEscala = async () => {
     try {
       showToast("Gerando o PDF…", "info");
-      await exportarPdf(`Escala – ${navLabel}`, { paisagem: visao !== "agenda" });
+      const pdf = await import("../utils/pdfEscala");
+      const titulo = `Escala – ${navLabel}`;
+      if (visao === "planilha") await pdf.pdfEscalaPlanilha(titulo, eventosNaTela);
+      else if (visao === "agenda") await pdf.pdfEscalaAgenda(titulo, eventosNaTela);
+      else await pdf.pdfEscalaCalendario(titulo, ano, mes, eventosNaTela);
       showToast("PDF baixado.", "success");
+    } catch {
+      showToast("Não foi possível gerar o PDF.", "error");
+    }
+  };
+
+  const exportarPdfMinhas = async () => {
+    try {
+      const [{ pdfMinhasEscalas }, itens] = await Promise.all([import("../utils/pdfEscala"), escalaService.getMinhasEscalas()]);
+      await pdfMinhasEscalas(user?.nome ?? "", itens, user?.id_usuario);
     } catch {
       showToast("Não foi possível gerar o PDF.", "error");
     }
@@ -831,7 +843,7 @@ const EscalaUser: React.FC = () => {
     >
       {aba === "minhas" && (
         <>
-          <BotoesExportar tema="escuro" className="minhas-exportar" onPdf={() => exportarPdf(`Minhas escalas – ${user?.nome ?? ""}`)} />
+          <BotoesExportar tema="escuro" className="minhas-exportar" onPdf={exportarPdfMinhas} />
           <MinhasEscalas
             idUsuario={user?.id_usuario}
             onAbrirEvento={abrirEvento}

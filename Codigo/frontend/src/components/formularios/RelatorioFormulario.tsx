@@ -5,7 +5,6 @@ import { atalhosDoPeriodo, formatarDiaMes, haQuantoTempo, rotuloCurto } from "./
 import "../../style/RelatorioFormulario.css";
 import BotoesExportar from "../ui/BotoesExportar";
 import { exportarRelatorioFormulario } from "../../utils/exportacoes";
-import { exportarPdf } from "../../utils/exportarPdf";
 import Icone from "../ui/Icone";
 
 interface Props {
@@ -71,6 +70,18 @@ const RelatorioFormulario: React.FC<Props> = ({ idFormulario, frequencia, titulo
   const periodoTexto =
     atalhos.find((a) => a.id === atalho)?.rotulo ?? `${formatarDiaMes(inicio)} a ${formatarDiaMes(fim)}`;
 
+  /** Mesmo texto do critério da tela, sem formatação (vai no subtítulo do PDF) */
+  const baixarPdf = async (d: Relatorio) => {
+    const explicacao = [
+      `${nomeFreq ? `Formulário ${nomeFreq}. ` : ""}Cada relatório conta ${naUnidade} da ${d.criterioData.label.toLowerCase()}${d.criterioData.tipo === "campo" ? " informada" : ""}.`,
+      freq === "semanal" ? "Semanas de domingo a sábado." : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const { pdfRelatorioFormulario } = await import("../../utils/pdfRelatorios");
+    await pdfRelatorioFormulario(titulo, periodoTexto, d, { explicacao, unidade });
+  };
+
   return (
     <section className="rel" aria-label="Relatório do formulário">
       <div className="rel-periodo">
@@ -90,7 +101,7 @@ const RelatorioFormulario: React.FC<Props> = ({ idFormulario, frequencia, titulo
         <BotoesExportar
           tema="escuro"
           onExcel={dados ? () => exportarRelatorioFormulario(titulo, periodoTexto, dados) : undefined}
-          onPdf={dados ? () => exportarPdf(`Relatório – ${titulo} – ${periodoTexto}`, { paisagem: true }) : undefined}
+          onPdf={dados ? () => baixarPdf(dados) : undefined}
         />
         <div className="rel-datas">
           <label>

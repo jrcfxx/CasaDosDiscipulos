@@ -7,7 +7,6 @@ import { getEstrutura, type StaffEstrutura } from "../services/staffService";
 import { useAuth } from "../hooks/useAuth";
 import { getErrorMessage } from "../utils/errorUtils";
 import BotoesExportar from "../components/ui/BotoesExportar";
-import { exportarPdf } from "../utils/exportarPdf";
 import { AberturaPortal } from "../components/portal/PortalInicio";
 import "../style/Staff.css";
 
@@ -36,7 +35,9 @@ const StaffUser: React.FC = () => {
         {estrutura && (
           <BotoesExportar
             className="staff-pagina__exportar"
-            onPdf={() => exportarPdf(estrutura.titulo || "Staff e Estrutura", { paisagem: true })}
+            onPdf={async () => {
+              await (await import("../utils/pdfRelatorios")).pdfStaff(estrutura);
+            }}
           />
         )}
 

@@ -32,6 +32,13 @@ export async function recarregarEstruturas(): Promise<void> {
   }
 }
 
+/** Para quem usa os nomes fora de um componente (PDF): carrega se ainda não carregou */
+export async function garantirEstruturas(): Promise<void> {
+  if (carregado && versao > 0) return;
+  carregado = true;
+  await recarregarEstruturas();
+}
+
 function assinar(f: () => void) {
   ouvintes.add(f);
   if (!carregado) {

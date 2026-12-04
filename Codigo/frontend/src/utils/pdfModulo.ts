@@ -2,15 +2,15 @@
  * PDF do conteúdo de um módulo da Escola de Discípulos, em "papel claro" e com texto de verdade
  * (nítido, selecionável e leve), na identidade da Casa:
  *  - capa em azul-marinho com o título em Anton, o símbolo da Casa e o sumário com páginas e links;
- *  - cada aula começa numa página nova; títulos em marinho, versículos com barra azul-clara,
+ *  - cada aula começa numa página nova, a não ser que a anterior tenha ocupado só o alto da página
+ *    (aí continua ali, sem deixar meia folha em branco); títulos em marinho, versículos com barra azul-clara,
  *    listas, tabelas, lacunas e as caixas "Para guardar" (azul) e "Atividades" (laranja suave);
  *  - cabeçalho e rodapé de uma linha só, para o conteúdo aproveitar a página.
  * O texto vem no formato de utils/textoFormatado.ts (o mesmo que o discípulo vê na tela).
  */
 import type { jsPDF } from "jspdf";
 import { lerTextoFormatado, type Bloco, type Inline, type ItemLista } from "./textoFormatado";
-import { COR, FONTE, type Rgb, dataDeHoje, desenharSimbolo, marcaDagua, usarFontesDaMarca } from "./pdfMarca";
-import { nomeArquivoPdf } from "./exportarPdf";
+import { COR, FONTE, type Rgb, dataDeHoje, desenharSimbolo, marcaDagua, nomeArquivoPdf, usarFontesDaMarca } from "./pdfMarca";
 
 export interface ParteModulo {
   /** Título do bloco, ex.: "Aula 1 · A Casa" */
@@ -33,6 +33,8 @@ const TOPO = 66;
 const BASE = PAG.altura - 54;
 
 const TEXTO = { tam: 10.5, entre: 16 };
+/** Fração da página já usada a partir da qual a próxima aula começa numa página nova */
+export const PAGINA_MEIO_CHEIA = 0.5;
 
 /** Mistura duas cores (t = quanto da primeira) */
 function mistura(a: Rgb, b: Rgb, t: number): Rgb {
@@ -210,7 +212,7 @@ interface Linha {
   caixa?: Caixa;
   /** não fica sozinha no fim da página (títulos) */
   grudar?: boolean;
-  /** começa numa página nova */
+  /** começa numa página nova (se a página atual já estiver mais que meio cheia) */
   quebra?: boolean;
   /** para o sumário: índice da parte que começa aqui */
   parte?: number;
@@ -235,7 +237,8 @@ export function paginarLinhas(linhas: Linha[], topo = TOPO, base = BASE): Posica
   };
   for (let i = 0; i < linhas.length; i++) {
     const l = linhas[i];
-    if (l.quebra && (pos.length || pagina > 0)) novaPagina();
+    // Aula nova: página nova, salvo se a atual ainda tem mais da metade livre (evita meia folha em branco)
+    if (l.quebra && (pos.length || pagina > 0) && y > topo + (base - topo) * PAGINA_MEIO_CHEIA) novaPagina();
     let antes = y === topo ? 0 : l.antes ?? 0;
     // título grudado no que vem depois: se os dois não cabem, já vai para a próxima página
     let altura = antes + l.h;
@@ -289,6 +292,7 @@ class Montador {
     })();
     this.linhas.push({
       h: numero ? 18 : 0,
+      antes: 34,
       quebra: true,
       parte,
       grudar: true,
@@ -450,7 +454,11 @@ class Montador {
       );
       const estilo: Estilo = c === 0 ? "semi" : "normal";
       const maior = Math.max(0, ...textos.map((t) => this.e.largura(t, estilo, 8.5)));
-      const palavra = Math.max(0, ...textos.flatMap((t) => t.split(/\s+/).map((w) => this.e.largura(w, estilo, 8.5))));
+      // textos curtos ("Aula 04", "Lc 6:12") não quebram; nos longos, o mínimo é a maior palavra
+      const palavra = Math.max(
+        0,
+        ...textos.flatMap((t) => (t.length <= 12 ? [this.e.largura(t, estilo, 8.5)] : t.split(/\s+/).map((w) => this.e.largura(w, estilo, 8.5))))
+      );
       const minimo = Math.min(palavra + PAD * 2 + 1, largura / 2);
       return { minimo, natural: Math.max(minimo, Math.min(maior + PAD * 2, 300)) };
     });
@@ -626,7 +634,12 @@ async function capa(e: Escritor, dados: DadosPdfModulo, sumario: { numero: strin
     e.fonte("normal", 10.5);
     pdf.setTextColor(...COR.grafite);
     const xt = MARGEM_X + 76;
-    const titulo = pdf.splitTextToSize(s.titulo, LARGURA - 76 - 40)[0] as string;
+    const partesTitulo = pdf.splitTextToSize(s.titulo, LARGURA - 76 - 40) as string[];
+    let titulo = partesTitulo[0];
+    if (partesTitulo.length > 1) {
+      while (titulo.length > 1 && pdf.getTextWidth(`${titulo}…`) > LARGURA - 76 - 40) titulo = titulo.slice(0, -1);
+      titulo = `${titulo.replace(/[\s,;:—–-]+$/, "")}…`;
+    }
     pdf.text(titulo, xt, meio + 3.5);
     e.fonte("semi", 10);
     pdf.setTextColor(...COR.marinho);

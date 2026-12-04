@@ -125,3 +125,9 @@ export async function marcaDagua(pdf: jsPDF, x: number, y: number, lado: number,
 export function dataDeHoje(): string {
   return new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 }
+
+/** Nome de arquivo seguro para o PDF */
+export function nomeArquivoPdf(nome: string): string {
+  const limpo = nome.replace(/[<>:"/\\|?*]+/g, " ").replace(/\s+/g, " ").trim() || "documento";
+  return `${limpo}.pdf`;
+}
