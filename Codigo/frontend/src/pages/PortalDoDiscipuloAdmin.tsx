@@ -34,6 +34,7 @@ const GRUPOS: GrupoPortal[] = [
     atalhos: [
       { to: "/admin/eventos", titulo: "Eventos", descricao: "Agenda e destaques do site", icone: "estrela" },
       { to: "/admin/usuarios", titulo: "Usuários", descricao: "Contas, níveis, ministérios e senhas", icone: "equipe" },
+      { to: "/admin/fotos", titulo: "Fotos do site", descricao: "Trocar as fotos das páginas, com prévia", icone: "imagem" },
       { to: "/admin/seguranca", titulo: "Segurança", descricao: "Acessos, aparelhos e bloqueios", icone: "escudo" },
     ],
   },

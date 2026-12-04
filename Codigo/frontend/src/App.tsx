@@ -32,6 +32,7 @@ import EventosAdmin from "./pages/EventosAdmin";
 import StaffAdmin from "./pages/StaffAdmin";
 import StaffUser from "./pages/StaffUser";
 import SegurancaAdmin from "./pages/SegurancaAdmin";
+import FotosSiteAdmin from "./pages/FotosSiteAdmin";
 
 // Páginas Autenticadas - Usuário
 import PortalDoDiscipuloUser from "./pages/PortalDoDiscipuloUser";
@@ -128,6 +129,14 @@ export default function App() {
       />
 
       {/* Segurança: registro de acessos, aparelhos conectados, bloqueios */}
+      <Route
+        path="/admin/fotos"
+        element={
+          <ProtectedRoute requireAdmin>
+            <FotosSiteAdmin />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/admin/seguranca"
         element={

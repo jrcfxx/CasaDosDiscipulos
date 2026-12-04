@@ -1,10 +1,10 @@
+import { useFotoSite } from "../hooks/useFotoSite";
 import React from "react";
 import HeaderHome from "../components/layout/HeaderHome";
 import Footer from "../components/layout/Footer";
 import "../style/homeModerna.css";
 import "../style/escolaDiscipulos.css";
 
-import imagemDiscipulado from "../assets/casal_leitura.jpeg";
 
 const TELEFONE = "31 97557-1897";
 const WHATSAPP = "https://wa.me/5531975571897";
@@ -33,13 +33,15 @@ const TRILHA: { etapa: string; cursos: { numero: string; nome: string }[] }[] = 
 ];
 
 /** Escola de Discípulos (/escola-de-discipulos): a grade da trilha de crescimento e o contato. */
-const EscolaDiscipulos: React.FC = () => (
+const EscolaDiscipulos: React.FC = () => {
+  const fotoAbertura = useFotoSite("escola-abertura");
+  return (
   <div className="hm">
     <HeaderHome />
 
     <main id="main-content" tabIndex={-1} className="hm-paineis">
       <section className="hm-painel hm-painel--hero hm-painel--hero-curto" aria-labelledby="ed-titulo">
-        <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemDiscipulado})` }} aria-hidden />
+        <div className="hm-painel__foto" style={fotoAbertura.estilo} aria-hidden />
         <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
         <p className="hm-cantos" aria-hidden>
           <span>Escola de Discípulos</span>
@@ -112,6 +114,7 @@ const EscolaDiscipulos: React.FC = () => (
 
     <Footer />
   </div>
-);
+  );
+};
 
 export default EscolaDiscipulos;

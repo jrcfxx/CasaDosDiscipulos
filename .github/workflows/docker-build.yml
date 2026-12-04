@@ -77,6 +77,8 @@ jobs:
         run: npm run test:auth
       - name: Testes da confirmação de e-mail
         run: npm run test:verificacao
+      - name: Testes das fotos do site (envio seguro e histórico)
+        run: npm run test:fotos-site
       - name: Testes do relatório de formulários
         run: npm run test:formularios
 

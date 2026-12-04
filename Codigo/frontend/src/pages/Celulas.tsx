@@ -1,3 +1,4 @@
+import { useFotoSite } from "../hooks/useFotoSite";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import HeaderHome from "../components/layout/HeaderHome";
@@ -96,6 +97,7 @@ const TODOS = "";
  * organizados como uma agenda (dia e horário fixos à esquerda, células à direita).
  */
 const Celulas: React.FC = () => {
+  const fotoAbertura = useFotoSite("celulas-abertura");
   const [celulas, setCelulas] = useState<Celula[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -167,7 +169,7 @@ const Celulas: React.FC = () => {
       <main id="main-content" tabIndex={-1} className="hm-paineis">
         {/* ---------- Abertura ---------- */}
         <section className="hm-painel hm-painel--hero cl-abertura" aria-labelledby="cl-titulo">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${heroCelulas})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoAbertura.estilo} aria-hidden />
           <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
           <p className="hm-cantos" aria-hidden>
             <span>Comunhão nas casas</span>

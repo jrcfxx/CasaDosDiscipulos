@@ -33,6 +33,8 @@ export const EVENTOS = Object.freeze({
   VERIFICACAO_CODIGO_ERRADO: "verificacao_codigo_errado",
   CONTATO_VERIFICADO: "contato_verificado",
   TELEFONE_ALTERADO: "telefone_alterado",
+  FOTO_SITE_ALTERADA: "foto_site_alterada",
+  FOTO_SITE_RESTAURADA: "foto_site_restaurada",
 });
 
 /** IP real (atrás do Nginx usa X-Forwarded-For via "trust proxy") */

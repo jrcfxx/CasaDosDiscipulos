@@ -68,6 +68,7 @@ const GESTAO: ItemMenu[] = [
   { to: "/admin/usuarios", nome: "Gerenciamento", descricao: "Usuários, níveis e ministérios", icone: "equipe" },
   { to: "/admin/eventos", nome: "Eventos", descricao: "Agenda e destaques do site", icone: "estrela" },
   { to: "/admin/staff", nome: "Staff e Estrutura", descricao: "Organograma da Casa", icone: "coordenacao" },
+  { to: "/admin/fotos", nome: "Fotos do site", descricao: "Trocar as fotos das páginas", icone: "imagem" },
   { to: "/admin/seguranca", nome: "Segurança", descricao: "Acessos, aparelhos e bloqueios", icone: "escudo" },
 ];
 

@@ -1,3 +1,4 @@
+import { useFotoSite } from "../hooks/useFotoSite";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import HeaderHome from "../components/layout/HeaderHome";
@@ -9,11 +10,6 @@ import "../style/homeModerna.css";
 import { getEventosAtivos } from "../services/eventoService";
 
 import logoCasa from "../assets/logo_casa.png";
-import imagemHero from "../assets/casal.jpg";
-import imagemDiscipulado from "../assets/lendo_biblia.jpg";
-import imagemCelulas from "../assets/celulas/hero-celulas.jpg";
-import imagemEquipe from "../assets/equipe_casa.jpg";
-import imagemPortal from "../assets/DSC00436.jpg";
 
 const ENDERECO = "Rua Albertino Teixeira Dias, 381 – Teixeira Dias – Belo Horizonte, Minas Gerais";
 const MAPA = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Rua Albertino Teixeira Dias, 381, Belo Horizonte, Minas Gerais")}`;
@@ -30,6 +26,11 @@ const PROGRAMACAO = [
  * com a linguagem dos posts da Casa: títulos condensados em creme e âmbar e etiquetas nos cantos.
  */
 const HomePage: React.FC = () => {
+  const fotoAbertura = useFotoSite("inicio-abertura");
+  const fotoCelulas = useFotoSite("inicio-celulas");
+  const fotoEscola = useFotoSite("inicio-escola");
+  const fotoCasa = useFotoSite("inicio-casa");
+  const fotoPortal = useFotoSite("inicio-portal");
   const location = useLocation();
   const [eventos, setEventos] = useState<CarouselItem[]>([]);
 
@@ -50,7 +51,7 @@ const HomePage: React.FC = () => {
       <main id="main-content" tabIndex={-1} className="hm-paineis">
         {/* ---------- Abertura ---------- */}
         <section className="hm-painel hm-painel--hero" aria-labelledby="hm-titulo">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemHero})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoAbertura.estilo} aria-hidden />
           <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
           <p className="hm-cantos" aria-hidden>
             <span>Comunidade Cristã</span>
@@ -103,7 +104,7 @@ const HomePage: React.FC = () => {
         {/* ---------- Células e Escola ---------- */}
         <div className="hm-duplo">
           <section className="hm-painel hm-painel--metade" aria-labelledby="hm-celulas">
-            <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemCelulas})` }} aria-hidden />
+            <div className="hm-painel__foto" style={fotoCelulas.estilo} aria-hidden />
             <div className="hm-painel__veu" aria-hidden />
             <p className="hm-cantos" aria-hidden><span>Células</span><span>Terça · 20h</span></p>
             <div className="hm-painel__conteudo">
@@ -117,7 +118,7 @@ const HomePage: React.FC = () => {
           </section>
 
           <section className="hm-painel hm-painel--metade" aria-labelledby="hm-escola">
-            <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemDiscipulado})` }} aria-hidden />
+            <div className="hm-painel__foto" style={fotoEscola.estilo} aria-hidden />
             <div className="hm-painel__veu" aria-hidden />
             <p className="hm-cantos" aria-hidden><span>Aprendizado bíblico</span><span>10 discipulados</span></p>
             <div className="hm-painel__conteudo">
@@ -170,7 +171,7 @@ const HomePage: React.FC = () => {
         {/* ---------- A Casa e o Portal ---------- */}
         <div className="hm-duplo">
           <section className="hm-painel hm-painel--metade" aria-labelledby="hm-conheca">
-            <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemEquipe})` }} aria-hidden />
+            <div className="hm-painel__foto" style={fotoCasa.estilo} aria-hidden />
             <div className="hm-painel__veu" aria-hidden />
             <p className="hm-cantos" aria-hidden><span>Missão e visão</span><span>A Casa</span></p>
             <div className="hm-painel__conteudo">
@@ -181,7 +182,7 @@ const HomePage: React.FC = () => {
           </section>
 
           <section className="hm-painel hm-painel--metade" aria-labelledby="hm-portal">
-            <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemPortal})` }} aria-hidden />
+            <div className="hm-painel__foto" style={fotoPortal.estilo} aria-hidden />
             <div className="hm-painel__veu" aria-hidden />
             <p className="hm-cantos" aria-hidden><span>Para membros</span><span>Portal</span></p>
             <div className="hm-painel__conteudo">

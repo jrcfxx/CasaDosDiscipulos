@@ -1,3 +1,4 @@
+import { useFotoSite } from "../hooks/useFotoSite";
 import React from "react";
 import { Link } from "react-router-dom";
 import HeaderHome from "../components/layout/HeaderHome";
@@ -6,11 +7,6 @@ import CartaoPix from "../components/layout/CartaoPix";
 import "../style/homeModerna.css";
 
 import logoCasa from "../assets/logo_casa.png";
-import imagemHero from "../assets/equipe_casa.jpg";
-import imagemMissao from "../assets/casal_leitura.jpeg";
-import imagemVisao from "../assets/tres_mulheres.jpeg";
-import imagemProgramacao from "../assets/DSC00719.jpg";
-import imagemCelulas from "../assets/celulas/hero-celulas.jpg";
 
 const INSTAGRAM_REEL = "https://www.instagram.com/reel/DPJpTVdESov/";
 const INSTAGRAM = "https://www.instagram.com/casadosdiscipulos/";
@@ -22,14 +18,20 @@ const PILARES = ["Comunhão", "Celebração", "Discipulado", "Serviço", "Testem
  * A Casa (/sobre-nos) — mesma linguagem da página inicial: painéis arredondados sobre fundo preto,
  * títulos condensados em creme com destaque em azul-claro e etiquetas nos cantos.
  */
-const SobreNos: React.FC = () => (
+const SobreNos: React.FC = () => {
+  const fotoAbertura = useFotoSite("casa-abertura");
+  const fotoMissao = useFotoSite("casa-missao");
+  const fotoVisao = useFotoSite("casa-visao");
+  const fotoProgramacao = useFotoSite("casa-programacao");
+  const fotoCelulas = useFotoSite("casa-celulas");
+  return (
   <div className="hm">
     <HeaderHome />
 
     <main id="main-content" tabIndex={-1} className="hm-paineis">
       {/* ---------- Abertura ---------- */}
       <section className="hm-painel hm-painel--hero hm-painel--hero-curto" aria-labelledby="sn-titulo">
-        <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemHero})` }} aria-hidden />
+        <div className="hm-painel__foto" style={fotoAbertura.estilo} aria-hidden />
         <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
         <p className="hm-cantos" aria-hidden>
           <span>Missão e visão</span>
@@ -70,7 +72,7 @@ const SobreNos: React.FC = () => (
       {/* ---------- Missão e Visão ---------- */}
       <div className="hm-duplo">
         <section className="hm-painel hm-painel--metade" aria-labelledby="sn-missao">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemMissao})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoMissao.estilo} aria-hidden />
           <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
           <p className="hm-cantos" aria-hidden><span>Por que existimos</span><span>01</span></p>
           <div className="hm-painel__conteudo">
@@ -83,7 +85,7 @@ const SobreNos: React.FC = () => (
         </section>
 
         <section className="hm-painel hm-painel--metade" aria-labelledby="sn-visao">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemVisao})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoVisao.estilo} aria-hidden />
           <div className="hm-painel__veu hm-painel__veu--forte" aria-hidden />
           <p className="hm-cantos" aria-hidden><span>Quem queremos ser</span><span>02</span></p>
           <div className="hm-painel__conteudo">
@@ -134,7 +136,7 @@ const SobreNos: React.FC = () => (
       {/* ---------- Próximos passos ---------- */}
       <div className="hm-duplo">
         <section className="hm-painel hm-painel--metade" aria-labelledby="sn-programacao">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemProgramacao})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoProgramacao.estilo} aria-hidden />
           <div className="hm-painel__veu" aria-hidden />
           <p className="hm-cantos" aria-hidden><span>Venha nos visitar</span><span>Domingo · 18h30</span></p>
           <div className="hm-painel__conteudo">
@@ -145,7 +147,7 @@ const SobreNos: React.FC = () => (
         </section>
 
         <section className="hm-painel hm-painel--metade" aria-labelledby="sn-celulas">
-          <div className="hm-painel__foto" style={{ backgroundImage: `url(${imagemCelulas})` }} aria-hidden />
+          <div className="hm-painel__foto" style={fotoCelulas.estilo} aria-hidden />
           <div className="hm-painel__veu" aria-hidden />
           <p className="hm-cantos" aria-hidden><span>Células</span><span>Terça · 20h</span></p>
           <div className="hm-painel__conteudo">
@@ -167,6 +169,7 @@ const SobreNos: React.FC = () => (
 
     <Footer />
   </div>
-);
+  );
+};
 
 export default SobreNos;

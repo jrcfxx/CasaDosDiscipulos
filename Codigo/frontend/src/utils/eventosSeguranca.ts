@@ -2,6 +2,8 @@ import type { EventoSeguranca } from "../services/segurancaService";
 
 /** Nome de cada evento do registro de segurança, em linguagem simples */
 export const ROTULOS_EVENTO: Record<string, string> = {
+  foto_site_alterada: "Foto do site trocada",
+  foto_site_restaurada: "Foto do site restaurada",
   login: "Entrada na conta",
   login_2fa_pendente: "Senha certa, aguardando código",
   logout: "Saiu da conta",
@@ -42,6 +44,7 @@ export const FILTROS_EVENTO: Array<{ valor: string; rotulo: string }> = [
   { valor: "usuario_criado,usuario_editado,permissao_alterada,usuario_ativado,usuario_desativado", rotulo: "Ações do admin em contas" },
   { valor: "sessao_encerrada,sessoes_encerradas,logout", rotulo: "Saídas e aparelhos" },
   { valor: "acesso_negado", rotulo: "Acessos negados" },
+  { valor: "foto_site_alterada,foto_site_restaurada", rotulo: "Fotos do site" },
   {
     valor: "verificacao_codigo_enviado,verificacao_codigo_errado,contato_verificado,telefone_alterado",
     rotulo: "Confirmação do e-mail",
@@ -85,6 +88,8 @@ export function detalheEvento(e: EventoSeguranca): string {
   if (typeof d.restantes === "number")
     partes.push(e.evento === "verificacao_codigo_errado" ? `restam ${d.restantes} tentativas` : `restam ${d.restantes} códigos`);
   if (typeof d.rota === "string") partes.push(d.rota);
+  if (typeof d.lugar === "string") partes.push(d.lugar);
+  if (d.foto === "original") partes.push("voltou à original");
   if (d.campos && typeof d.campos === "object") {
     const nomes = Object.entries(d.campos as Record<string, unknown>).map(([c, v]) => {
       const rotulo = CAMPOS[c] || c;
