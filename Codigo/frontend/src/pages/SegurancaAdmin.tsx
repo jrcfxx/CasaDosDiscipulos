@@ -475,7 +475,8 @@ function Aparelhos({
                 <td>{s.dispositivo}{s.ip && <span className="sa-sub"><code>{s.ip}</code></span>}</td>
                 <td className="sa-nowrap">{tempoRelativo(s.ultimo_uso)}</td>
                 <td className="sa-nowrap">{formatarDataHora(s.criada_em)}</td>
-                <td className="sa-acoes">
+                <td className="sa-acoes-celula">
+                  <div className="sa-acoes">
                   <button type="button" className="sc-btn sc-btn--contorno"
                     onClick={() =>
                       setAConfirmar({
@@ -498,6 +499,7 @@ function Aparelhos({
                     aria-label={`Desconectar ${s.nome} de todos os aparelhos`}>
                     Todos dessa pessoa
                   </button>
+                  </div>
                 </td>
               </tr>
             ))}

@@ -85,6 +85,23 @@ const celulaService = {
   async delete(id: number): Promise<void> {
     await apiClient.delete(`/celula/${id}`);
   },
+
+  /** Envia a foto da célula (o servidor confere, tira os metadados e reduz). */
+  async trocarFoto(id: number, arquivo: File, aoEnviar?: (pct: number) => void): Promise<{ imagem_url: string }> {
+    const dados = new FormData();
+    dados.append("foto", arquivo);
+    const response = await apiClient.post(`/celula/${id}/foto`, dados, {
+      timeout: 120000,
+      onUploadProgress: (p) => p.total && aoEnviar?.(Math.round((p.loaded / p.total) * 100)),
+    });
+    return response.data;
+  },
+
+  /** Tira a foto: a página Células volta a mostrar a foto padrão. */
+  async removerFoto(id: number): Promise<{ imagem_url: null }> {
+    const response = await apiClient.delete(`/celula/${id}/foto`);
+    return response.data;
+  },
 };
 
 export default celulaService;

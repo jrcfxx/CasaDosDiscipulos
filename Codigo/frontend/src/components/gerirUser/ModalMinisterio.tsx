@@ -58,17 +58,7 @@ const ModalMinisterio: React.FC<Props> = ({
               rows={3}
             />
           </div>
-          <div className="gr-campo">
-            <label htmlFor={`${id}-ordem`}>Posição na lista</label>
-            <input
-              id={`${id}-ordem`}
-              type="number"
-              min="0"
-              value={ministerioModal.ordem || 0}
-              onChange={(e) => setMinisterioModal((p) => ({ ...p, ordem: Math.max(0, parseInt(e.target.value, 10) || 0) }))}
-            />
-          </div>
-          <div className="gr-campo gr-campo--centro">
+          <div className="gr-campo gr-campo--inteiro">
             <label className="gr-interruptor">
               <input
                 type="checkbox"

@@ -173,11 +173,39 @@
   background: rgba(12, 15, 16, 0.05);
 }
 
-.celulas-table .acoes {
+.celulas-table td {
+  vertical-align: middle;
+}
+
+.celulas-table td.acoes {
+  max-width: none;
+  white-space: nowrap;
+  width: 1%;
+}
+
+.celulas-table .acoes-botoes {
   display: flex;
   gap: 0.5rem;
-  flex-wrap: wrap;
-  max-width: none;
+  align-items: center;
+}
+
+/* Nome + miniatura da foto que aparece na página Células */
+.celulas-table .celula-nome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: #fffaf0;
+}
+
+.celulas-table .celula-miniatura {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: rgba(193, 211, 227, 0.12);
+  border: 1px solid rgba(255, 250, 240, 0.14);
 }
 
 .celulas-table .badge {
@@ -270,7 +298,7 @@
   border: 1px solid rgba(255, 250, 240, 0.14);
   border-radius: 16px;
   padding: 0;
-  max-width: 480px;
+  max-width: 560px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
@@ -594,4 +622,143 @@
 
 .gerir-celulas-container .modal-buttons button:hover {
   transform: translateY(-1px);
+}
+
+/* ---------- Foto da célula (formulário) ---------- */
+.gerir-celulas-container .cf-foto {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1rem;
+  margin: 0.25rem 0 1.25rem;
+  border-radius: 14px;
+  background: rgba(193, 211, 227, 0.07);
+  border: 1px solid rgba(193, 211, 227, 0.2);
+}
+
+.gerir-celulas-container .cf-foto__previa {
+  position: relative;
+  pointer-events: none;
+}
+
+/* Cartão da página pública em tamanho reduzido */
+.gerir-celulas-container .cf-foto__previa .cl-cartao {
+  font-size: 0.82rem;
+}
+
+.gerir-celulas-container .cf-foto__previa .cl-cartao__nome {
+  font-size: 1.25rem;
+}
+
+.gerir-celulas-container .cf-foto__aviso {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(239, 153, 25, 0.16);
+  color: #f5b75a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.gerir-celulas-container .modal .cf-foto__texto h3 {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fffaf0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.gerir-celulas-container .cf-foto__texto p {
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 250, 240, 0.78);
+}
+
+.gerir-celulas-container .cf-foto__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.gerir-celulas-container .cf-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 240, 0.28);
+  background: transparent;
+  color: #fffaf0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: auto;
+  margin: 0;
+}
+
+.gerir-celulas-container .cf-botao:hover {
+  border-color: #c1d3e3;
+}
+
+.gerir-celulas-container .cf-botao--principal {
+  background: #c1d3e3;
+  border-color: #c1d3e3;
+  color: #00326c;
+}
+
+.gerir-celulas-container .cf-botao--principal:hover {
+  background: #fffaf0;
+  border-color: #fffaf0;
+}
+
+.gerir-celulas-container .cf-botao:focus-visible {
+  outline: 2px solid #ef9919;
+  outline-offset: 2px;
+}
+
+.gerir-celulas-container .cf-foto__texto .cf-foto__dica {
+  font-size: 0.76rem;
+  color: rgba(255, 250, 240, 0.6);
+  margin: 0;
+}
+
+.gerir-celulas-container .cf-foto__texto .cf-foto__erro {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(240, 130, 120, 0.15);
+  color: #f6b8b0;
+  font-size: 0.8rem;
+}
+
+.gerir-celulas-container .cf-foto__progresso {
+  margin-top: 0.6rem;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.12);
+  overflow: hidden;
+}
+
+.gerir-celulas-container .cf-foto__progresso span {
+  display: block;
+  height: 100%;
+  background: #c1d3e3;
+  transition: width 0.2s ease;
+}
+
+@media (max-width: 520px) {
+  .gerir-celulas-container .cf-foto {
+    grid-template-columns: 1fr;
+  }
+  .gerir-celulas-container .cf-foto__previa {
+    max-width: 240px;
+  }
 }

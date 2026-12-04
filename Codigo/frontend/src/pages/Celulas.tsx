@@ -4,90 +4,12 @@ import { Link } from "react-router-dom";
 import HeaderHome from "../components/layout/HeaderHome";
 import Footer from "../components/layout/Footer";
 import Icone from "../components/ui/Icone";
-import celulaService, { Celula, getCelulaImageUrl } from "../services/celulaService";
-import heroCelulas from "../assets/celulas/hero-celulas.jpg";
+import celulaService, { Celula } from "../services/celulaService";
+import CartaoCelula, { DIAS, formatarHora, local, lideres, publico } from "../components/celulas/CartaoCelula";
 import "../style/homeModerna.css";
 import "../style/celulasModerna.css";
 
 const INSTAGRAM = "https://www.instagram.com/casadosdiscipulos/";
-
-const DIAS: Record<string, { nome: string; curto: string; ordem: number }> = {
-  domingo: { nome: "Domingo", curto: "Domingo", ordem: 0 },
-  segunda: { nome: "Segunda-feira", curto: "Segunda", ordem: 1 },
-  terça: { nome: "Terça-feira", curto: "Terça", ordem: 2 },
-  quarta: { nome: "Quarta-feira", curto: "Quarta", ordem: 3 },
-  quinta: { nome: "Quinta-feira", curto: "Quinta", ordem: 4 },
-  sexta: { nome: "Sexta-feira", curto: "Sexta", ordem: 5 },
-  sábado: { nome: "Sábado", curto: "Sábado", ordem: 6 },
-};
-
-/** "20:00:00" → "20h"; "20:30:00" → "20h30" */
-function formatarHora(h?: string) {
-  if (!h) return "";
-  const [hh, mm] = String(h).substring(0, 5).split(":");
-  return mm && mm !== "00" ? `${Number(hh)}h${mm}` : `${Number(hh)}h`;
-}
-
-/** Público da célula sem o prefixo: "Célula de Mulheres" → "Mulheres" */
-function publico(c: Celula) {
-  return (c.categoria || "Todos").replace(/^Célula de\s+/i, "").trim();
-}
-
-/** Endereço por extenso, sem abreviar o estado. */
-function local(c: Celula) {
-  if (c.modalidade === "online") return "Encontro online";
-  const e = (c.endereco || "Belo Horizonte, Minas Gerais").trim();
-  return e
-    .replace(/\s*\/\s*MG\b/, ", Minas Gerais")
-    .replace(/\s+-\s+MG\b/, " – Minas Gerais")
-    .replace(/\bapto\.?(?=\s|$)/gi, "apartamento")
-    .replace(/\s+-\s+/g, " – ");
-}
-
-function lideres(c: Celula) {
-  const nomes = c.lideres?.map((l) => l.nome).filter(Boolean) ?? [];
-  if (nomes.length) return nomes.join(" e ");
-  return c.nome_lider || "";
-}
-
-function CartaoCelula({ celula }: { celula: Celula }) {
-  const foto = getCelulaImageUrl(celula.imagem_url) || heroCelulas;
-  const dia = DIAS[celula.dia_reuniao || ""]?.nome || celula.dia_reuniao || "";
-  const hora = formatarHora(celula.horario_reuniao);
-  const lider = lideres(celula);
-  const online = celula.modalidade === "online";
-
-  return (
-    <li className="cl-cartao">
-      <div className="cl-cartao__foto">
-        <img src={foto} alt="" loading="lazy" />
-        <span className="cl-selo">{publico(celula)}</span>
-        {online && <span className="cl-selo cl-selo--online">Online</span>}
-      </div>
-      <div className="cl-cartao__corpo">
-        <h3 className="cl-cartao__nome">{celula.nome}</h3>
-        <ul className="cl-cartao__dados">
-          {(dia || hora) && (
-            <li>
-              <Icone nome="calendario" tamanho={16} />
-              <span>{[dia, hora].filter(Boolean).join(", às ")}</span>
-            </li>
-          )}
-          <li>
-            <Icone nome="mapa" tamanho={16} />
-            <span>{local(celula)}</span>
-          </li>
-          {lider && (
-            <li>
-              <Icone nome="pessoa" tamanho={16} />
-              <span><span className="sr-only">Liderança: </span>{lider}</span>
-            </li>
-          )}
-        </ul>
-      </div>
-    </li>
-  );
-}
 
 const TODOS = "";
 

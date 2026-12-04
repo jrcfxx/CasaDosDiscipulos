@@ -14,6 +14,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { AccessibilityProvider } from "./contexts/AccessibilityContext";
 import SkipLink from "./components/accessibility/SkipLink";
 import AccessibilityBar from "./components/accessibility/AccessibilityBar";
+import RolarAoTopo from "./components/layout/RolarAoTopo";
 
 // Links antigos "/#/caminho" → "/caminho" (antes de o roteador ler a URL)
 migrarLinkHash();
@@ -30,6 +31,7 @@ if (import.meta.env.DEV) {
 root.render(
   <React.StrictMode>
     <BrowserRouter>
+      <RolarAoTopo />
       <AuthProvider>
         <AccessibilityProvider>
           <SkipLink />

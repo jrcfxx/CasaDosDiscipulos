@@ -1,4 +1,5 @@
 import CelulaModel from "../models/CelulaModel.js";
+import CelulaFotoService from "./CelulaFotoService.js";
 import { NotFoundError, ValidationError } from "../utils/AppError.js";
 
 /**
@@ -144,8 +145,10 @@ const CelulaService = {
    * @returns {Promise<void>}
    */
   async delete(id) {
-    await this.getById(id);
+    const celula = await this.getById(id);
     await CelulaModel.delete(id);
+    // A foto enviada para esta célula não é usada por mais ninguém
+    await CelulaFotoService.apagarArquivoDa(celula?.imagem_url);
   },
 };
 

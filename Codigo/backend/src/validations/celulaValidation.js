@@ -38,7 +38,7 @@ export const createCelulaSchema = Joi.object({
   local_reuniao: Joi.string().allow(null, "").max(500),
   categoria: Joi.string().allow(null, "").max(120),
   modalidade: Joi.string().valid("presencial", "online", "hibrido").allow(null, ""),
-  imagem_url: Joi.string().allow(null, "").max(500),
+  imagem_url: Joi.string().allow(null, "").max(500).pattern(/^\/uploads\/(?!.*\.\.)[A-Za-z0-9._\/-]+$/).messages({ "string.pattern.base": "A foto da célula deve ser enviada pelo botão de foto." }),
   gd_mae: Joi.string().allow(null, "").max(100),
   ativa: Joi.boolean().default(true),
 })
@@ -72,7 +72,7 @@ export const updateCelulaSchema = Joi.object({
   local_reuniao: Joi.string().allow(null, "").max(500),
   categoria: Joi.string().allow(null, "").max(120),
   modalidade: Joi.string().valid("presencial", "online", "hibrido").allow(null, ""),
-  imagem_url: Joi.string().allow(null, "").max(500),
+  imagem_url: Joi.string().allow(null, "").max(500).pattern(/^\/uploads\/(?!.*\.\.)[A-Za-z0-9._\/-]+$/).messages({ "string.pattern.base": "A foto da célula deve ser enviada pelo botão de foto." }),
   gd_mae: Joi.string().allow(null, "").max(100),
 
   ativa: Joi.boolean(),

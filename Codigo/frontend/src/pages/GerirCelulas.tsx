@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../style/GerirCelulas.css";
 
 import Header from "../components/layout/Header";
@@ -6,7 +6,9 @@ import Footer from "../components/layout/Footer";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import Toast from "../components/ui/Toast";
 
-import celulaService, { Celula, CelulaCreateUpdate } from "../services/celulaService";
+import celulaService, { Celula, CelulaCreateUpdate, getCelulaImageUrl } from "../services/celulaService";
+import CartaoCelula, { FOTO_PADRAO_CELULA } from "../components/celulas/CartaoCelula";
+import { getErrorMessage } from "../utils/errorUtils";
 import { showAllUsers } from "../services/usuario";
 import { useAcao } from "../hooks/useAcao";
 import BotaoCarregando from "../components/ui/BotaoCarregando";
@@ -16,6 +18,30 @@ import Icone from "../components/ui/Icone";
 
 interface CelulaModal extends CelulaCreateUpdate {
   id_celula?: number;
+}
+
+const TIPOS_FOTO = ["image/jpeg", "image/png", "image/webp"];
+const FOTO_MAX_MB = 15;
+const FOTO_MIN_LADO = 800;
+
+/** Confere a foto no navegador antes de enviar (o servidor confere de novo). */
+function conferirFoto(arquivo: File): Promise<string | null> {
+  if (!TIPOS_FOTO.includes(arquivo.type)) return Promise.resolve("Escolha uma foto em JPG, PNG ou WebP.");
+  if (arquivo.size > FOTO_MAX_MB * 1024 * 1024) return Promise.resolve(`A foto passa de ${FOTO_MAX_MB} MB. Escolha uma menor.`);
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const lado = Math.max(img.naturalWidth, img.naturalHeight);
+      resolve(lado < FOTO_MIN_LADO ? `Essa foto é pequena demais (${img.naturalWidth}×${img.naturalHeight}). Use uma com pelo menos ${FOTO_MIN_LADO} pixels no lado maior.` : null);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve("Não foi possível abrir essa foto. Tente outra.");
+    };
+    img.src = url;
+  });
 }
 
 const DIAS_SEMANA = [
@@ -49,6 +75,37 @@ export default function GerirCelulas() {
   const [toast, setToast] = useState<string | null>(null);
   const [toastVariant, setToastVariant] = useState<"success" | "error" | "info">("info");
   const [buscaLider, setBuscaLider] = useState("");
+  // Foto do cartão na página Células: só vai para o site ao salvar
+  const [fotoNova, setFotoNova] = useState<{ arquivo: File; url: string } | null>(null);
+  const [tirarFoto, setTirarFoto] = useState(false);
+  const [envioFoto, setEnvioFoto] = useState<number | null>(null);
+  const [erroFoto, setErroFoto] = useState<string | null>(null);
+  const inputFoto = useRef<HTMLInputElement>(null);
+
+  const limparFoto = () => {
+    setFotoNova((atual) => {
+      if (atual) URL.revokeObjectURL(atual.url);
+      return null;
+    });
+    setTirarFoto(false);
+    setErroFoto(null);
+    setEnvioFoto(null);
+  };
+
+  const escolherFoto = async (arquivo?: File) => {
+    if (!arquivo) return;
+    const problema = await conferirFoto(arquivo);
+    if (problema) {
+      setErroFoto(problema);
+      return;
+    }
+    setFotoNova((atual) => {
+      if (atual) URL.revokeObjectURL(atual.url);
+      return { arquivo, url: URL.createObjectURL(arquivo) };
+    });
+    setTirarFoto(false);
+    setErroFoto(null);
+  };
 
   useEffect(() => {
     fetchCelulas();
@@ -115,6 +172,7 @@ export default function GerirCelulas() {
       gd_mae: "FLECHA",
       ativa: true,
     });
+    limparFoto();
     setModalAberto(true);
   };
 
@@ -132,12 +190,14 @@ export default function GerirCelulas() {
       gd_mae: c.gd_mae ?? "FLECHA",
       ativa: Boolean(c.ativa),
     });
+    limparFoto();
     setModalAberto(true);
   };
 
   const fecharModal = () => {
     setModalAberto(false);
     setBuscaLider("");
+    limparFoto();
   };
 
   const handleChange = (campo: keyof CelulaModal, valor: string | number | boolean | number[]) => {
@@ -175,19 +235,34 @@ export default function GerirCelulas() {
       horario_reuniao: celulaModal.horario_reuniao || null,
       categoria: celulaModal.categoria?.trim() || null,
       modalidade: celulaModal.modalidade || "presencial",
-      imagem_url: celulaModal.imagem_url?.trim() || null,
       gd_mae: celulaModal.gd_mae?.trim() || null,
       ativa: celulaModal.ativa ?? true,
     };
 
     try {
-      if (celulaModal.id_celula) {
-        await celulaService.update(celulaModal.id_celula, payload);
-        showToast("Célula atualizada com sucesso!", "success");
+      let id = celulaModal.id_celula;
+      if (id) {
+        await celulaService.update(id, payload);
       } else {
-        await celulaService.create(payload);
-        showToast("Célula criada com sucesso!", "success");
+        id = (await celulaService.create(payload)).id_celula;
       }
+      // Foto: depois dos dados, porque a célula nova só tem número depois de criada
+      try {
+        if (id && fotoNova) {
+          setEnvioFoto(0);
+          await celulaService.trocarFoto(id, fotoNova.arquivo, setEnvioFoto);
+        } else if (id && tirarFoto) {
+          await celulaService.removerFoto(id);
+        }
+      } catch (errFoto) {
+        await fetchCelulas();
+        setCelulaModal((prev) => ({ ...prev, id_celula: id }));
+        setEnvioFoto(null);
+        setErroFoto(getErrorMessage(errFoto, "Não foi possível enviar a foto."));
+        showToast("Os dados foram salvos, mas a foto não. Veja o aviso na foto e tente de novo.", "error");
+        return;
+      }
+      showToast(celulaModal.id_celula ? "Célula atualizada com sucesso!" : "Célula criada com sucesso!", "success");
       await fetchCelulas();
       fecharModal();
     } catch (err: unknown) {
@@ -233,7 +308,6 @@ export default function GerirCelulas() {
         horario_reuniao: horario,
         categoria: c.categoria ?? null,
         modalidade: c.modalidade ?? null,
-        imagem_url: c.imagem_url ?? null,
         gd_mae: c.gd_mae ?? null,
         ativa: !c.ativa,
       };
@@ -295,7 +369,17 @@ export default function GerirCelulas() {
               <tbody>
                 {celulasFiltradas.map((celula) => (
                   <tr key={celula.id_celula} className={!celula.ativa ? "celula-inativa" : ""}>
-                    <td>{celula.nome}</td>
+                    <td>
+                      <span className="celula-nome">
+                        <img
+                          className="celula-miniatura"
+                          src={getCelulaImageUrl(celula.imagem_url) || FOTO_PADRAO_CELULA}
+                          alt=""
+                          loading="lazy"
+                        />
+                        {celula.nome}
+                      </span>
+                    </td>
                     <td>{celula.categoria || "-"}</td>
                     <td>{celula.nome_lider || "-"}</td>
                     <td>
@@ -312,6 +396,7 @@ export default function GerirCelulas() {
                       </span>
                     </td>
                     <td className="acoes">
+                      <div className="acoes-botoes">
                       <button
                         className="btn-edit"
                         onClick={() => abrirModalEdicao(celula)}
@@ -330,6 +415,7 @@ export default function GerirCelulas() {
                       >
                         Excluir
                       </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -369,6 +455,71 @@ export default function GerirCelulas() {
             </div>
 
             <div className="modal-content">
+              <section className="cf-foto" aria-labelledby="cf-foto-titulo">
+                <div className="cf-foto__previa">
+                  <CartaoCelula
+                    como="div"
+                    celula={{
+                      ...celulaModal,
+                      nome: celulaModal.nome || "",
+                      imagem_url: tirarFoto ? null : celulaModal.imagem_url,
+                      lideres: lideres.filter((l) => (celulaModal.id_lideres ?? []).includes(l.id_usuario)),
+                    }}
+                    fotoUrl={fotoNova?.url}
+                  />
+                  {(fotoNova || tirarFoto) && <span className="cf-foto__aviso">Prévia · vai para o site ao salvar</span>}
+                </div>
+                <div className="cf-foto__texto">
+                  <h3 id="cf-foto-titulo">Foto na página Células</h3>
+                  <p>
+                    É assim que esta célula aparece para quem visita o site. A prévia muda enquanto você preenche.
+                  </p>
+                  <input
+                    ref={inputFoto}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                    onChange={(e) => {
+                      escolherFoto(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                  <div className="cf-foto__botoes">
+                    <button type="button" className="cf-botao cf-botao--principal" onClick={() => inputFoto.current?.click()}>
+                      <Icone nome="imagem" tamanho={16} />
+                      {fotoNova || (celulaModal.imagem_url && !tirarFoto) ? "Trocar foto" : "Escolher foto"}
+                    </button>
+                    {fotoNova ? (
+                      <button type="button" className="cf-botao" onClick={limparFoto}>
+                        Desfazer
+                      </button>
+                    ) : celulaModal.imagem_url && !tirarFoto ? (
+                      <button type="button" className="cf-botao" onClick={() => setTirarFoto(true)}>
+                        Usar a foto padrão
+                      </button>
+                    ) : tirarFoto ? (
+                      <button type="button" className="cf-botao" onClick={() => setTirarFoto(false)}>
+                        Desfazer
+                      </button>
+                    ) : null}
+                  </div>
+                  <p className="cf-foto__dica">
+                    JPG, PNG ou WebP até {FOTO_MAX_MB} MB. Prefira foto deitada, clara, com o grupo reunido.
+                    {!celulaModal.imagem_url && !fotoNova && " Sem foto própria, aparece a foto padrão das células."}
+                  </p>
+                  {erroFoto && (
+                    <p className="cf-foto__erro" role="alert">
+                      {erroFoto}
+                    </p>
+                  )}
+                  {envioFoto !== null && (
+                    <div className="cf-foto__progresso" role="progressbar" aria-valuenow={envioFoto} aria-valuemin={0} aria-valuemax={100} aria-label="Enviando a foto">
+                      <span style={{ width: `${envioFoto}%` }} />
+                    </div>
+                  )}
+                </div>
+              </section>
+
               <label htmlFor="celulaModalNome">Nome da célula *</label>
               <input
                 id="celulaModalNome"

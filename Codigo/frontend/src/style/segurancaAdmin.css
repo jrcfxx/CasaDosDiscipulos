@@ -293,9 +293,16 @@
   background: #c9524a;
 }
 
+/* A célula continua sendo célula de tabela (linhas alinhadas); os botões ficam num div dentro */
+.sa-acoes-celula {
+  vertical-align: middle;
+  white-space: nowrap;
+  width: 1%;
+}
+
 .sa-acoes {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.35rem 0.75rem;
 }
