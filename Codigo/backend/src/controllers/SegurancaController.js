@@ -1,5 +1,5 @@
 import knex from "../database/index.js";
-import AuthService from "../services/authService.js";
+import AuthService, { liberarBloqueiosEmMemoria, bloqueiosPorAparelhoAtivos } from "../services/authService.js";
 import SessaoService, { MOTIVOS_REVOGACAO, resolverReferencia } from "../services/SessaoService.js";
 import RegistroSegurancaService, { EVENTOS } from "../services/RegistroSegurancaService.js";
 import NotificacaoModel from "../models/NotificacaoModel.js";
@@ -31,10 +31,25 @@ const SegurancaController = {
         "SELECT COUNT(*) AS sessoes_ativas FROM sessao WHERE revogada_em IS NULL AND expira_em > NOW()"
       );
 
-      const contas_bloqueadas = await knex("usuario")
+      // Pausadas para todos (conta inteira) + pausadas só no aparelho que errou a senha
+      const porAparelho = bloqueiosPorAparelhoAtivos();
+      const linhas = await knex("usuario")
         .where("bloqueado_ate", ">", knex.fn.now())
-        .select("id_usuario", "nome", "email", "tentativas_falhas", "bloqueado_ate")
-        .orderBy("bloqueado_ate", "desc");
+        .modify((q) => {
+          if (porAparelho.size) q.orWhereIn("email", [...porAparelho.keys()]);
+        })
+        .select("id_usuario", "nome", "email", "tentativas_falhas", "bloqueado_ate");
+      const contas_bloqueadas = linhas
+        .map((c) => {
+          const daConta = c.bloqueado_ate && new Date(c.bloqueado_ate) > new Date();
+          const doAparelho = porAparelho.get(String(c.email || "").toLowerCase());
+          return {
+            ...c,
+            escopo: daConta ? "conta" : "aparelho",
+            bloqueado_ate: daConta ? c.bloqueado_ate : new Date(doAparelho).toISOString(),
+          };
+        })
+        .sort((a, b) => new Date(b.bloqueado_ate) - new Date(a.bloqueado_ate));
 
       const admins_sem_2fa = await knex("usuario")
         .where({ tipo: USER_TYPES.ADMIN, ativo: true, totp_ativo: false })
@@ -132,6 +147,8 @@ const SegurancaController = {
         .where({ id_usuario: id })
         .update({ tentativas_falhas: 0, ultima_falha_em: null, bloqueado_ate: null });
       if (!n) throw new NotFoundError("Usuário não encontrado");
+      const { email } = await knex("usuario").where({ id_usuario: id }).first("email");
+      liberarBloqueiosEmMemoria(email);
       await RegistroSegurancaService.registrar(req, {
         evento: EVENTOS.CONTA_DESBLOQUEADA, id_usuario: id, id_ator: req.usuario.id_usuario,
       });

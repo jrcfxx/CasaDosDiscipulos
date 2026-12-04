@@ -3,9 +3,9 @@ import path from "path";
 /**
  * Regras de segurança dos arquivos enviados.
  *
- * Os arquivos ficam em /uploads, no MESMO domínio do site, e o token de login fica no
- * localStorage. Um arquivo que o navegador abra como página (HTML, SVG, XML...) poderia
- * rodar script e roubar a sessão. Por isso:
+ * Os arquivos ficam em /uploads, no MESMO domínio do site. Um arquivo que o navegador abra como
+ * página (HTML, SVG, XML...) rodaria script com a origem do site e poderia agir em nome de quem
+ * está logado (o cookie de sessão vai junto nas chamadas à API). Por isso:
  *   1. no envio, a EXTENSÃO precisa estar na lista (o tipo MIME vem do navegador e é falsificável);
  *   2. na entrega, só extensões desta lista são servidas, com cabeçalhos que impedem execução.
  */

@@ -3,8 +3,10 @@ import multer from "multer";
 import { extensaoPermitida } from "../config/uploadSeguro.js";
 import { otimizarArquivoDeImagem } from "../middlewares/otimizarImagem.js";
 import verificarToken from "../middlewares/authMiddleware.js";
+import limiteUpload from "../middlewares/limiteUpload.js";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -26,10 +28,15 @@ const storage = multer.diskStorage({
     cb(null, uploadDir);
   },
   filename: (req, file, cb) => {
-    // Gera nome único: timestamp-originalname
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    const ext = path.extname(file.originalname);
-    const basename = path.basename(file.originalname, ext);
+    // Gera nome único: nome-original-limpo-timestamp-aleatório (o nome original vem do navegador:
+    // fica só com letras, números, "-" e "_", para não virar caminho nem nome estranho no disco)
+    const uniqueSuffix = Date.now() + "-" + crypto.randomBytes(6).toString("hex");
+    const ext = path.extname(file.originalname || "").toLowerCase();
+    const basename =
+      path.basename(file.originalname || "", path.extname(file.originalname || ""))
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "")
+        .slice(0, 60) || "arquivo";
     const filename = `${basename}-${uniqueSuffix}${ext}`;
     cb(null, filename);
   },
@@ -109,7 +116,7 @@ const upload = multer({
  * POST /api/upload/campo
  * Upload de arquivo para campo personalizado - requer autenticação
  */
-router.post("/campo", verificarToken, (req, res) => {
+router.post("/campo", verificarToken, limiteUpload, (req, res) => {
   upload.single("file")(req, res, async (err) => {
     if (err) {
       console.error("Erro ao fazer upload:", err);

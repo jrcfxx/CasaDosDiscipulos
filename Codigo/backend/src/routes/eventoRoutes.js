@@ -3,6 +3,7 @@ import EventoController from "../controllers/EventoController.js";
 import multer from "multer";
 import otimizarImagem from "../middlewares/otimizarImagem.js";
 import verificarToken from "../middlewares/authMiddleware.js";
+import limiteUpload from "../middlewares/limiteUpload.js";
 import { adminOnly } from "../middlewares/checkRole.js";
 import validate from "../middlewares/validate.js";
 import { createEventoSchema, updateEventoSchema, reordenarEventosSchema } from "../validations/eventoValidation.js";
@@ -56,7 +57,7 @@ const router = Router();
 router.get("/ativos", EventoController.getAtivos);
 
 // Upload de imagem - apenas admin
-router.post("/upload", verificarToken, adminOnly, (req, res, next) => {
+router.post("/upload", verificarToken, adminOnly, limiteUpload, (req, res, next) => {
   upload.single("imagem")(req, res, (err) => {
     if (err) {
       if (err instanceof multer.MulterError) {

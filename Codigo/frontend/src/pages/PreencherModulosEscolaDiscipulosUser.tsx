@@ -252,8 +252,10 @@ const PreencherModulosEscolaDiscipulosUser: React.FC = () => {
       case "link": {
         const videoEmbed = renderVideoEmbed(String(valor), campo.label);
         if (videoEmbed) return videoEmbed;
+        // Só vira link endereço http(s): um texto como "javascript:..." fica como texto
+        if (!/^https?:\/\//i.test(valorStr)) return <span className="modulo-link">{valorStr}</span>;
         return (
-          <a href={String(valor)} target="_blank" rel="noopener noreferrer" className="modulo-link">
+          <a href={valorStr} target="_blank" rel="noopener noreferrer" className="modulo-link">
             {String(valor)}
           </a>
         );

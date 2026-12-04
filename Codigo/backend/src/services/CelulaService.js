@@ -6,6 +6,19 @@ import { NotFoundError, ValidationError } from "../utils/AppError.js";
  * Service para operações relacionadas a células
  * Contém lógica de negócio para gerenciamento de células
  */
+/**
+ * Tira rua e número do endereço: "Rua X, 123 - Bairro" → "Bairro".
+ * Endereço sem número (ex.: "Contagem/MG") já é só a região e fica como está.
+ */
+export function enderecoPublico(endereco) {
+  const e = String(endereco || "").trim();
+  if (!e) return null;
+  if (!/\d/.test(e)) return e;
+  const partes = e.split(/\s+[-–]\s+/);
+  const regiao = partes.length > 1 ? partes[partes.length - 1].trim() : "";
+  return regiao && !/\d/.test(regiao) ? regiao : null;
+}
+
 const CelulaService = {
   /**
    * Busca todas as células
@@ -21,6 +34,28 @@ const CelulaService = {
    */
   async getActive() {
     return CelulaModel.getActive();
+  },
+
+  /**
+   * Lista para a página pública "Células" (sem login): só o que um visitante precisa para escolher.
+   * O endereço vira só o bairro/cidade — rua e número são a casa de alguém e só saem para quem está
+   * logado — e os ids internos dos líderes não saem.
+   */
+  async getPublicas() {
+    const celulas = await CelulaModel.getActive();
+    return celulas.map((c) => ({
+      id_celula: c.id_celula,
+      nome: c.nome,
+      categoria: c.categoria,
+      endereco: enderecoPublico(c.endereco),
+      dia_reuniao: c.dia_reuniao,
+      horario_reuniao: c.horario_reuniao,
+      modalidade: c.modalidade,
+      imagem_url: c.imagem_url,
+      ativa: c.ativa,
+      nome_lider: c.nome_lider ?? null,
+      lideres: (c.lideres || []).map((l) => ({ nome: l.nome })),
+    }));
   },
 
   /**

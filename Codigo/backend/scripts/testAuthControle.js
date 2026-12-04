@@ -63,6 +63,11 @@ export async function testeBloqueio(ctx) {
   ok(erros.slice(0, 4).every((r) => r.status === 401), "4 senhas erradas: resposta normal");
   ok(erros[4].status === 429 && /15 minutos/.test(erros[4].corpo.error || ""), "5ª senha errada pausa a conta por 15 minutos");
   ok((await logar(ctx, u)).status === 429, "durante o bloqueio, nem a senha certa entra");
+  // O bloqueio é do aparelho que errou: o dono, em outra rede, continua entrando
+  const deOutroLugar = await ctx.chamar("POST", "/auth/login", null, { email: u.email, senha: SENHA }, {
+    "User-Agent": UA_WINDOWS, "X-Forwarded-For": "203.0.113.50",
+  });
+  ok(deOutroLugar.status === 200, "quem errou a senha não tranca o dono da conta em outro aparelho");
 
   // E-mail sem conta tem o mesmo comportamento (não revela quem tem cadastro)
   const fantasma = { email: `fantasma.${sufixo}@exemplo.com` };
@@ -79,6 +84,15 @@ export async function testeBloqueio(ctx) {
   ok(resumo.corpo.contas_bloqueadas?.some((c) => c.id_usuario === u.id_usuario), "painel lista a conta bloqueada");
   ok((await chamar("POST", `/seguranca/usuarios/${u.id_usuario}/desbloquear`, ctx.tkAdmin)).status === 200, "admin libera a conta");
   ok((await logar(ctx, u)).status === 200, "depois de liberada, a senha certa entra");
+
+  // Ataque espalhado: 20 erros somando vários IPs pausam a conta inteira
+  const deIp = (n, senha) => ctx.chamar("POST", "/auth/login", null, { email: u.email, senha }, {
+    "User-Agent": UA_WINDOWS, "X-Forwarded-For": `198.51.100.${n}`,
+  });
+  for (let ip = 1; ip <= 4; ip += 1) for (let i = 0; i < 5; i += 1) await deIp(ip, `errada-${ip}-${i}`);
+  ok((await deIp(99, SENHA)).status === 429, "20 erros de vários IPs pausam a conta em todos os aparelhos");
+  ok((await chamar("POST", `/seguranca/usuarios/${u.id_usuario}/desbloquear`, ctx.tkAdmin)).status === 200, "admin libera de novo");
+  ok((await deIp(1, SENHA)).status === 200, "liberar tira também a pausa dos aparelhos");
 }
 
 export async function testeDoisFatores(ctx) {

@@ -2013,12 +2013,21 @@ class EscalaService {
   /**
    * Situação final de cada aviso em espera: "nova" (não estava e agora está), "alterada" (já estava),
    * "removida" (estava e saiu). Entrou e saiu, ou evento que voltou a rascunho: nada a avisar.
+   * @param {number[]|null} idsMinisterios null = todos (admin); lista = só pessoas desses ministérios (líder)
    */
-  async _resolverAvisosPendentes() {
-    const pend = await knex("escala_aviso_pendente as p")
+  async _resolverAvisosPendentes(idsMinisterios = null) {
+    const q = knex("escala_aviso_pendente as p")
       .join("usuario as u", "u.id_usuario", "p.id_usuario")
       .select("p.id", "p.id_usuario", "p.id_escala_evento", "p.existia_antes", "u.nome", "u.ativo")
       .orderBy("p.criado_em", "asc");
+    if (idsMinisterios) {
+      if (!idsMinisterios.length) return [];
+      q.whereIn(
+        "p.id_usuario",
+        knex("usuario_ministerio").whereIn("id_ministerio", idsMinisterios.map(Number)).select("id_usuario")
+      );
+    }
+    const pend = await q;
     const eventos = new Map();
     const atribs = new Map();
     const itens = [];
@@ -2044,9 +2053,17 @@ class EscalaService {
     return itens;
   }
 
+  /** Admin vê todos os avisos; líder, só os das pessoas dos ministérios que lidera */
+  async _escopoAvisos(idUsuarioLogado, tipoUsuario) {
+    if (tipoUsuario === USER_TYPES.ADMIN) return null;
+    if (tipoUsuario !== USER_TYPES.LEADER) throw new ForbiddenError("Apenas a liderança pode enviar os avisos da escala");
+    return this._idsMinisteriosLider(idUsuarioLogado, tipoUsuario);
+  }
+
   /** Quem vai receber o quê se a liderança enviar os avisos agora (não envia nada) */
-  async listarAvisosPendentes() {
-    const itens = (await this._resolverAvisosPendentes()).filter((i) => i.tipo !== "nenhum");
+  async listarAvisosPendentes(idUsuarioLogado, tipoUsuario) {
+    const escopo = await this._escopoAvisos(idUsuarioLogado, tipoUsuario);
+    const itens = (await this._resolverAvisosPendentes(escopo)).filter((i) => i.tipo !== "nenhum");
     const pessoas = new Map();
     for (const i of itens) {
       const pe = pessoas.get(i.id_usuario) || {
@@ -2072,8 +2089,9 @@ class EscalaService {
   }
 
   /** Envia os avisos em espera: cada pessoa recebe no sino o que mudou para ela */
-  async enviarAvisosPendentes() {
-    const resolvidos = await this._resolverAvisosPendentes();
+  async enviarAvisosPendentes(idUsuarioLogado, tipoUsuario) {
+    const escopo = await this._escopoAvisos(idUsuarioLogado, tipoUsuario);
+    const resolvidos = await this._resolverAvisosPendentes(escopo);
     const porPessoa = new Map();
     for (const i of resolvidos) {
       if (i.tipo === "nenhum") continue;

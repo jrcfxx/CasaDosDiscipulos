@@ -12,7 +12,7 @@ import {
   gerarSegredoTotp, verificarCodigoTotp, uriOtpAuth, gerarCodigosRecuperacao, hashCodigoRecuperacao,
 } from "../utils/totp.js";
 import SessaoService, { MOTIVOS_REVOGACAO } from "./SessaoService.js";
-import RegistroSegurancaService, { EVENTOS, descreverDispositivo, userAgentDaRequisicao } from "./RegistroSegurancaService.js";
+import RegistroSegurancaService, { EVENTOS, descreverDispositivo, userAgentDaRequisicao, ipDaRequisicao } from "./RegistroSegurancaService.js";
 
 export const JWT_ALGORITMO = "HS256";
 /** Custo do bcrypt. Senhas com custo menor são refeitas no próximo login (sem a pessoa perceber). */
@@ -21,33 +21,79 @@ export const BCRYPT_CUSTO = 12;
 const DESAFIO_2FA_SEG = 5 * 60;
 
 /**
- * Bloqueio temporário por senha errada (vale também para código 2FA errado):
- * a cada 5 erros seguidos a conta fica bloqueada — 15 min na 1ª vez, 1 hora a partir da 2ª.
+ * Bloqueio temporário por senha errada (vale também para código 2FA errado), em dois níveis:
+ *  - por aparelho (conta + IP): 5 erros seguidos pausam só quem está errando — 15 min, 1 hora na reincidência.
+ *    Assim um estranho que sabe o e-mail de alguém não consegue trancar o dono da conta para fora.
+ *  - pela conta toda: 20 erros seguidos (somando todos os IPs) pausam a conta para todos. Só acontece num
+ *    ataque espalhado por muitos IPs; aí proteger a senha vale mais que o incômodo.
  * Sem erros por 24 h a contagem recomeça. Acertar a senha zera.
  */
-export const BLOQUEIO = Object.freeze({ tentativas: 5, minutos: 15, minutosReincidente: 60 });
+export const BLOQUEIO = Object.freeze({ tentativas: 5, tentativasConta: 20, minutos: 15, minutosReincidente: 60 });
 
 // Hash fixo para comparar quando o e-mail não existe: o tempo de resposta fica igual
 // e não dá para descobrir quais e-mails têm conta.
 const HASH_FALSO = bcrypt.hashSync("conta-inexistente", BCRYPT_CUSTO);
 
+/** Contadores em memória: { n, ultima, ate } por chave. Limitados para não crescer sem fim. */
+function contadorEmMemoria() {
+  const mapa = new Map();
+  return {
+    /** Conta um erro; devolve os minutos de bloqueio aplicados agora (0 = não bloqueou) */
+    falha(chave, limite) {
+      const agora = Date.now();
+      if (mapa.size > 20000) mapa.clear();
+      const atual = mapa.get(chave);
+      const n = atual && agora - atual.ultima < 24 * 3600e3 ? atual.n + 1 : 1;
+      const minutos = n % limite === 0 ? (n > limite ? BLOQUEIO.minutosReincidente : BLOQUEIO.minutos) : 0;
+      mapa.set(chave, { n, ultima: agora, ate: minutos ? agora + minutos * 60e3 : atual?.ate || 0 });
+      return minutos;
+    },
+    /** Minutos que faltam de bloqueio (0 = livre) */
+    bloqueio(chave) {
+      const atual = mapa.get(chave);
+      return atual && atual.ate > Date.now() ? Math.ceil((atual.ate - Date.now()) / 60e3) : 0;
+    },
+    zerar(chave) {
+      mapa.delete(chave);
+    },
+    /** Chaves com bloqueio em andamento: [{ chave, ate }] */
+    ativos() {
+      const agora = Date.now();
+      return [...mapa.entries()].filter(([, v]) => v.ate > agora).map(([chave, v]) => ({ chave, ate: v.ate }));
+    },
+    /** Apaga todas as chaves que começam com o prefixo (ex.: todos os IPs de um e-mail) */
+    zerarPrefixo(prefixo) {
+      for (const k of mapa.keys()) if (k.startsWith(prefixo)) mapa.delete(k);
+    },
+  };
+}
+
+/** Erros por conta + IP (contas que existem e que não existem: a resposta é igual para as duas) */
+const falhasPorAparelho = contadorEmMemoria();
 /**
- * E-mails sem conta também "bloqueiam" depois de 5 erros (só em memória). Assim a mensagem de bloqueio
+ * E-mails sem conta também "bloqueiam" no nível da conta (só em memória). Assim a mensagem de bloqueio
  * aparece igual para contas que existem e que não existem — ninguém descobre quem tem conta.
  */
-const falhasSemConta = new Map();
-function falhaSemConta(email) {
-  const agora = Date.now();
-  if (falhasSemConta.size > 5000) falhasSemConta.clear();
-  const atual = falhasSemConta.get(email);
-  const n = atual && agora - atual.ultima < 24 * 3600e3 ? atual.n + 1 : 1;
-  const minutos = n % BLOQUEIO.tentativas === 0 ? (n > BLOQUEIO.tentativas ? BLOQUEIO.minutosReincidente : BLOQUEIO.minutos) : 0;
-  falhasSemConta.set(email, { n, ultima: agora, ate: minutos ? agora + minutos * 60e3 : atual?.ate || 0 });
-  return minutos;
+const falhasSemConta = contadorEmMemoria();
+
+const chaveAparelho = (email, req) => `${String(email || "").trim().toLowerCase()}|${ipDaRequisicao(req) || "?"}`;
+
+/** Para o painel: e-mail → fim do bloqueio mais longo entre os aparelhos pausados agora */
+export function bloqueiosPorAparelhoAtivos() {
+  const porEmail = new Map();
+  for (const { chave, ate } of falhasPorAparelho.ativos()) {
+    const email = chave.slice(0, chave.lastIndexOf("|"));
+    porEmail.set(email, Math.max(porEmail.get(email) || 0, ate));
+  }
+  return porEmail;
 }
-function bloqueioSemConta(email) {
-  const atual = falhasSemConta.get(email);
-  return atual && atual.ate > Date.now() ? Math.ceil((atual.ate - Date.now()) / 60e3) : 0;
+
+/** O administrador liberou a conta: tira também os bloqueios por aparelho */
+export function liberarBloqueiosEmMemoria(email) {
+  const e = String(email || "").trim().toLowerCase();
+  if (!e) return;
+  falhasPorAparelho.zerarPrefixo(`${e}|`);
+  falhasSemConta.zerar(e);
 }
 
 function mensagemBloqueio(minutos) {
@@ -88,8 +134,13 @@ async function minutosBloqueado(id_usuario) {
   return Number(linhas?.[0]?.minutos || 0);
 }
 
-/** Conta mais um erro; bloqueia ao chegar no limite. @returns {Promise<number>} minutos de bloqueio aplicados (0 = não bloqueou) */
+/**
+ * Conta mais um erro (no aparelho e na conta); bloqueia ao chegar em algum limite.
+ * @returns {Promise<number>} minutos de bloqueio aplicados (0 = não bloqueou)
+ */
 async function registrarFalha(usuario, req, motivo) {
+  const minutosAparelho = falhasPorAparelho.falha(chaveAparelho(usuario.email, req), BLOQUEIO.tentativas);
+
   await knex("usuario")
     .where({ id_usuario: usuario.id_usuario })
     .update({
@@ -103,27 +154,38 @@ async function registrarFalha(usuario, req, motivo) {
     detalhes: { motivo, tentativa: n },
   });
 
-  if (n % BLOQUEIO.tentativas !== 0) return 0;
-  const minutos = n > BLOQUEIO.tentativas ? BLOQUEIO.minutosReincidente : BLOQUEIO.minutos;
+  if (n % BLOQUEIO.tentativasConta !== 0) {
+    if (minutosAparelho) {
+      // Só quem errou fica pausado; o dono da conta, em outro aparelho, continua entrando
+      await RegistroSegurancaService.registrar(req, {
+        evento: EVENTOS.CONTA_BLOQUEADA, resultado: "bloqueado", id_usuario: usuario.id_usuario, email: usuario.email,
+        detalhes: { minutos: minutosAparelho, tentativas: n, escopo: "aparelho" },
+      });
+    }
+    return minutosAparelho;
+  }
+
+  const minutos = n > BLOQUEIO.tentativasConta ? BLOQUEIO.minutosReincidente : BLOQUEIO.minutos;
   await knex("usuario")
     .where({ id_usuario: usuario.id_usuario })
     .update({ bloqueado_ate: knex.raw("NOW() + INTERVAL ? MINUTE", [minutos]) });
   await RegistroSegurancaService.registrar(req, {
     evento: EVENTOS.CONTA_BLOQUEADA, resultado: "bloqueado", id_usuario: usuario.id_usuario, email: usuario.email,
-    detalhes: { minutos, tentativas: n },
+    detalhes: { minutos, tentativas: n, escopo: "conta" },
   });
   await NotificacaoModel.create({
     id_usuario: usuario.id_usuario,
     tipo: "seguranca",
     titulo: "Acesso à sua conta pausado",
     mensagem:
-      `Erraram a senha da sua conta ${n} vezes seguidas, então o acesso ficou pausado por ${minutos} minutos. ` +
+      `Erraram a senha da sua conta ${n} vezes seguidas, de vários lugares, então o acesso ficou pausado por ${minutos} minutos. ` +
       "Se não foi você, troque sua senha em Perfil → Segurança.",
   }).catch(() => {});
-  return minutos;
+  return Math.max(minutos, minutosAparelho);
 }
 
-async function zerarFalhas(id_usuario) {
+async function zerarFalhas(id_usuario, email, req) {
+  if (email) falhasPorAparelho.zerar(chaveAparelho(email, req));
   await knex("usuario").where({ id_usuario }).update({ tentativas_falhas: 0, ultima_falha_em: null, bloqueado_ate: null });
 }
 
@@ -198,7 +260,10 @@ const AuthService = {
     const usuario = await UsuarioModel.getByEmail(emailNormalizado);
 
     // Bloqueada: nem confere a senha (não dá para continuar tentando durante o bloqueio)
-    const bloqueio = usuario ? await minutosBloqueado(usuario.id_usuario) : bloqueioSemConta(emailNormalizado);
+    const bloqueio = Math.max(
+      falhasPorAparelho.bloqueio(chaveAparelho(emailNormalizado, req)),
+      usuario ? await minutosBloqueado(usuario.id_usuario) : falhasSemConta.bloqueio(emailNormalizado)
+    );
     if (bloqueio > 0) {
       await RegistroSegurancaService.registrar(req, {
         evento: EVENTOS.LOGIN, resultado: "bloqueado", id_usuario: usuario?.id_usuario, email: emailNormalizado,
@@ -213,7 +278,10 @@ const AuthService = {
       if (usuario) {
         minutos = await registrarFalha(usuario, req, "senha_incorreta");
       } else {
-        minutos = falhaSemConta(emailNormalizado);
+        minutos = Math.max(
+          falhasPorAparelho.falha(chaveAparelho(emailNormalizado, req), BLOQUEIO.tentativas),
+          falhasSemConta.falha(emailNormalizado, BLOQUEIO.tentativasConta)
+        );
         await RegistroSegurancaService.registrar(req, {
           evento: EVENTOS.LOGIN, resultado: "falha", email: emailNormalizado, detalhes: { motivo: "conta_inexistente" },
         });
@@ -250,7 +318,7 @@ const AuthService = {
       return { precisa2fa: true, desafio, validadeSeg: DESAFIO_2FA_SEG };
     }
 
-    await zerarFalhas(usuario.id_usuario);
+    await zerarFalhas(usuario.id_usuario, usuario.email, req);
     return concluirLogin(usuario, req);
   },
 
@@ -268,7 +336,10 @@ const AuthService = {
     if (!usuario || !usuario.ativo || !usuario.totp_ativo || Number(usuario.sessao_versao || 0) !== Number(dados.sv)) {
       throw new UnauthorizedError("Entre com sua senha de novo.");
     }
-    const bloqueio = await minutosBloqueado(usuario.id_usuario);
+    const bloqueio = Math.max(
+      falhasPorAparelho.bloqueio(chaveAparelho(usuario.email, req)),
+      await minutosBloqueado(usuario.id_usuario)
+    );
     if (bloqueio > 0) throw new TooManyRequestsError(mensagemBloqueio(bloqueio));
 
     if (!(await conferirSegundoFator(usuario, codigo, req))) {
@@ -277,7 +348,7 @@ const AuthService = {
       throw new ValidationError("Código incorreto ou vencido. Confira no aplicativo e tente de novo.");
     }
 
-    await zerarFalhas(usuario.id_usuario);
+    await zerarFalhas(usuario.id_usuario, usuario.email, req);
     const atualizado = await knex("usuario").where({ id_usuario: usuario.id_usuario }).first();
     return concluirLogin(atualizado, req, { dois_fatores: true });
   },

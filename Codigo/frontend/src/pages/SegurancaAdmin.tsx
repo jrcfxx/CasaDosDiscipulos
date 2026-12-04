@@ -146,7 +146,7 @@ function Alertas({
         <section className="sa-cartao sa-cartao--alerta" aria-labelledby="sa-bloqueadas">
           <h2 id="sa-bloqueadas"><Icone nome="cadeado" tamanho={18} /> Contas com acesso pausado</h2>
           <p>
-            Erraram a senha 5 vezes seguidas. O acesso volta sozinho no horário indicado. Libere antes só se a própria
+            Erraram a senha 5 vezes seguidas no mesmo aparelho (pausa só ele) ou 20 vezes somando vários lugares (pausa a conta toda). O acesso volta sozinho no horário indicado. Libere antes só se a própria
             pessoa confirmar que foi ela (se esqueceu a senha, use “Redefinir senha” em Gerenciar Usuários).
           </p>
           <ul className="sa-lista">
@@ -154,7 +154,11 @@ function Alertas({
               <li key={c.id_usuario} className="sa-linha">
                 <div className="sa-linha__info">
                   <strong>{c.nome}</strong>
-                  <span>{c.email} · {c.tentativas_falhas} tentativas · volta {formatarDataHora(c.bloqueado_ate)}</span>
+                  <span>
+                    {c.email} · {c.tentativas_falhas} tentativas ·{" "}
+                    {c.escopo === "aparelho" ? "pausada só no aparelho que errou · " : "pausada em todos os aparelhos · "}
+                    volta {formatarDataHora(c.bloqueado_ate)}
+                  </span>
                 </div>
                 <button type="button" className="sc-btn sc-btn--contorno" onClick={() => liberar(c.id_usuario, c.nome)}>
                   Liberar agora

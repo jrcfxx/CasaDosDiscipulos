@@ -84,7 +84,9 @@ services:
     container_name: casadiscipulos_mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      # Senha do root separada da senha do app (DB_ROOT_PASSWORD no .env). Só vale ao CRIAR o banco:
+      # num banco que já existe, troque a do root pelo próprio MySQL (ALTER USER 'root'@'%' ...).
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-${DB_PASSWORD}}
       MYSQL_DATABASE: ${DB_NAME}
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}

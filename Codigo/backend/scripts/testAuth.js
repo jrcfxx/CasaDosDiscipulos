@@ -65,6 +65,7 @@ function testeRegrasDeSenha() {
 
 async function testeApi() {
   const app = express();
+  app.set("trust proxy", 1); // como em produção (atrás do nginx): o IP vem do X-Forwarded-For
   app.use(express.json());
   app.use("/api/auth", authRoutes);
   app.use("/api/usuarios", usuarioRoutes);

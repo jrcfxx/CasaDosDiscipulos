@@ -6,6 +6,7 @@ import multer from "multer";
 import { otimizarArquivoDeImagem } from "../middlewares/otimizarImagem.js";
 import FalaAiController from "../controllers/FalaAiController.js";
 import verificarToken from "../middlewares/authMiddleware.js";
+import limiteUpload from "../middlewares/limiteUpload.js";
 import { adminAndLeader, authenticatedOnly } from "../middlewares/checkRole.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -51,7 +52,7 @@ router.get("/posts/:id", FalaAiController.getPost);
 router.post("/posts", adminAndLeader, FalaAiController.criarPost);
 
 // Upload de imagem para post (admin e líder)
-router.post("/upload", adminAndLeader, (req, res) => {
+router.post("/upload", adminAndLeader, limiteUpload, (req, res) => {
   upload.single("imagem")(req, res, async (err) => {
     if (err) {
       if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {

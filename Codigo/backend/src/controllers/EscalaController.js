@@ -393,7 +393,7 @@ class EscalaController {
 
   async avisosPendentes(req, res, next) {
     try {
-      res.json(await EscalaService.listarAvisosPendentes());
+      res.json(await EscalaService.listarAvisosPendentes(req.usuario?.id_usuario, req.usuario?.tipo));
     } catch (err) {
       next(err);
     }
@@ -401,7 +401,7 @@ class EscalaController {
 
   async enviarAvisosPendentes(req, res, next) {
     try {
-      res.json(await EscalaService.enviarAvisosPendentes());
+      res.json(await EscalaService.enviarAvisosPendentes(req.usuario?.id_usuario, req.usuario?.tipo));
     } catch (err) {
       next(err);
     }

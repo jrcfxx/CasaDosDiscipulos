@@ -2,7 +2,7 @@ import "./config/timezone.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { rateLimit } from "express-rate-limit";
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import dotenv from "dotenv";
 import path from "path";
 import { protegerUploads } from "./config/uploadSeguro.js";
@@ -86,15 +86,17 @@ app.use("/api/auth/login", authLimiter); // inclui /api/auth/login/2fa
 app.use("/api/auth/senha", authLimiter);
 app.use("/api/auth/2fa", authLimiter);
 
-// Limite por conta (além do limite por IP): impede testar várias senhas de um mesmo e-mail
-// a partir de muitas conexões. Só conta tentativas que falharam.
+// Limite por conta + IP (além do limite por IP): impede testar várias senhas de um mesmo e-mail.
+// Inclui o IP para que um estranho não consiga trancar o dono da conta; ataques espalhados por muitos
+// IPs são barrados pelo bloqueio da conta inteira (ver BLOQUEIO em services/authService.js).
+// Só conta tentativas que falharam.
 const loginPorContaLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: process.env.NODE_ENV === "production" ? 10 : 200,
   skipSuccessfulRequests: true,
   // Só o passo da senha (o do código 2FA não tem e-mail no corpo e já conta no bloqueio da conta)
   skip: (req) => req.path !== "/",
-  keyGenerator: (req) => `conta:${String(req.body?.email || "").trim().toLowerCase()}`,
+  keyGenerator: (req) => `conta:${String(req.body?.email || "").trim().toLowerCase()}|${ipKeyGenerator(req.ip || "")}`,
   message: { error: "Muitas tentativas para esta conta. Aguarde 15 minutos ou fale com a secretaria." },
 });
 app.use("/api/auth/login", loginPorContaLimiter);
@@ -179,6 +181,11 @@ app.use("/api/fala-ai", falaAiRoutes);
 
 // Painel de segurança (admin): registro de acessos, sessões, bloqueios
 app.use("/api/seguranca", segurancaRoutes);
+
+// Rota da API que não existe: resposta em JSON (a página HTML padrão do Express revela o framework)
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: "Rota não encontrada" });
+});
 
 // Middleware de tratamento de erros deve vir por último
 app.use(errorHandler);

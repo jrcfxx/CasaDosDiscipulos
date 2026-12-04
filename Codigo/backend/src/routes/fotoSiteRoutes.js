@@ -4,6 +4,7 @@ import verificarToken from "../middlewares/authMiddleware.js";
 import { adminOnly } from "../middlewares/checkRole.js";
 import validate from "../middlewares/validate.js";
 import receberFoto from "../middlewares/receberFoto.js";
+import limiteUpload from "../middlewares/limiteUpload.js";
 import FotoSiteService from "../services/FotoSiteService.js";
 import { ValidationError } from "../utils/AppError.js";
 
@@ -41,7 +42,7 @@ router.get("/admin", verificarToken, adminOnly, async (req, res, next) => {
   }
 });
 
-router.post("/:chave", verificarToken, adminOnly, receberFoto, async (req, res, next) => {
+router.post("/:chave", verificarToken, adminOnly, limiteUpload, receberFoto, async (req, res, next) => {
   try {
     const { error, value } = ajusteSchema.validate(req.body || {}, { stripUnknown: true });
     if (error) throw new ValidationError(error.details[0].message);

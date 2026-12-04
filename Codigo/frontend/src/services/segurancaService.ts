@@ -44,7 +44,8 @@ export interface ConfiguracaoDoisFatores {
 export interface ResumoSeguranca {
   ultimas_24h: { logins: number; falhas: number; bloqueios: number; acessos_negados: number };
   sessoes_ativas: number;
-  contas_bloqueadas: Array<{ id_usuario: number; nome: string; email: string; tentativas_falhas: number; bloqueado_ate: string }>;
+  /** escopo "conta" = pausada para todos; "aparelho" = só no aparelho/rede que errou a senha */
+  contas_bloqueadas: Array<{ id_usuario: number; nome: string; email: string; tentativas_falhas: number; bloqueado_ate: string; escopo?: "conta" | "aparelho" }>;
   admins_sem_2fa: Array<{ id_usuario: number; nome: string; email: string }>;
   ips_suspeitos: Array<{ ip: string; falhas: number; contas: number; ultima: string }>;
   logins_por_dia: Array<{ dia: string; sucesso: number; falha: number }>;

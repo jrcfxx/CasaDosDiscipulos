@@ -76,7 +76,7 @@ async function main() {
   // 2) Escalar em rascunho: sem aviso em espera
   await EscalaService.addAtribuicao(areaA.id_escala_area, p1.id_usuario, admin.id_usuario, ADMIN, {});
   await EscalaService.addAtribuicao(areaB.id_escala_area, p2.id_usuario, admin.id_usuario, ADMIN, {});
-  let pend = await EscalaService.listarAvisosPendentes();
+  let pend = await EscalaService.listarAvisosPendentes(null, USER_TYPES.ADMIN);
   ok(!pend.pessoas.some((x) => [p1.id_usuario, p2.id_usuario].includes(x.id_usuario)), "escalar em rascunho não gera aviso");
 
   // 3) Resumo e publicação só do ministério A
@@ -97,25 +97,25 @@ async function main() {
 
   // 5) Mudança em área publicada fica em espera (e junta várias mudanças)
   await EscalaService.addAtribuicao(areaA.id_escala_area, p3.id_usuario, admin.id_usuario, ADMIN, {});
-  pend = await EscalaService.listarAvisosPendentes();
+  pend = await EscalaService.listarAvisosPendentes(null, USER_TYPES.ADMIN);
   let item = pend.pessoas.find((x) => x.id_usuario === p3.id_usuario);
   ok(item?.itens[0]?.tipo === "nova", "pessoa nova aparece como 'nova' nos avisos em espera");
   const atrib2 = await knex("escala_atribuicao").where({ id_escala_area: areaA.id_escala_area, id_usuario: p3.id_usuario }).first();
   await EscalaService.removeAtribuicao(atrib2.id_escala_atribuicao, admin.id_usuario, ADMIN);
-  pend = await EscalaService.listarAvisosPendentes();
+  pend = await EscalaService.listarAvisosPendentes(null, USER_TYPES.ADMIN);
   ok(!pend.pessoas.some((x) => x.id_usuario === p3.id_usuario), "entrou e saiu: nada a avisar");
   await EscalaService.addAtribuicao(areaA.id_escala_area, p3.id_usuario, admin.id_usuario, ADMIN, {});
   const atrib1 = await knex("escala_atribuicao").where({ id_escala_area: areaA.id_escala_area, id_usuario: p1.id_usuario }).first();
   await EscalaService.removeAtribuicao(atrib1.id_escala_atribuicao, admin.id_usuario, ADMIN);
-  pend = await EscalaService.listarAvisosPendentes();
+  pend = await EscalaService.listarAvisosPendentes(null, USER_TYPES.ADMIN);
   ok(pend.pessoas.find((x) => x.id_usuario === p1.id_usuario)?.itens[0]?.tipo === "removida", "quem já estava e saiu aparece como 'removida'");
 
   // 6) Enviar avisos: limpa a fila e cria o sino
   const antes = Number((await knex("notificacao").where({ id_escala_evento: ev.id_escala_evento }).count({ n: "*" }))[0].n);
-  const env = await EscalaService.enviarAvisosPendentes();
+  const env = await EscalaService.enviarAvisosPendentes(null, USER_TYPES.ADMIN);
   const depois = Number((await knex("notificacao").where({ id_escala_evento: ev.id_escala_evento }).count({ n: "*" }))[0].n);
   ok(env.pessoas >= 2 && depois - antes >= 2, `enviar avisos notifica as pessoas (${env.pessoas}; sino +${depois - antes})`);
-  pend = await EscalaService.listarAvisosPendentes();
+  pend = await EscalaService.listarAvisosPendentes(null, USER_TYPES.ADMIN);
   ok(!pend.pessoas.some((x) => [p1.id_usuario, p3.id_usuario].includes(x.id_usuario)), "fila de espera esvaziada");
 
   // 7) Líder só publica o seu ministério

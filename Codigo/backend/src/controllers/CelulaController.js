@@ -36,6 +36,15 @@ const CelulaController = {
    * Lista células ativas
    * GET /api/celula/ativas
    */
+  /** GET /api/celula/publicas — página pública, sem login (sem rua/número nem ids) */
+  async publicas(req, res, next) {
+    try {
+      res.status(HTTP_STATUS.OK).json(await CelulaService.getPublicas());
+    } catch (error) {
+      next(error);
+    }
+  },
+
   async active(req, res, next) {
     try {
       const celulas = await CelulaService.getActive();
