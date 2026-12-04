@@ -1,8 +1,19 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import knex from "../database/index.js";
 import FalaAiPostModel from "../models/FalaAiPostModel.js";
 import FalaAiComentarioModel from "../models/FalaAiComentarioModel.js";
 import NotificacaoModel from "../models/NotificacaoModel.js";
 import { NotFoundError, ValidationError, ForbiddenError } from "../utils/AppError.js";
+
+const TIPO = "palavra_do_dia";
+const PASTA_IMAGENS = path.join(process.cwd(), "uploads", "fala-ai");
+
+/** Apaga a imagem enviada para o post (só arquivos da pasta do Fala Aí) */
+async function apagarImagem(url) {
+  const m = /^\/uploads\/fala-ai\/([\w.-]+)$/.exec(url || "");
+  if (m) await fs.unlink(path.join(PASTA_IMAGENS, m[1])).catch(() => {});
+}
 
 class FalaAiService {
   async listarPosts(limit = 20, offset = 0) {
@@ -24,8 +35,9 @@ class FalaAiService {
   }
 
   async criarPost(dados, idUsuario) {
-    if (!dados.tipo || !["devocional", "palavra_do_dia"].includes(dados.tipo)) {
-      throw new ValidationError("Tipo deve ser devocional ou palavra_do_dia");
+    // Só existe Palavra do dia agora
+    if (dados.tipo && dados.tipo !== TIPO) {
+      throw new ValidationError("O Fala Aí publica só a Palavra do dia.");
     }
     if (!dados.conteudo || !String(dados.conteudo).trim()) {
       throw new ValidationError("Conteúdo é obrigatório");
@@ -33,7 +45,7 @@ class FalaAiService {
     const dataPub = dados.data_publicacao || new Date().toISOString().slice(0, 10);
     const post = await FalaAiPostModel.create({
       id_usuario: idUsuario,
-      tipo: dados.tipo,
+      tipo: TIPO,
       titulo: dados.titulo?.trim() || null,
       conteudo: String(dados.conteudo).trim(),
       referencia: dados.referencia?.trim() || null,
@@ -82,7 +94,7 @@ class FalaAiService {
   async excluirComentario(idComentario, idUsuario, ehAdmin) {
     const comentario = await FalaAiComentarioModel.getById(idComentario);
     if (!comentario) throw new NotFoundError("Comentário não encontrado");
-    const ehAutor = comentario.id_usuario === idUsuario;
+    const ehAutor = Number(comentario.id_usuario) === Number(idUsuario);
     if (!ehAutor && !ehAdmin) {
       throw new ForbiddenError("Você só pode excluir seus próprios comentários");
     }
@@ -93,11 +105,12 @@ class FalaAiService {
   async excluirPost(idPost, idUsuario, ehAdmin) {
     const post = await FalaAiPostModel.getById(idPost);
     if (!post) throw new NotFoundError("Post não encontrado");
-    const ehAutor = post.id_usuario === idUsuario;
+    const ehAutor = Number(post.id_usuario) === Number(idUsuario);
     if (!ehAutor && !ehAdmin) {
       throw new ForbiddenError("Você só pode excluir seus próprios posts");
     }
-    await FalaAiPostModel.delete(idPost);
+    await FalaAiPostModel.delete(idPost); // os comentários saem junto (ON DELETE CASCADE)
+    await apagarImagem(post.imagem_url);
     return { message: "Post excluído" };
   }
 }

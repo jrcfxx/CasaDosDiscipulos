@@ -39,6 +39,7 @@ const foto = (w, h, cor = "#3a6ea5") =>
     .toBuffer();
 
 let idCelulaTemp = null;
+const COMPARTILHADA = "teste-compartilhada.jpg";
 const antes = await knex("site_foto").where({ chave: CHAVE }).first();
 const histAntes = await knex("site_foto_historico").where({ chave: CHAVE }).count({ n: "*" }).first();
 if (antes || Number(histAntes.n)) {
@@ -93,7 +94,10 @@ try {
   ok(log && /A Casa · Programação/.test(log.detalhes || ""), "cada troca fica no registro de segurança com o nome do lugar");
 
   // ---- Foto de cada célula (página Células) ----
-  const [idTemp] = await knex("celula").insert({ nome: "Teste foto (apagar)", ativa: false, imagem_url: "/uploads/celulas/hero-celulas.jpg" });
+  // Foto "inicial" de mentira, como as do seed (que podem ser usadas por mais de uma célula)
+  await fs.mkdir(PASTA_CELULAS, { recursive: true });
+  await fs.writeFile(path.join(PASTA_CELULAS, COMPARTILHADA), await foto(900, 600));
+  const [idTemp] = await knex("celula").insert({ nome: "Teste foto (apagar)", ativa: false, imagem_url: `/uploads/celulas/${COMPARTILHADA}` });
   idCelulaTemp = idTemp;
   const falsa = await erroDe(() => CelulaFotoService.trocar(idTemp, { buffer: Buffer.from("<html>oi</html>") }, req));
   ok(falsa?.statusCode === 400 || /não é uma foto/i.test(falsa?.message || ""), "célula: arquivo que não é imagem é recusado");
@@ -104,7 +108,7 @@ try {
   ok(/^\/uploads\/celulas\/celula-\d+-[a-f0-9]{24}\.jpg$/.test(r1.imagem_url), "célula: foto salva com nome aleatório");
   const arq1 = path.join(PASTA_CELULAS, path.basename(r1.imagem_url));
   ok(await fs.stat(arq1).then(() => true, () => false), "célula: arquivo gravado");
-  ok(await fs.stat(path.join(PASTA_CELULAS, "hero-celulas.jpg")).then(() => true, () => false) || !(await fs.readdir(PASTA_CELULAS)).length, "célula: a foto inicial compartilhada não é apagada ao trocar");
+  ok(await fs.stat(path.join(PASTA_CELULAS, COMPARTILHADA)).then(() => true, () => false), "célula: a foto inicial compartilhada não é apagada ao trocar");
   const r2 = await CelulaFotoService.trocar(idTemp, { buffer: await foto(1600, 1000, "#00326c") }, req);
   ok(!(await fs.stat(arq1).then(() => true, () => false)), "célula: ao trocar de novo, a foto anterior enviada é apagada");
   await CelulaFotoService.remover(idTemp, req);
@@ -117,6 +121,7 @@ try {
 } catch (e) {
   ok(false, `erro inesperado: ${e?.message || e}`);
 } finally {
+  await fs.unlink(path.join(PASTA_CELULAS, COMPARTILHADA)).catch(() => {});
   if (idCelulaTemp) {
     const c = await knex("celula").where({ id_celula: idCelulaTemp }).first("imagem_url");
     await CelulaFotoService.apagarArquivoDa(c?.imagem_url);

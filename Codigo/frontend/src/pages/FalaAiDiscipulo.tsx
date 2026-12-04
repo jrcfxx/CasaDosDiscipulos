@@ -1,55 +1,260 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useCallback, useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Toast from "../components/ui/Toast";
+import ConfirmModal from "../components/ui/ConfirmModal";
 import BibliaVerseCard from "../components/BibliaVerseCard";
-import falaAiService, {
-  type FalaAiPost,
-  type FalaAiComentario,
-} from "../services/falaAiService";
+import Icone from "../components/ui/Icone";
+import falaAiService, { type FalaAiComentario, type FalaAiPost } from "../services/falaAiService";
 import { ASSETS_BASE } from "../config/api";
 import { useAuth } from "../hooks/useAuth";
+import { getErrorMessage } from "../utils/errorUtils";
 import "../style/FalaAiDiscipulo.css";
-import Icone from "../components/ui/Icone";
 
-const getAvatarUrl = (foto: string | null) =>
-  foto?.startsWith("http") ? foto : foto ? `${ASSETS_BASE}${foto}` : null;
+const urlDe = (caminho: string | null) =>
+  !caminho ? null : caminho.startsWith("http") ? caminho : `${ASSETS_BASE}${caminho}`;
 
-const formatarData = (s: string) => {
+const iniciais = (nome: string) =>
+  (nome || "?")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
+
+/** "Hoje", "Ontem" ou "4 de dezembro" (com o ano se não for o atual) */
+function quando(s: string) {
   const d = new Date(s);
   const hoje = new Date();
   const ontem = new Date(hoje);
-  ontem.setDate(ontem.getDate() - 1);
+  ontem.setDate(hoje.getDate() - 1);
   if (d.toDateString() === hoje.toDateString()) return "Hoje";
   if (d.toDateString() === ontem.toDateString()) return "Ontem";
   return d.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
+    day: "numeric",
+    month: "long",
     year: d.getFullYear() !== hoje.getFullYear() ? "numeric" : undefined,
   });
+}
+
+/** Dia da semana por extenso para o selo do destaque: "quinta-feira, 4 de dezembro" */
+const diaCompleto = (s: string) =>
+  new Date(s).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+
+/** Para comentários: "agora", "há 5 min", "há 2 h", senão a data */
+function haQuanto(s: string) {
+  const min = Math.round((Date.now() - new Date(s).getTime()) / 60000);
+  if (min < 1) return "agora";
+  if (min < 60) return `há ${min} min`;
+  if (min < 24 * 60) return `há ${Math.round(min / 60)} h`;
+  return quando(s);
+}
+
+const Avatar: React.FC<{ nome: string; foto: string | null; tamanho?: "p" | "m" }> = ({ nome, foto, tamanho = "m" }) => {
+  const url = urlDe(foto);
+  return url ? (
+    <img className={`fa-avatar fa-avatar--${tamanho}`} src={url} alt="" loading="lazy" />
+  ) : (
+    <span className={`fa-avatar fa-avatar--${tamanho} fa-avatar--iniciais`} aria-hidden>
+      {iniciais(nome)}
+    </span>
+  );
 };
 
-const TIPO = { DEVOCIONAL: "devocional", PALAVRA: "palavra_do_dia" } as const;
+type Exclusao =
+  | { tipo: "post"; post: FalaAiPost }
+  | { tipo: "comentario"; post: FalaAiPost; comentario: FalaAiComentario };
 
+interface PropsPalavra {
+  post: FalaAiPost;
+  destaque?: boolean;
+  podeExcluir: (idAutor: number) => boolean;
+  onExcluir: (e: Exclusao) => void;
+  onComentar: (idPost: number, texto: string) => Promise<boolean>;
+}
+
+/** Uma Palavra do dia: em destaque (a mais recente) ou recolhida (as anteriores) */
+const Palavra: React.FC<PropsPalavra> = ({ post, destaque = false, podeExcluir, onExcluir, onComentar }) => {
+  const [aberta, setAberta] = useState(destaque);
+  const [texto, setTexto] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const id = useId();
+  const comentarios = post.comentarios ?? [];
+  const imagem = urlDe(post.imagem_url);
+
+  const enviar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!texto.trim() || enviando) return;
+    setEnviando(true);
+    if (await onComentar(post.id_post, texto.trim())) setTexto("");
+    setEnviando(false);
+  };
+
+  return (
+    <article
+      className={`fa-palavra ${destaque ? "fa-palavra--destaque" : ""} ${aberta ? "is-aberta" : ""}`}
+      aria-labelledby={`${id}-titulo`}
+    >
+      <header className="fa-palavra__topo">
+        <span className="fa-selo">
+          <Icone nome="sol" tamanho={14} />
+          {!destaque
+            ? quando(post.data_publicacao)
+            : ["Hoje", "Ontem"].includes(quando(post.data_publicacao))
+              ? `${quando(post.data_publicacao)} · ${diaCompleto(post.data_publicacao)}`
+              : diaCompleto(post.data_publicacao)}
+        </span>
+        {podeExcluir(post.id_usuario) && (
+          <button
+            type="button"
+            className="fa-excluir"
+            onClick={() => onExcluir({ tipo: "post", post })}
+            aria-label={`Excluir a palavra ${post.titulo ? `“${post.titulo}”` : `de ${quando(post.data_publicacao)}`}`}
+          >
+            <Icone nome="lixeira" tamanho={15} />
+            <span>Excluir</span>
+          </button>
+        )}
+      </header>
+
+      <h2 id={`${id}-titulo`} className="fa-palavra__titulo">
+        {post.titulo || (post.referencia ? post.referencia : "Palavra do dia")}
+      </h2>
+
+      <p className="fa-autor">
+        <Avatar nome={post.autor_nome} foto={post.autor_foto} tamanho="p" />
+        <span>
+          por <strong>{post.autor_nome}</strong>
+        </span>
+      </p>
+
+      {!aberta ? (
+        <>
+          <p className="fa-palavra__resumo">{post.conteudo}</p>
+          <button
+            type="button"
+            className="fa-abrir"
+            onClick={() => setAberta(true)}
+            aria-expanded={false}
+            aria-controls={`${id}-corpo`}
+          >
+            Ler e comentar
+            <span className="fa-abrir__conta">
+              <Icone nome="conversa" tamanho={14} />
+              {comentarios.length}
+            </span>
+          </button>
+        </>
+      ) : (
+        <div id={`${id}-corpo`} className="fa-palavra__corpo">
+          {imagem && (
+            <figure className="fa-palavra__imagem">
+              <img src={imagem} alt={post.titulo ? `Imagem: ${post.titulo}` : "Imagem da palavra do dia"} />
+            </figure>
+          )}
+          {post.referencia && (
+            <BibliaVerseCard referencia={post.referencia} autoReveal className="biblia-verse-card--feed" />
+          )}
+          <div className="fa-palavra__texto">
+            {post.conteudo.split("\n").map((p, i) => (p.trim() ? <p key={i}>{p}</p> : null))}
+          </div>
+
+          <section className="fa-comentarios" aria-labelledby={`${id}-coment`}>
+            <h3 id={`${id}-coment`} className="fa-comentarios__titulo">
+              {comentarios.length === 0
+                ? "Comentários"
+                : `${comentarios.length} ${comentarios.length === 1 ? "comentário" : "comentários"}`}
+            </h3>
+
+            {comentarios.length === 0 ? (
+              <p className="fa-comentarios__vazio">Ninguém comentou ainda. Conte o que essa palavra falou com você.</p>
+            ) : (
+              <ul className="fa-comentarios__lista">
+                {comentarios.map((c) => (
+                  <li key={c.id_comentario} className="fa-comentario">
+                    <Avatar nome={c.autor_nome} foto={c.autor_foto} tamanho="p" />
+                    <div className="fa-comentario__balao">
+                      <p className="fa-comentario__quem">
+                        <strong>{c.autor_nome}</strong>
+                        <span>{haQuanto(c.created_at)}</span>
+                      </p>
+                      <p className="fa-comentario__texto">{c.texto}</p>
+                    </div>
+                    {podeExcluir(c.id_usuario) && (
+                      <button
+                        type="button"
+                        className="fa-excluir fa-excluir--mini"
+                        onClick={() => onExcluir({ tipo: "comentario", post, comentario: c })}
+                        aria-label={`Excluir o comentário de ${c.autor_nome}`}
+                        title="Excluir comentário"
+                      >
+                        <Icone nome="lixeira" tamanho={14} />
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <form className="fa-comentar" onSubmit={enviar}>
+              <label htmlFor={`${id}-texto`} className="sr-only">
+                Seu comentário
+              </label>
+              <textarea
+                id={`${id}-texto`}
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                placeholder="O que essa palavra falou com você?"
+                rows={2}
+                maxLength={1000}
+              />
+              <button type="submit" className="fa-botao fa-botao--claro" disabled={!texto.trim() || enviando} aria-busy={enviando}>
+                {enviando ? (
+                  <>
+                    <span className="btn-spinner" aria-hidden />
+                    Enviando…
+                  </>
+                ) : (
+                  "Comentar"
+                )}
+              </button>
+            </form>
+          </section>
+
+          {!destaque && (
+            <button type="button" className="fa-abrir fa-abrir--fechar" onClick={() => setAberta(false)}>
+              Recolher
+            </button>
+          )}
+        </div>
+      )}
+    </article>
+  );
+};
+
+/**
+ * Fala Aí, Discípulo (/usuario/fala-ai) — a Palavra do dia da Casa.
+ * A mais recente aparece em destaque; as anteriores ficam numa grade recolhida.
+ * Cada pessoa pode excluir o que escreveu; o administrador pode excluir qualquer post ou comentário.
+ */
 const FalaAiDiscipulo: React.FC = () => {
-  const { isAdmin, isLider } = useAuth();
+  const { user, isAdmin, isLider } = useAuth();
   const podePublicar = isAdmin || isLider;
   const [posts, setPosts] = useState<FalaAiPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [comentarioEmAberto, setComentarioEmAberto] = useState<number | null>(null);
-  const [textoComentario, setTextoComentario] = useState<Record<number, string>>({});
-  const [enviando, setEnviando] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [erroCarga, setErroCarga] = useState(false);
+  const [aExcluir, setAExcluir] = useState<Exclusao | null>(null);
+  const [toast, setToast] = useState<{ texto: string; tipo: "success" | "error" } | null>(null);
 
   const carregar = useCallback(async () => {
     try {
-      const list = await falaAiService.listarPosts();
-      setPosts(list);
+      setPosts(await falaAiService.listarPosts());
+      setErroCarga(false);
     } catch {
-      setPosts([]);
+      setErroCarga(true);
     } finally {
-      setLoading(false);
+      setCarregando(false);
     }
   }, []);
 
@@ -57,250 +262,147 @@ const FalaAiDiscipulo: React.FC = () => {
     carregar();
   }, [carregar]);
 
-  const handleComentar = async (idPost: number) => {
-    const texto = textoComentario[idPost]?.trim();
-    if (!texto) return;
-    setEnviando(true);
+  const podeExcluir = (idAutor: number) => isAdmin || (!!user && Number(user.id_usuario) === Number(idAutor));
+
+  const comentar = async (idPost: number, texto: string) => {
     try {
       const novo = await falaAiService.adicionarComentario(idPost, texto);
-      setPosts((prev) =>
-        prev.map((p) =>
+      setPosts((lista) =>
+        lista.map((p) =>
           p.id_post === idPost
-            ? {
-                ...p,
-                comentarios: [...(p.comentarios || []), novo],
-                total_comentarios: (p.total_comentarios || 0) + 1,
-              }
+            ? { ...p, comentarios: [...(p.comentarios ?? []), novo], total_comentarios: (p.total_comentarios ?? 0) + 1 }
             : p
         )
       );
-      setTextoComentario((t) => ({ ...t, [idPost]: "" }));
-      setComentarioEmAberto(null);
-    } catch {
-      setToast("Erro ao enviar comentário. Tente novamente.");
-    } finally {
-      setEnviando(false);
+      return true;
+    } catch (e) {
+      setToast({ texto: getErrorMessage(e, "Não foi possível enviar o comentário. Tente de novo."), tipo: "error" });
+      return false;
     }
   };
 
+  const confirmarExclusao = async () => {
+    if (!aExcluir) return;
+    try {
+      if (aExcluir.tipo === "post") {
+        await falaAiService.excluirPost(aExcluir.post.id_post);
+        setPosts((lista) => lista.filter((p) => p.id_post !== aExcluir.post.id_post));
+        setToast({ texto: "Palavra excluída.", tipo: "success" });
+      } else {
+        const { post, comentario } = aExcluir;
+        await falaAiService.excluirComentario(comentario.id_comentario);
+        setPosts((lista) =>
+          lista.map((p) =>
+            p.id_post === post.id_post
+              ? {
+                  ...p,
+                  comentarios: (p.comentarios ?? []).filter((c) => c.id_comentario !== comentario.id_comentario),
+                  total_comentarios: Math.max(0, (p.total_comentarios ?? 1) - 1),
+                }
+              : p
+          )
+        );
+        setToast({ texto: "Comentário excluído.", tipo: "success" });
+      }
+    } catch (e) {
+      setToast({ texto: getErrorMessage(e, "Não foi possível excluir. Tente de novo."), tipo: "error" });
+    } finally {
+      setAExcluir(null);
+    }
+  };
+
+  const [destaque, ...anteriores] = posts;
+  const ehMeu = (idAutor: number) => !!user && Number(user.id_usuario) === Number(idAutor);
+
+  const mensagemExclusao = (() => {
+    if (!aExcluir) return "";
+    if (aExcluir.tipo === "post") {
+      const deOutro = !ehMeu(aExcluir.post.id_usuario);
+      return `${deOutro ? `Esta palavra foi escrita por ${aExcluir.post.autor_nome}. ` : ""}Ela sai do Fala Aí para todo mundo, junto com os comentários. Não dá para desfazer.`;
+    }
+    const deOutro = !ehMeu(aExcluir.comentario.id_usuario);
+    return `${deOutro ? `Este comentário é de ${aExcluir.comentario.autor_nome}. ` : ""}Ele some para todo mundo. Não dá para desfazer.`;
+  })();
+
   return (
-    <div className="fala-ai-page page-with-fixed-header">
+    <div className="fa page-with-fixed-header">
       <Header />
-      <main id="main-content" className="fala-ai-main" tabIndex={-1}>
-        <div className="fala-ai-header">
-          <h1 className="fala-ai-title">Fala Aí, Discípulo</h1>
+      <main id="main-content" className="fa-main" tabIndex={-1}>
+        <section className="fa-abertura" aria-labelledby="fa-titulo">
+          <div className="fa-abertura__cantos" aria-hidden>
+            <span>Fala Aí, Discípulo</span>
+            <span>Casa dos Discípulos</span>
+          </div>
+          <h1 id="fa-titulo" className="fa-abertura__titulo">
+            Palavra <em>do dia.</em>
+          </h1>
+          <p className="fa-abertura__texto">
+            Uma palavra curta para começar o dia com Deus. Leia, medite e conte nos comentários o que tocou você.
+          </p>
           {podePublicar && (
-            <Link to="/usuario/fala-ai/admin" className="fala-ai-btn-novo">
-              + Novo post
+            <Link to="/usuario/fala-ai/admin" className="fa-botao fa-botao--claro">
+              <Icone nome="editar" tamanho={16} />
+              Escrever a palavra de hoje
             </Link>
           )}
-        </div>
+        </section>
 
-        {loading ? (
-          <p className="fala-ai-loading">Carregando...</p>
-        ) : posts.length === 0 ? (
-          <div className="fala-ai-empty">
-            <p>Nenhuma publicação ainda.</p>
+        {carregando ? (
+          <div className="fa-palavra fa-palavra--destaque fa-esqueleto" aria-busy="true" aria-label="Carregando a palavra do dia">
+            <span />
+            <span />
+            <span />
+          </div>
+        ) : erroCarga ? (
+          <div className="fa-vazio" role="alert">
+            <p>Não foi possível carregar a palavra do dia.</p>
+            <button type="button" className="fa-botao" onClick={() => { setCarregando(true); carregar(); }}>
+              Tentar de novo
+            </button>
+          </div>
+        ) : !destaque ? (
+          <div className="fa-vazio">
+            <Icone nome="sol" tamanho={28} />
+            <p>Ainda não há palavra do dia publicada.</p>
             {podePublicar && (
-              <Link to="/usuario/fala-ai/admin" className="fala-ai-btn-novo">
-                Criar o primeiro
+              <Link to="/usuario/fala-ai/admin" className="fa-botao fa-botao--claro">
+                Escrever a primeira
               </Link>
             )}
           </div>
         ) : (
-          <div className="fala-ai-sections">
-            {(() => {
-              const palavraPosts = posts.filter((p) => p.tipo === TIPO.PALAVRA);
-              const devocionalPosts = posts.filter((p) => p.tipo === TIPO.DEVOCIONAL);
+          <>
+            <Palavra post={destaque} destaque podeExcluir={podeExcluir} onExcluir={setAExcluir} onComentar={comentar} />
 
-              const renderCard = (post: FalaAiPost) => (
-                <article key={post.id_post} className="fala-ai-card">
-                  <div className="fala-ai-card__head">
-                    <img
-                      src={getAvatarUrl(post.autor_foto) || "/favicon.ico"}
-                      alt={`Foto de ${post.autor_nome}`}
-                      className="fala-ai-card__avatar"
-                    />
-                    <div className="fala-ai-card__meta">
-                      <span className="fala-ai-card__autor">{post.autor_nome}</span>
-                      <span className="fala-ai-card__data">
-                        {formatarData(post.data_publicacao)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {post.imagem_url && (
-                    <div className="fala-ai-card__imagem">
-                      <img
-                        src={post.imagem_url.startsWith("http") ? post.imagem_url : `${ASSETS_BASE}${post.imagem_url}`}
-                        alt={post.titulo ? `Imagem: ${post.titulo}` : "Imagem do post"}
-                      />
-                    </div>
-                  )}
-
-                  <div className="fala-ai-card__body">
-                    {post.titulo && (
-                      <h3 className="fala-ai-card__titulo">{post.titulo}</h3>
-                    )}
-                    {post.referencia && (
-                      <BibliaVerseCard
-                        referencia={post.referencia}
-                        autoReveal
-                        className="biblia-verse-card--feed"
-                      />
-                    )}
-                    <div className="fala-ai-card__conteudo">
-                      {post.conteudo.split("\n").map((p, i) => (
-                        <p key={i}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="fala-ai-card__comentarios">
-                    {post.comentarios && post.comentarios.length > 0 && (
-                      <ul className="fala-ai-comentarios">
-                        {post.comentarios.map((c: FalaAiComentario) => (
-                          <li key={c.id_comentario} className="fala-ai-comentario">
-                            <img
-                              src={getAvatarUrl(c.autor_foto) || "/favicon.ico"}
-                              alt={`Foto de ${c.autor_nome}`}
-                              className="fala-ai-comentario__avatar"
-                            />
-                            <div className="fala-ai-comentario__content">
-                              <span className="fala-ai-comentario__autor">
-                                {c.autor_nome}
-                              </span>
-                              {" "}
-                              <span className="fala-ai-comentario__texto">
-                                {c.texto}
-                              </span>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {comentarioEmAberto === post.id_post ? (
-                      <div className="fala-ai-comentar-form">
-                        <textarea
-                          value={textoComentario[post.id_post] || ""}
-                          onChange={(e) =>
-                            setTextoComentario((t) => ({
-                              ...t,
-                              [post.id_post]: e.target.value,
-                            }))
-                          }
-                          placeholder="Escreva seu comentário..."
-                        rows={2}
-                        aria-label="Escreva seu comentário"
-                        />
-                        <div className="fala-ai-comentar-actions">
-                          <button
-                            type="button"
-                            className="fala-ai-btn-cancel"
-                            onClick={() => setComentarioEmAberto(null)}
-                          >
-                            Cancelar
-                          </button>
-                          <button
-                            type="button"
-                            className="fala-ai-btn-send"
-                            onClick={() => handleComentar(post.id_post)}
-                            disabled={
-                              !(textoComentario[post.id_post]?.trim()) || enviando
-                            }
-                           aria-busy={enviando}>
-                            {enviando ? <><span className="btn-spinner" aria-hidden />Enviando…</> : "Comentar"}
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        className="fala-ai-btn-add-coment"
-                        onClick={() => setComentarioEmAberto(post.id_post)}
-                      >
-                        Adicionar comentário...
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-
-              return (
-                <>
-                  {/* Seção Palavra do dia */}
-                  <section className="fala-ai-section" aria-labelledby="sec-palavra">
-                    <h2 id="sec-palavra" className="fala-ai-section__titulo">
-                      <span className="fala-ai-section__icone"><Icone nome="sol" tamanho={20} /></span>
-                      Palavra do dia
-                      {podePublicar && (
-                        <Link
-                          to="/usuario/fala-ai/admin?tipo=palavra_do_dia"
-                          className="fala-ai-section__link"
-                        >
-                          + Nova
-                        </Link>
-                      )}
-                    </h2>
-                    <div className="fala-ai-section__content">
-                      {palavraPosts.length === 0 ? (
-                        <p className="fala-ai-section__empty">
-                          Ainda não há palavra do dia publicada.
-                        </p>
-                      ) : (
-                        <div className="fala-ai-feed">
-                          {palavraPosts.map(renderCard)}
-                        </div>
-                      )}
-                    </div>
-                  </section>
-
-                  <div className="fala-ai-divider" role="separator" aria-hidden="true">
-                    <span className="fala-ai-divider__line" />
-                    <span className="fala-ai-divider__ornament">◆</span>
-                    <span className="fala-ai-divider__line" />
-                  </div>
-
-                  {/* Seção Devocional */}
-                  <section className="fala-ai-section" aria-labelledby="sec-devocional">
-                    <h2 id="sec-devocional" className="fala-ai-section__titulo">
-                      <span className="fala-ai-section__icone"><Icone nome="livro" tamanho={20} /></span>
-                      Devocional
-                      {podePublicar && (
-                        <Link
-                          to="/usuario/fala-ai/admin?tipo=devocional"
-                          className="fala-ai-section__link"
-                        >
-                          + Novo
-                        </Link>
-                      )}
-                    </h2>
-                    <div className="fala-ai-section__content">
-                      {devocionalPosts.length === 0 ? (
-                        <p className="fala-ai-section__empty">
-                          Ainda não há devocional publicado.
-                        </p>
-                      ) : (
-                        <div className="fala-ai-feed">
-                          {devocionalPosts.map(renderCard)}
-                        </div>
-                      )}
-                    </div>
-                  </section>
-                </>
-              );
-            })()}
-          </div>
+            {anteriores.length > 0 && (
+              <section className="fa-anteriores" aria-labelledby="fa-anteriores">
+                <h2 id="fa-anteriores" className="fa-anteriores__titulo">
+                  Palavras anteriores
+                </h2>
+                <div className="fa-grade">
+                  {anteriores.map((p) => (
+                    <Palavra key={p.id_post} post={p} podeExcluir={podeExcluir} onExcluir={setAExcluir} onComentar={comentar} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
         )}
       </main>
-      {toast && (
-        <Toast
-          message={toast}
-          onClose={() => setToast(null)}
-          variant="error"
-        />
-      )}
+
+      <ConfirmModal
+        open={!!aExcluir}
+        title={aExcluir?.tipo === "comentario" ? "Excluir comentário?" : "Excluir esta palavra?"}
+        message={mensagemExclusao}
+        confirmLabel="Excluir"
+        cancelLabel="Cancelar"
+        variant="danger"
+        textoCarregando="Excluindo…"
+        onConfirm={confirmarExclusao}
+        onCancel={() => setAExcluir(null)}
+      />
+
+      {toast && <Toast message={toast.texto} onClose={() => setToast(null)} variant={toast.tipo} />}
       <Footer />
     </div>
   );

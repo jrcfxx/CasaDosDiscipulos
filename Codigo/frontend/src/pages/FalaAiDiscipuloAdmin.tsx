@@ -1,33 +1,16 @@
 import type { ErroApi } from "../utils/errorUtils";
-import React, { useState, useRef, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import React, { useState, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import BibliaVerseCard from "../components/BibliaVerseCard";
-import falaAiService, {
-  type CriarPostPayload,
-  type TipoPost,
-} from "../services/falaAiService";
+import falaAiService, { type CriarPostPayload } from "../services/falaAiService";
 import { ASSETS_BASE } from "../config/api";
 import "../style/FalaAiDiscipuloAdmin.css";
 
 const FalaAiDiscipuloAdmin: React.FC = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const tipoFromUrl = searchParams.get("tipo");
-  const [tipo, setTipo] = useState<TipoPost>(() => {
-    if (tipoFromUrl === "palavra_do_dia" || tipoFromUrl === "devocional") {
-      return tipoFromUrl;
-    }
-    return "devocional";
-  });
-
-  useEffect(() => {
-    if (tipoFromUrl === "palavra_do_dia" || tipoFromUrl === "devocional") {
-      setTipo(tipoFromUrl);
-    }
-  }, [tipoFromUrl]);
   const [titulo, setTitulo] = useState("");
   const [conteudo, setConteudo] = useState("");
   const [referencia, setReferencia] = useState("");
@@ -73,7 +56,7 @@ const FalaAiDiscipuloAdmin: React.FC = () => {
     setErro(null);
     try {
       const payload: CriarPostPayload = {
-        tipo,
+        tipo: "palavra_do_dia",
         conteudo: conteudo.trim(),
         titulo: titulo.trim() || undefined,
         referencia: referencia.trim() || undefined,
@@ -96,28 +79,20 @@ const FalaAiDiscipuloAdmin: React.FC = () => {
       <main id="main-content" className="fala-ai-admin-main" tabIndex={-1}>
         <div className="fala-ai-admin-header">
           <Link to="/usuario/fala-ai" className="fala-ai-admin-back">
-            ← Voltar
+            ← Voltar para o Fala Aí
           </Link>
-          <h1 className="fala-ai-admin-title">Novo post</h1>
+          <span className="fala-ai-admin-area">Fala Aí, Discípulo</span>
+          <h1 className="fala-ai-admin-title">
+            Nova palavra <em>do dia</em>
+          </h1>
           <p className="fala-ai-admin-subtitle">
-            Devocional ou Palavra do dia
+            Uma mensagem curta para a Casa meditar hoje. Quando você publicar, todos recebem um aviso e podem comentar.
+            Se precisar, você pode excluir depois.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="fala-ai-admin-form">
           {erro && <div className="fala-ai-admin-erro">{erro}</div>}
-
-          <div className="fala-ai-admin-field">
-            <label htmlFor="fala-tipo">Tipo</label>
-            <select
-              id="fala-tipo"
-              value={tipo}
-              onChange={(e) => setTipo(e.target.value as TipoPost)}
-            >
-              <option value="devocional">Devocional</option>
-              <option value="palavra_do_dia">Palavra do dia</option>
-            </select>
-          </div>
 
           <div className="fala-ai-admin-field">
             <label htmlFor="fala-titulo">Título (opcional)</label>
@@ -156,7 +131,7 @@ const FalaAiDiscipuloAdmin: React.FC = () => {
               id="fala-conteudo"
               value={conteudo}
               onChange={(e) => setConteudo(e.target.value)}
-              placeholder="Escreva o devocional ou a palavra do dia..."
+              placeholder="Escreva a palavra do dia..."
               rows={8}
               required
             />

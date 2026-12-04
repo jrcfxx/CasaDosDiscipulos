@@ -330,7 +330,7 @@ export default function App() {
       <Route path="/usuario/escala/meus-ministerios" element={<Navigate to="/usuario/escala?ver=calendario" replace />} />
       <Route path="/usuario/escala/mapa" element={<Navigate to="/usuario/escala?ver=calendario" replace />} />
 
-      {/* Fala Aí Discípulo - Devocional e Palavra do dia */}
+      {/* Fala Aí Discípulo - Palavra do dia */}
       <Route
         path="/usuario/fala-ai"
         element={

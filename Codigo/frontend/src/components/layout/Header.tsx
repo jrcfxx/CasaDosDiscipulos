@@ -35,7 +35,7 @@ function gruposPortal(admin: boolean, liderCelula: boolean, liderMinisterio: boo
           descricao: admin || liderMinisterio ? "Monte a escala e veja onde você serve" : "Onde você serve e quem serve junto",
           icone: "calendario",
         },
-        { to: "/usuario/fala-ai", nome: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", icone: "conversa" },
+        { to: "/usuario/fala-ai", nome: "Fala Aí, Discípulo", descricao: "Palavra do dia e comentários", icone: "conversa" },
       ],
     },
   ];

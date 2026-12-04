@@ -29,7 +29,7 @@ export interface FalaAiComentario {
 }
 
 export interface CriarPostPayload {
-  tipo: TipoPost;
+  tipo?: TipoPost;
   titulo?: string;
   conteudo: string;
   referencia?: string;
@@ -51,6 +51,16 @@ const falaAiService = {
   async adicionarComentario(idPost: number, texto: string) {
     const res = await api.post<FalaAiComentario>(`/fala-ai/posts/${idPost}/comentarios`, { texto });
     return res.data;
+  },
+
+  /** Exclui um post: quem escreveu ou um administrador (o servidor confere) */
+  async excluirPost(idPost: number) {
+    await api.delete(`/fala-ai/posts/${idPost}`);
+  },
+
+  /** Exclui um comentário: quem escreveu ou um administrador (o servidor confere) */
+  async excluirComentario(idComentario: number) {
+    await api.delete(`/fala-ai/comentarios/${idComentario}`);
   },
 
   async uploadImagem(file: File) {

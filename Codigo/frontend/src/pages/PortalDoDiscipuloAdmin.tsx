@@ -4,10 +4,10 @@ import PortalInicio, { type GrupoPortal } from "../components/portal/PortalInici
 const GRUPOS: GrupoPortal[] = [
   {
     titulo: "Na Casa",
-    resumo: "Escala dos cultos, devocional e organograma.",
+    resumo: "Escala dos cultos, palavra do dia e organograma.",
     atalhos: [
       { to: "/usuario/escala", titulo: "Escala", descricao: "Monte a escala e confira cada culto", icone: "calendario" },
-      { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Devocional e palavra do dia", icone: "conversa" },
+      { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Palavra do dia e comentários", icone: "conversa" },
       { to: "/admin/staff", titulo: "Staff e Estrutura", descricao: "Editar o organograma da Casa", icone: "coordenacao" },
     ],
   },

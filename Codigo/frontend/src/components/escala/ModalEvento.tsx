@@ -2,6 +2,7 @@ import React from "react";
 import type { Ministerio } from "../../services/ministerioService";
 import BotaoCarregando from "../ui/BotaoCarregando";
 import Icone from "../../components/ui/Icone";
+import { terminoSugerido } from "../../utils/terminoEvento";
 
 /** Dados do formulário de evento da escala (criar/editar) */
 export interface FormEvento {
@@ -86,7 +87,14 @@ const ModalEvento: React.FC<Props> = ({
                 id="formEventoDataInicio"
                 type="datetime-local"
                 value={formEvento.data_hora}
-                onChange={(e) => setFormEvento({ ...formEvento, data_hora: e.target.value })}
+                onChange={(e) =>
+                  setFormEvento({
+                    ...formEvento,
+                    data_hora: e.target.value,
+                    // O término acompanha o início (mesmo dia, horário depois) para não precisar procurar a data de novo
+                    data_hora_fim: terminoSugerido(e.target.value, formEvento.data_hora, formEvento.data_hora_fim),
+                  })
+                }
                 required
               />
             </div>
@@ -95,6 +103,7 @@ const ModalEvento: React.FC<Props> = ({
               <input
                 id="formEventoDataFim"
                 type="datetime-local"
+                min={formEvento.data_hora || undefined}
                 value={formEvento.data_hora_fim}
                 onChange={(e) => setFormEvento({ ...formEvento, data_hora_fim: e.target.value })}
               />

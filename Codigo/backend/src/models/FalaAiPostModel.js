@@ -9,6 +9,8 @@ const FalaAiPostModel = {
         "usuario.foto as autor_foto"
       )
       .leftJoin("usuario", "fala_ai_post.id_usuario", "usuario.id_usuario")
+      // Só Palavra do dia: a seção Devocional saiu (os antigos ficam guardados no banco)
+      .where("fala_ai_post.tipo", "palavra_do_dia")
       .orderBy("fala_ai_post.data_publicacao", "desc")
       .orderBy("fala_ai_post.created_at", "desc")
       .limit(limit)
