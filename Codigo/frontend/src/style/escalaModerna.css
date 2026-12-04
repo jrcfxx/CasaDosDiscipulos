@@ -818,3 +818,135 @@
     justify-content: space-between;
   }
 }
+
+/* ---------- Funções só deste evento (cartão da área) ---------- */
+.es .area-funcoes-btn {
+  align-self: flex-start;
+  margin: -0.15rem 0 0.5rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--sc-suave);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.es .area-funcoes-btn:hover,
+.es .area-funcoes-btn:focus-visible {
+  color: var(--sc-teal);
+  text-decoration: underline;
+  outline: none;
+}
+
+.es .ajuste-funcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(193, 211, 227, 0.3);
+  border-radius: 12px;
+  background: rgba(193, 211, 227, 0.06);
+}
+
+.es .ajuste-funcoes__titulo {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sc-teal);
+}
+
+.es .ajuste-funcoes__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.es .ajuste-funcoes__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.es .ajuste-funcoes__linha--fora .ajuste-funcoes__nome {
+  color: var(--sc-suave);
+  text-decoration: line-through;
+}
+
+.es .ajuste-funcoes__nome {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.86rem;
+  color: var(--sc-escuro);
+  cursor: pointer;
+}
+
+.es .ajuste-funcoes__nome input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sc-teal);
+}
+
+.es .ajuste-funcoes__vagas {
+  width: 3.6rem;
+  min-height: 32px;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  border-radius: 8px;
+  background: #353b3b;
+  color: var(--sc-texto);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.es .ajuste-funcoes__vagas:disabled {
+  opacity: 0.35;
+}
+
+.es .ajuste-funcoes__vagas:focus {
+  outline: none;
+  border-color: var(--sc-teal);
+}
+
+.es .ajuste-funcoes__dica {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--sc-suave);
+}
+
+.es .ajuste-funcoes__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.es .ajuste-funcoes__btn {
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--sc-borda);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sc-texto);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.es .ajuste-funcoes__btn--primario {
+  border-color: var(--sc-teal);
+  background: var(--sc-teal);
+  color: #1d2226;
+}

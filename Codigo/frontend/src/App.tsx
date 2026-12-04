@@ -19,6 +19,7 @@ import EscolaDiscipulos from "./pages/EscolaDiscipulos";
 // Páginas Autenticadas - Admin
 import PortalDoDiscipuloAdmin from "./pages/PortalDoDiscipuloAdmin";
 import GerirUser from "./pages/GerirUser";
+import Ministerios from "./pages/Ministerios";
 import GerirCelulas from "./pages/GerirCelulas";
 import LicoesSecretariaAdmin from "./pages/LicoesSecretariaAdmin";
 import FormulariosSecretariaCelulasAdmin from "./pages/FormulariosSecretariaCelulasAdmin";
@@ -315,6 +316,14 @@ export default function App() {
         element={
           <ProtectedRoute>
             <StaffUser />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/usuario/ministerios"
+        element={
+          <ProtectedRoute requireLiderMinisterio>
+            <Ministerios />
           </ProtectedRoute>
         }
       />

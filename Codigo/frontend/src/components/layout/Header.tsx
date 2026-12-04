@@ -35,6 +35,9 @@ function gruposPortal(admin: boolean, liderCelula: boolean, liderMinisterio: boo
           descricao: admin || liderMinisterio ? "Monte a escala e veja onde você serve" : "Onde você serve e quem serve junto",
           icone: "calendario",
         },
+        ...(admin || liderMinisterio
+          ? [{ to: "/usuario/ministerios", nome: "Ministérios", descricao: "Funções, vagas e equipe de cada área", icone: "igreja" as NomeIcone }]
+          : []),
         { to: "/usuario/fala-ai", nome: "Fala Aí, Discípulo", descricao: "Palavra do dia e comentários", icone: "conversa" },
       ],
     },
@@ -65,7 +68,7 @@ function gruposPortal(admin: boolean, liderCelula: boolean, liderMinisterio: boo
 }
 
 const GESTAO: ItemMenu[] = [
-  { to: "/admin/usuarios", nome: "Gerenciamento", descricao: "Usuários, níveis e ministérios", icone: "equipe" },
+  { to: "/admin/usuarios", nome: "Gerenciamento", descricao: "Usuários e níveis", icone: "equipe" },
   { to: "/admin/eventos", nome: "Eventos", descricao: "Agenda e destaques do site", icone: "estrela" },
   { to: "/admin/staff", nome: "Staff e Estrutura", descricao: "Organograma da Casa", icone: "coordenacao" },
   { to: "/admin/fotos", nome: "Fotos do site", descricao: "Trocar as fotos das páginas", icone: "imagem" },

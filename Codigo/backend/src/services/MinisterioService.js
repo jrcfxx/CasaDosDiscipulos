@@ -1,6 +1,8 @@
 import knex from "../database/index.js";
 import MinisterioModel from "../models/MinisterioModel.js";
 import { NotFoundError, ValidationError } from "../utils/AppError.js";
+import { USER_TYPES } from "../utils/constants.js";
+import EstruturaMinisterioService from "./EstruturaMinisterioService.js";
 
 const MinisterioService = {
   async getAll(incluirInativos = false) {
@@ -108,6 +110,47 @@ const MinisterioService = {
     const parsed = this._parseId(id);
     await this.getById(parsed, false);
     await MinisterioModel.setParticipantes(parsed, idUsuarios || []);
+  },
+
+  /**
+   * Tela "Ministérios": admin recebe todos (inclusive inativos); líder, só os que lidera.
+   * Cada um vem com líderes, equipe, funções e campos da escala.
+   */
+  async listarParaGestao(usuario) {
+    const admin = usuario?.tipo === USER_TYPES.ADMIN;
+    let ministerios = await MinisterioModel.getAll(admin);
+    if (!admin) {
+      const meus = new Set((await MinisterioModel.getMinisteriosByUsuario(usuario.id_usuario)).map((m) => Number(m.id_ministerio)));
+      ministerios = ministerios.filter((m) => meus.has(Number(m.id_ministerio)));
+    }
+    const ids = ministerios.map((m) => m.id_ministerio);
+    if (!ids.length) return [];
+    const [lideres, equipe, estruturas, paralelismos] = await Promise.all([
+      knex("ministerio_lider as ml").join("usuario as u", "u.id_usuario", "ml.id_usuario")
+        .whereIn("ml.id_ministerio", ids).select("ml.id_ministerio", "u.id_usuario", "u.nome").orderBy("u.nome"),
+      knex("usuario_ministerio as um").join("usuario as u", "u.id_usuario", "um.id_usuario")
+        .whereIn("um.id_ministerio", ids).where("u.ativo", true).select("um.id_ministerio", "u.id_usuario", "u.nome").orderBy("u.nome"),
+      EstruturaMinisterioService.porMinisterios(ids),
+      MinisterioModel.listarMapaParalelismos(),
+    ]);
+    const de = (lista, id) => lista.filter((r) => Number(r.id_ministerio) === Number(id)).map(({ id_usuario, nome }) => ({ id_usuario, nome }));
+    return ministerios.map((m) => {
+      const e = estruturas.get(Number(m.id_ministerio)) || { funcoes: [], campos: [] };
+      return {
+        ...m,
+        ativo: !!m.ativo,
+        lideres: de(lideres, m.id_ministerio),
+        equipe: de(equipe, m.id_ministerio),
+        funcoes: e.funcoes.filter((f) => f.ativo),
+        campos: e.campos,
+        id_paralelismos: paralelismos[m.id_ministerio] || [],
+      };
+    });
+  },
+
+  /** Usuários ativos (só id e nome) para montar a equipe de um ministério */
+  async listarPessoas() {
+    return knex("usuario").where("ativo", true).select("id_usuario", "nome", "tipo").orderBy("nome");
   },
 
   _parseId(id) {

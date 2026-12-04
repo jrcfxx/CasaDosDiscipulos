@@ -15,6 +15,20 @@ export interface EscalaEvento {
   ministerios?: { id_ministerio: number; nome: string }[];
 }
 
+/** Função do ministério como vale NESTE evento (vagas do evento; vagas_padrao = do ministério) */
+export interface FuncaoNoEvento {
+  id_ministerio_funcao: number;
+  chave: string;
+  nome: string;
+  vagas: number | null;
+  vagas_padrao?: number | null;
+  /** Tem ajuste só deste evento */
+  ajustada?: boolean;
+  ativo?: boolean;
+  /** Só em funcoes_todas: escondida neste evento */
+  oculta_no_evento?: boolean;
+}
+
 export interface EscalaArea {
   id_escala_area: number;
   id_escala_evento: number;
@@ -23,6 +37,10 @@ export interface EscalaArea {
   id_ministerio?: number | null;
   atribuicoes?: EscalaAtribuicao[];
   podeGerenciar?: boolean;
+  /** Funções que aparecem neste evento */
+  funcoes?: FuncaoNoEvento[];
+  /** Todas as funções do ministério (inclusive escondidas aqui e arquivadas) */
+  funcoes_todas?: FuncaoNoEvento[];
 }
 
 export interface EscalaAtribuicao {
@@ -93,7 +111,7 @@ export interface EscalaHistoricoItem {
 export interface SlotInstrumento {
   tipo: string;
   nome: string;
-  icone: string;
+  id_ministerio_funcao?: number | null;
   limite: number | null;
   atual: number;
   ordem: number;
@@ -484,6 +502,14 @@ const escalaService = {
     const filtro = ministerios?.length ? `&ministerios=${ministerios.join(",")}` : "";
     const response = await apiClient.get(`/escala/visualizacao/mes/${ano}/${mes}?modo=${modo}${filtro}`);
     return response.data.dados ?? response.data;
+  },
+
+  /** Funções do ministério só neste evento: esconder as que não vão ter ou mudar as vagas */
+  async ajustarFuncoesArea(
+    idArea: number,
+    ajustes: { id_ministerio_funcao: number; vagas: number | null; oculta: boolean }[]
+  ): Promise<{ funcoes: FuncaoNoEvento[]; funcoes_todas: FuncaoNoEvento[] }> {
+    return (await apiClient.put(`/escala/areas/${idArea}/funcoes`, { ajustes })).data;
   },
 
   async validarMoverMembro(data: MoverMembroPayload): Promise<ValidacaoMover> {

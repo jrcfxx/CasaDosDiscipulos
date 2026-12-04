@@ -1,80 +1,33 @@
-import { getLimitesPorArea } from "../config/ministerioCampos.js";
-
 /**
- * Metadados de slots (instrumento/função) para a visão unificada da escala.
- * Alinhado ao CURSOR_PROMPT_UI_EXAMPLES e ao modelo real (área + detalhes JSON).
+ * Visão unificada da escala: cada área (ministério) do evento vira "slots" — um por função
+ * configurada no ministério (ver services/EstruturaMinisterioService.js), com as pessoas dentro.
+ * As funções vêm da área (area.funcoes / area.funcoes_todas), nada fica fixo aqui.
  */
 
-export const SLOT_META = {
-  vocal: { nome: "Vocal", icone: "microfone", ordem: 1 },
-  violao: { nome: "Violão", icone: "guitarra", ordem: 2 },
-  guitarra: { nome: "Guitarra", icone: "guitarra", ordem: 3 },
-  baixo: { nome: "Baixo", icone: "guitarra", ordem: 4 },
-  teclado: { nome: "Teclado", icone: "teclado", ordem: 5 },
-  piano: { nome: "Piano", icone: "teclado", ordem: 6 },
-  bateria: { nome: "Bateria", icone: "bateria", ordem: 7 },
-  percussao: { nome: "Percussão", icone: "bateria", ordem: 8 },
-  violino: { nome: "Violino", icone: "musica", ordem: 9 },
-  violoncelo: { nome: "Violoncelo", icone: "musica", ordem: 10 },
-  saxofone: { nome: "Saxofone", icone: "musica", ordem: 11 },
-  trompete: { nome: "Trompete", icone: "musica", ordem: 12 },
-  outro: { nome: "Outro", icone: "musica", ordem: 99 },
-  operador_som: { nome: "Operador de som", icone: "som", ordem: 1 },
-  projecao: { nome: "Projeção", icone: "projecao", ordem: 2 },
-  transmissao: { nome: "Transmissão", icone: "transmissao", ordem: 3 },
-  mesa: { nome: "Mesa de som", icone: "mesa", ordem: 4 },
-  portaria: { nome: "Portaria", icone: "porta", ordem: 1 },
-  boas_vindas: { nome: "Boas-vindas", icone: "acolhida", ordem: 2 },
-  cadastro: { nome: "Cadastro", icone: "cadastro", ordem: 3 },
-  coordenacao: { nome: "Coordenação", icone: "coordenacao", ordem: 4 },
-};
+/** Chave do slot de quem não tem função definida (ministério sem funções, ou escala antiga) */
+export const SLOT_GERAL = "_geral";
 
-export const SLOTS_PADRAO_AREA = {
-  louvor: ["vocal", "violao", "guitarra", "baixo", "teclado", "bateria"],
-  som: ["mesa", "operador_som", "transmissao", "projecao"],
-  voluntarios: ["portaria", "boas_vindas", "cadastro", "coordenacao"],
-};
-
-export function chaveAreaGrupo(nomeArea) {
-  const n = String(nomeArea || "").toLowerCase();
-  if (["louvor", "música", "musica", "worship"].some((p) => n.includes(p))) return "louvor";
-  if (["som", "áudio", "audio"].some((p) => n.includes(p))) return "som";
-  if (["recep", "acolhida", "portaria", "volunt"].some((p) => n.includes(p))) return "voluntarios";
-  return "area";
-}
-
-export function chaveDetalheDoGrupo(grupo) {
-  if (grupo === "louvor") return "instrumento";
-  if (grupo === "som" || grupo === "voluntarios") return "funcao";
-  return "funcao";
-}
-
-export function chaveSlotDeDetalhes(areaNome, detalhes) {
-  const grupo = chaveAreaGrupo(areaNome);
+/** Função gravada na escala (detalhes.funcao; "instrumento" é o nome antigo) */
+export function chaveSlotDeDetalhes(detalhes) {
   const d = detalhes && typeof detalhes === "object" ? detalhes : {};
-  if (grupo === "louvor" && d.instrumento) return String(d.instrumento);
-  if ((grupo === "som" || grupo === "voluntarios") && d.funcao) return String(d.funcao);
-  if (d.instrumento) return String(d.instrumento);
   if (d.funcao) return String(d.funcao);
-  return "_geral";
+  if (d.instrumento) return String(d.instrumento);
+  return SLOT_GERAL;
 }
 
-/** "recepcao" -> "Recepção", "boas_vindas" -> "Boas vindas" (para funções fora da lista conhecida) */
+/** "boas_vindas" -> "Boas vindas" (função que não existe mais no ministério) */
 export function rotuloDeChave(chave) {
-  const texto = String(chave || "")
-    .replace(/[_-]+/g, " ")
-    .trim()
-    .split(/\s+/)
-    .map((p) => p.replace(/coes$/i, "ções").replace(/cao$/i, "ção").replace(/sao$/i, "são").replace(/oes$/i, "ões"))
-    .join(" ");
+  const texto = String(chave || "").replace(/[_-]+/g, " ").trim();
   return texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : "Função";
 }
 
-export function metaSlot(chave, areaNome) {
-  if (chave === "_geral") {
-    return { nome: areaNome || "Equipe", icone: "equipe", ordem: 0 };
-  }
-  return SLOT_META[chave] || { nome: rotuloDeChave(chave), icone: "equipe", ordem: 50 };
+/** Nome da função na área ("Bateria"), procurando também nas escondidas/arquivadas */
+export function nomeDaFuncao(area, chave) {
+  if (!chave || chave === SLOT_GERAL) return area?.nome || "Equipe";
+  const f =
+    (area?.funcoes || []).find((x) => x.chave === chave) ||
+    (area?.funcoes_todas || []).find((x) => x.chave === chave);
+  return f?.nome || rotuloDeChave(chave);
 }
 
 export function horaDeDatetime(value) {
@@ -135,33 +88,30 @@ function membroUnificado(attr, ordem, tipoSlot) {
 }
 
 /**
- * Monta slots (instrumentos/funções) de uma área com as pessoas dentro.
+ * Monta os slots de uma área: um por função do ministério naquele evento (na ordem configurada),
+ * mais as funções que já têm gente mas saíram da configuração, e o "geral" (sem função) quando
+ * o ministério não tem funções ou alguém foi escalado sem função.
  */
-export function montarSlotsDaArea(area, limitesPorChave = null) {
-  const grupo = chaveAreaGrupo(area.nome);
-  const chaveDetalhe = chaveDetalheDoGrupo(grupo);
-  const padrao = SLOTS_PADRAO_AREA[grupo] || ["_geral"];
+export function montarSlotsDaArea(area) {
   const attrs = area.atribuicoes || [];
-  const usados = new Set(attrs.map((a) => chaveSlotDeDetalhes(area.nome, a.detalhes)));
-  const chaves = [...padrao];
-  for (const u of usados) {
-    if (!chaves.includes(u)) chaves.push(u);
-  }
-  const limites = limitesPorChave || getLimitesPorArea(area.nome);
+  const funcoes = area.funcoes || [];
+  const chaves = funcoes.map((f) => f.chave);
+  const usados = attrs.map((a) => chaveSlotDeDetalhes(a.detalhes));
+  for (const u of usados) if (u !== SLOT_GERAL && !chaves.includes(u)) chaves.push(u);
+  if (!funcoes.length || usados.includes(SLOT_GERAL)) chaves.push(SLOT_GERAL);
 
   const slots = {};
   chaves.forEach((chave, idx) => {
-    const meta = metaSlot(chave, area.nome);
-    const membrosAttr = attrs.filter((a) => chaveSlotDeDetalhes(area.nome, a.detalhes) === chave);
-    const limite = limites && limites[chave] != null ? limites[chave] : null;
+    const funcao = funcoes.find((f) => f.chave === chave) || null;
+    const membrosAttr = attrs.filter((a) => chaveSlotDeDetalhes(a.detalhes) === chave);
     slots[chave] = {
       tipo: chave,
-      nome: meta.nome,
-      icone: meta.icone,
-      limite,
+      nome: nomeDaFuncao(area, chave),
+      id_ministerio_funcao: funcao?.id_ministerio_funcao ?? null,
+      limite: funcao?.vagas ?? null,
       atual: membrosAttr.length,
-      ordem: meta.ordem ?? idx + 1,
-      chaveDetalhe: chave === "_geral" ? null : chaveDetalhe,
+      ordem: idx + 1,
+      chaveDetalhe: chave === SLOT_GERAL ? null : "funcao",
       id_escala_area: area.id_escala_area,
       areaNome: area.nome,
       id_ministerio: area.id_ministerio ?? null,
@@ -181,7 +131,7 @@ export function formatarEventoUnificado(evento, { incluirSlotsVazios = true } = 
   for (const area of areas) {
     const slots = montarSlotsDaArea(area);
     for (const [chave, slot] of Object.entries(slots)) {
-      if (!incluirSlotsVazios && slot.membros.length === 0 && slot.tipo === "_geral") continue;
+      if (!incluirSlotsVazios && slot.membros.length === 0 && slot.tipo === SLOT_GERAL) continue;
       ordemGlobal += 1;
       const idSlot = `${area.id_escala_area}:${chave}`;
       instrumentos[idSlot] = { ...slot, ordem: ordemGlobal };

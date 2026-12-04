@@ -1,5 +1,6 @@
 import { Router } from "express";
 import EscalaController from "../controllers/EscalaController.js";
+import EstruturaMinisterioService from "../services/EstruturaMinisterioService.js";
 import verificarToken from "../middlewares/authMiddleware.js";
 import {
   adminOnly,
@@ -164,5 +165,15 @@ router.post(
   EscalaController.moverAtribuicao
 );
 router.delete("/atribuicoes/:id", adminAndLiderMinisterio, EscalaController.removeAtribuicao);
+
+// Funções de um ministério NESTE evento: esconder as que não vão ter ou mudar as vagas
+// (a permissão — admin ou líder daquele ministério — é conferida no serviço)
+router.put("/areas/:id/funcoes", adminAndLiderMinisterio, async (req, res, next) => {
+  try {
+    res.json(await EstruturaMinisterioService.ajustarArea(req.params.id, req.body?.ajustes, req.usuario));
+  } catch (err) {
+    next(err);
+  }
+});
 
 export default router;

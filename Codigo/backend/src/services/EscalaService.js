@@ -29,12 +29,12 @@ import {
   dataIsoDeDatetime,
   diaDaSemanaIso,
   chaveSlotDeDetalhes,
-  chaveAreaGrupo,
-  chaveDetalheDoGrupo,
+  rotuloDeChave,
+  SLOT_GERAL,
   horaDeDatetime,
   tipoEventoPorTitulo,
 } from "../utils/escalaUnificada.js";
-import { getLimitesPorArea } from "../config/ministerioCampos.js";
+import EstruturaMinisterioService from "./EstruturaMinisterioService.js";
 
 /**
  * Conflitos que o líder/admin pode aceitar conscientemente ("adicionar mesmo assim"):
@@ -458,17 +458,13 @@ class EscalaService {
     await this._assertPodeGerenciarArea(area, idUsuarioLogado, tipoUsuario);
 
     const detalhesObj = detalhes && typeof detalhes === "object" ? detalhes : {};
-    const habilidade = ValidadorEscala.validarHabilidadeUsuario(atribuicao.area_nome, detalhesObj);
+    const [areaComFuncoes] = await EstruturaMinisterioService.anexarAsAreas([area]);
+    const habilidade = await ValidadorEscala.validarHabilidadeUsuario(areaComFuncoes, detalhesObj, parsed);
     if (!habilidade.valido) throw new ValidationError(habilidade.mensagem);
 
     // Mesma pessoa, mesmo evento: só o limite de vagas da nova função importa
     // (a própria atribuição não conta para o limite)
-    const limite = await ValidadorEscala.validarLimiteInstrumento(
-      atribuicao.id_escala_area,
-      atribuicao.area_nome,
-      detalhesObj,
-      parsed
-    );
+    const limite = await ValidadorEscala.validarLimiteInstrumento(areaComFuncoes, detalhesObj, parsed);
     // Quem faz duas funções na área não pode ser trocado para a outra que já faz
     const mesmoEvento = await ValidadorEscala.validarConflitoMesmoEvento(
       atribuicao.id_usuario,
@@ -567,8 +563,9 @@ class EscalaService {
 
     // Mesmo critério da planilha e do calendário: ministério excluído/desativado sem ninguém escalado some
     const [{ areas: areasVisiveis }] = await this._ocultarMinisteriosRemovidos([{ areas: areasComAtribuicoes }]);
-    const areasDoPerfil =
-      tipoUsuario === USER_TYPES.MEMBER ? areasVisiveis.filter((a) => a.publicada_em) : areasVisiveis;
+    const areasDoPerfil = await EstruturaMinisterioService.anexarAsAreas(
+      tipoUsuario === USER_TYPES.MEMBER ? areasVisiveis.filter((a) => a.publicada_em) : areasVisiveis
+    );
     return { ...evento, areas: this._ocultarTelefonesSeMembro(areasDoPerfil, tipoUsuario), ministerios };
   }
 
@@ -777,8 +774,12 @@ class EscalaService {
     };
   }
 
-  _formatarEventosComPermissao(eventos, idsMinisteriosLider = [], tipoUsuario = null) {
+  /** Eventos no formato da tela, com as funções de cada ministério e o que o usuário pode editar */
+  async _formatarEventosComPermissao(eventos, idsMinisteriosLider = [], tipoUsuario = null) {
+    const todasAreas = await EstruturaMinisterioService.anexarAsAreas(eventos.flatMap((ev) => ev.areas || []));
+    const porId = new Map(todasAreas.map((a) => [a.id_escala_area, a]));
     return eventos.map((ev) => {
+      ev = { ...ev, areas: (ev.areas || []).map((a) => porId.get(a.id_escala_area) || a) };
       const areas = (ev.areas || []).map((ar) => {
         let podeGerenciar = tipoUsuario === USER_TYPES.ADMIN;
         if (tipoUsuario === USER_TYPES.LEADER && idsMinisteriosLider.length) {
@@ -811,7 +812,7 @@ class EscalaService {
   async getVisualizacaoDia(data, idUsuario = null, tipoUsuario = null, idsMinisterios = null) {
     const eventos = await this.getVisaoDia(data, tipoUsuario, idsMinisterios);
     const idsLider = await this._idsMinisteriosLider(idUsuario, tipoUsuario);
-    const unificados = this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario);
+    const unificados = (await this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario));
     return {
       sucesso: true,
       dados: {
@@ -826,7 +827,7 @@ class EscalaService {
   async getVisualizacaoSemana(dataInicio, idUsuario = null, tipoUsuario = null, idsMinisterios = null) {
     const eventos = await this.getVisaoSemana(dataInicio, tipoUsuario, idsMinisterios);
     const idsLider = await this._idsMinisteriosLider(idUsuario, tipoUsuario);
-    const unificados = this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario);
+    const unificados = (await this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario));
     const dataFim = adicionarDias(dataInicio, 6);
     const dias = [];
     for (let i = 0; i < 7; i++) {
@@ -871,7 +872,7 @@ class EscalaService {
       idsMinisterios
     );
     const idsLider = await this._idsMinisteriosLider(idUsuario, tipoUsuario);
-    const unificados = this._formatarEventosComPermissao(filtrados, idsLider, tipoUsuario).sort((a, b) =>
+    const unificados = (await this._formatarEventosComPermissao(filtrados, idsLider, tipoUsuario)).sort((a, b) =>
       `${a.data} ${a.horaInicio || ""}`.localeCompare(`${b.data} ${b.horaInicio || ""}`)
     );
     const datas = new Set(unificados.map((e) => e.data));
@@ -893,7 +894,7 @@ class EscalaService {
   async getVisualizacaoMes(ano, mes, modo = "compacto", idUsuario = null, tipoUsuario = null, idsMinisterios = null) {
     const eventos = await this.getVisaoMes(ano, mes, tipoUsuario, idsMinisterios);
     const idsLider = await this._idsMinisteriosLider(idUsuario, tipoUsuario);
-    const unificados = this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario);
+    const unificados = (await this._formatarEventosComPermissao(eventos, idsLider, tipoUsuario));
     const y = Number(ano);
     const m = Number(mes);
     const ultimo = new Date(y, m, 0).getDate();
@@ -944,57 +945,42 @@ class EscalaService {
     };
   }
 
+  /** Área de destino: pelo id, ou pela função (a área cujo ministério tem essa função) */
   _resolverAreaDestino(eventoCompleto, { id_escala_area, instrumentoDestino }) {
-    if (id_escala_area) {
-      const area = (eventoCompleto.areas || []).find(
-        (a) => a.id_escala_area === Number(id_escala_area)
-      );
-      return area || null;
-    }
+    const areas = eventoCompleto.areas || [];
+    if (id_escala_area) return areas.find((a) => a.id_escala_area === Number(id_escala_area)) || null;
     if (!instrumentoDestino) return null;
     const chave = String(instrumentoDestino);
-    const grupoAlvo =
-      chaveAreaGrupo(chave) !== "area"
-        ? chaveAreaGrupo(chave)
-        : ["vocal", "violao", "guitarra", "baixo", "teclado", "piano", "bateria"].includes(chave)
-          ? "louvor"
-          : ["mesa", "operador_som", "transmissao", "projecao"].includes(chave)
-            ? "som"
-            : ["portaria", "boas_vindas", "cadastro", "coordenacao"].includes(chave)
-              ? "voluntarios"
-              : null;
-    if (grupoAlvo) {
-      return (
-        (eventoCompleto.areas || []).find((a) => chaveAreaGrupo(a.nome) === grupoAlvo) || null
-      );
-    }
     return (
-      (eventoCompleto.areas || []).find(
-        (a) => String(a.nome).toLowerCase() === chave.toLowerCase()
-      ) || null
+      areas.find((a) => (a.funcoes || []).some((f) => f.chave === chave)) ||
+      areas.find((a) => String(a.nome).toLowerCase() === chave.toLowerCase()) ||
+      null
     );
   }
 
-  _detalhesComSlot(areaNome, detalhesBase, instrumentoDestino) {
+  /** Detalhes com a função de destino (o "geral" = sem função) */
+  _detalhesComSlot(detalhesBase, instrumentoDestino) {
     const base = detalhesBase && typeof detalhesBase === "object" ? { ...detalhesBase } : {};
-    if (!instrumentoDestino || instrumentoDestino === "_geral") return base;
-    const campo = chaveDetalheDoGrupo(chaveAreaGrupo(areaNome));
-    base[campo] = instrumentoDestino;
-    if (campo === "instrumento") delete base.funcao;
+    delete base.instrumento;
+    if (!instrumentoDestino) return base;
+    if (instrumentoDestino === SLOT_GERAL) delete base.funcao;
+    else base.funcao = String(instrumentoDestino);
     return base;
   }
 
   /**
-   * Detalhes ao mover: dentro do mesmo tipo de ministério mantém a função (ex.: violão → violão);
-   * para outro ministério a função antiga não vale (violão no Som era recusado) — fica só a observação.
+   * Detalhes ao mover: no mesmo ministério mantém as informações (e troca a função, se pedida);
+   * para outro ministério as funções e campos são outros — fica só a observação.
    */
-  _detalhesParaDestino(areaOrigemNome, areaDestinoNome, detalhesBase, instrumentoDestino) {
-    const mesmoGrupo =
-      String(areaOrigemNome || "").toLowerCase().trim() === String(areaDestinoNome || "").toLowerCase().trim() ||
-      (chaveAreaGrupo(areaOrigemNome) !== "area" && chaveAreaGrupo(areaOrigemNome) === chaveAreaGrupo(areaDestinoNome));
-    if (mesmoGrupo) return this._detalhesComSlot(areaDestinoNome, detalhesBase, instrumentoDestino);
+  _detalhesParaDestino(areaOrigem, areaDestino, detalhesBase, instrumentoDestino) {
+    const mesmoMinisterio =
+      (areaOrigem?.id_ministerio != null && Number(areaOrigem.id_ministerio) === Number(areaDestino?.id_ministerio)) ||
+      String(areaOrigem?.nome || "").toLowerCase().trim() === String(areaDestino?.nome || "").toLowerCase().trim();
+    if (mesmoMinisterio) return this._detalhesComSlot(detalhesBase, instrumentoDestino);
     const base = detalhesBase && typeof detalhesBase === "object" ? detalhesBase : {};
-    return base.observacoes ? { observacoes: base.observacoes } : {};
+    // Função de destino só vale se existir no ministério de destino (soltar na coluna "Som · Mesa")
+    const existeNoDestino = (areaDestino?.funcoes || []).some((f) => f.chave === String(instrumentoDestino));
+    return this._detalhesComSlot(base.observacoes ? { observacoes: base.observacoes } : {}, existeNoDestino ? instrumentoDestino : null);
   }
 
   async validarMoverMembro(body) {
@@ -1013,9 +999,9 @@ class EscalaService {
     if (!areaDestino) throw new ValidationError("Área/instrumento de destino não encontrado");
 
     const detalhes = this._detalhesParaDestino(
-      atribuicao.area_nome,
-      areaDestino.nome,
-      body.detalhes || atribuicao.detalhes,
+      { id_ministerio: atribuicao.id_ministerio, nome: atribuicao.area_nome },
+      areaDestino,
+      body.detalhes || this._lerDetalhes(atribuicao.detalhes),
       body.instrumentoDestino
     );
 
@@ -1042,19 +1028,15 @@ class EscalaService {
       : conflitos;
 
     const avisos = resultado.conflitos.filter((c) => c.valido && c.tipo === "limite");
-    const limites = getLimitesPorArea(areaDestino.nome);
     const slot = body.instrumentoDestino;
-    if (limites && slot && limites[slot] != null) {
-      const atual = await EscalaRepository.contarPorFuncaoNaArea(
-        areaDestino.id_escala_area,
-        chaveDetalheDoGrupo(chaveAreaGrupo(areaDestino.nome)),
-        slot
-      );
-      if (atual === limites[slot] - 1) {
+    const funcaoDestino = (areaDestino.funcoes || []).find((f) => f.chave === slot);
+    if (funcaoDestino?.vagas != null) {
+      const atual = await EscalaRepository.contarPorFuncaoNaArea(areaDestino.id_escala_area, "funcao", slot);
+      if (atual === funcaoDestino.vagas - 1) {
         avisos.push({
           tipo: "limite_proximo",
           gravidade: "baixa",
-          mensagem: `${slot} tem ${atual} de ${limites[slot]} vagas. Após adicionar, ficará ${atual + 1}/${limites[slot]}.`,
+          mensagem: `${funcaoDestino.nome} tem ${atual} de ${funcaoDestino.vagas} vagas. Após adicionar, ficará ${atual + 1}/${funcaoDestino.vagas}.`,
         });
       }
     }
@@ -1076,7 +1058,7 @@ class EscalaService {
         evento: destinoCompleto.titulo,
         data: dataIsoDeDatetime(destinoCompleto.data_hora),
         horario: `${horaDeDatetime(destinoCompleto.data_hora)} - ${horaDeDatetime(destinoCompleto.data_hora_fim)}`,
-        instrumento: body.instrumentoDestino || areaDestino.nome,
+        instrumento: funcaoDestino?.nome || areaDestino.nome,
         id_escala_area: areaDestino.id_escala_area,
       },
     };
@@ -1094,10 +1076,10 @@ class EscalaService {
     const idAtribuicao = this._parseId(body.membroEscalaOrigemId || body.id_escala_atribuicao);
     const atribuicao = await EscalaRepository.buscarAtribuicaoCompleta(idAtribuicao);
     const areaDestinoId = validacao.dadosDestino.id_escala_area;
-    const areaDestino = await EscalaRepository.buscarAreaPorId(areaDestinoId);
+    const [areaDestino] = await EstruturaMinisterioService.anexarAsAreas([await EscalaRepository.buscarAreaPorId(areaDestinoId)]);
     const detalhes = this._detalhesParaDestino(
-      atribuicao.area_nome,
-      areaDestino.nome,
+      { id_ministerio: atribuicao.id_ministerio, nome: atribuicao.area_nome },
+      areaDestino,
       body.detalhes || atribuicao.detalhes,
       body.instrumentoDestino
     );
@@ -1205,6 +1187,14 @@ class EscalaService {
     if (!this._podeVerRascunho(tipo)) {
       rows = rows.filter((r) => r.status !== ESCALA_STATUS.RASCUNHO && r.publicada_em);
     }
+    // Nome da função ("Bateria") a partir da configuração do ministério
+    const estruturas = await EstruturaMinisterioService.porMinisterios(rows.map((r) => r.id_ministerio));
+    const nomeFuncao = (r) => {
+      const chave = chaveSlotDeDetalhes(this._lerDetalhes(r.detalhes));
+      if (chave === SLOT_GERAL) return r.area_nome;
+      const f = estruturas.get(Number(r.id_ministerio))?.funcoes.find((x) => x.chave === chave);
+      return f?.nome || rotuloDeChave(chave);
+    };
     const escalas = rows.map((r) => ({
       id: r.id_escala_atribuicao,
       escalaId: r.id_escala_evento,
@@ -1216,7 +1206,7 @@ class EscalaService {
         tipo: tipoEventoPorTitulo(r.titulo),
       },
       horario: `${horaDeDatetime(r.data_hora)} - ${horaDeDatetime(r.data_hora_fim)}`,
-      instrumento: chaveSlotDeDetalhes(r.area_nome, r.detalhes),
+      instrumento: nomeFuncao(r),
       area: r.area_nome,
       status: r.status,
     }));
@@ -1331,7 +1321,7 @@ class EscalaService {
     const detalhesFinais =
       detalhes && typeof detalhes === "object"
         ? detalhes
-        : this._detalhesParaDestino(atribuicao.area_nome, areaDestino.nome, atribuicao.detalhes, null);
+        : this._detalhesParaDestino(areaOrigem, areaDestino, atribuicao.detalhes, null);
 
     const { valido, conflitos } = await ValidadorEscala.validarTodosConflitos({
       idUsuario: atribuicao.id_usuario,
@@ -1752,8 +1742,8 @@ class EscalaService {
       const naArea = await knex("escala_atribuicao")
         .where({ id_escala_area: a.id_escala_area, id_usuario: a.id_usuario })
         .select("detalhes");
-      const chave = chaveSlotDeDetalhes(area?.nome || a.area_nome, this._lerDetalhes(a.detalhes));
-      if (naArea.some((r) => chaveSlotDeDetalhes(area?.nome || a.area_nome, this._lerDetalhes(r.detalhes)) === chave)) {
+      const chave = chaveSlotDeDetalhes(this._lerDetalhes(a.detalhes));
+      if (naArea.some((r) => chaveSlotDeDetalhes(this._lerDetalhes(r.detalhes)) === chave)) {
         return;
       }
       try {

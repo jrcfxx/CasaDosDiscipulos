@@ -1,18 +1,14 @@
-import { getCamposPorArea } from "../config/ministerioCampos";
+import { nomeDaFuncao } from "../hooks/useEstruturaMinisterios";
 
 type Detalhes = Record<string, string | number | null> | null | undefined;
 
 /**
- * Função da pessoa na área ("Violão", "Câmera 1"...), a partir dos campos de escolha da área.
- * Observações e textos livres ficam de fora: aqui é só o rótulo curto.
+ * Função da pessoa na área ("Violão", "Story"…), pela configuração do ministério.
+ * Observações e campos extras ficam de fora: aqui é só o rótulo curto.
  */
-export function funcaoDe(detalhes: Detalhes, nomeArea: string): string | null {
+export function funcaoDe(detalhes: Detalhes, nomeArea: string, idMinisterio?: number | null): string | null {
   if (!detalhes) return null;
-  for (const campo of getCamposPorArea(nomeArea)) {
-    if (campo.tipo !== "select") continue;
-    const v = detalhes[campo.chave];
-    if (v == null || !String(v).trim()) continue;
-    return campo.opcoes?.find((o) => o.value === v)?.label ?? String(v);
-  }
-  return null;
+  const chave = detalhes.funcao ?? detalhes.instrumento;
+  if (chave == null || !String(chave).trim()) return null;
+  return nomeDaFuncao(nomeArea, String(chave), idMinisterio);
 }

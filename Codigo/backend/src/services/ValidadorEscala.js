@@ -1,7 +1,8 @@
 import EscalaRepository from "../repository/EscalaRepository.js";
 import MinisterioModel from "../models/MinisterioModel.js";
-import { getConfigPorArea, getLimitesPorArea } from "../config/ministerioCampos.js";
-import { chaveSlotDeDetalhes, metaSlot } from "../utils/escalaUnificada.js";
+import knex from "../database/index.js";
+import EstruturaMinisterioService from "./EstruturaMinisterioService.js";
+import { chaveSlotDeDetalhes, rotuloDeChave, SLOT_GERAL } from "../utils/escalaUnificada.js";
 
 function lerDetalhes(d) {
   if (!d) return null;
@@ -14,9 +15,9 @@ function lerDetalhes(d) {
 }
 
 /** "Louvor (Vocal)" — ou só "Louvor" quando não há função definida */
-function areaComFuncao(areaNome, chave) {
+function areaComFuncao(areaNome, chave, nomeFuncao = null) {
   const nome = areaNome || "esta área";
-  return chave && chave !== "_geral" ? `${nome} (${metaSlot(chave, areaNome).nome})` : nome;
+  return chave && chave !== SLOT_GERAL ? `${nome} (${nomeFuncao || rotuloDeChave(chave)})` : nome;
 }
 
 /**
@@ -66,17 +67,17 @@ class ValidadorEscala {
     const participa = await this.validarParticipacaoMinisterio(idUsuario, idMinisterioDestino);
     if (!participa.valido) conflitos.push(participa);
 
-    if (detalhes && areaNome) {
-      const habilidade = this.validarHabilidadeUsuario(areaNome, detalhes);
-      if (!habilidade.valido) conflitos.push(habilidade);
+    if (detalhes && idArea) {
+      // Funções e campos que o ministério configurou, com os ajustes deste evento
+      const areaBruta = await EscalaRepository.buscarAreaPorId(idArea);
+      const [area] = areaBruta ? await EstruturaMinisterioService.anexarAsAreas([areaBruta]) : [null];
+      if (area) {
+        const habilidade = await this.validarHabilidadeUsuario(area, lerDetalhes(detalhes), idAtribuicaoExcluir);
+        if (!habilidade.valido) conflitos.push(habilidade);
 
-      const limite = await this.validarLimiteInstrumento(
-        idArea,
-        areaNome,
-        detalhes,
-        idAtribuicaoExcluir
-      );
-      if (!limite.valido) conflitos.push(limite);
+        const limite = await this.validarLimiteInstrumento(area, lerDetalhes(detalhes), idAtribuicaoExcluir);
+        if (!limite.valido) conflitos.push(limite);
+      }
     }
 
     // Disponibilidade/skill: domínio ainda não existe
@@ -151,11 +152,13 @@ class ValidadorEscala {
       return (areaDestino && Number(e.id_escala_area) === areaDestino) || (origem && destino && origem === destino);
     });
     if (mesmaArea.length) {
-      const chaveDestino = chaveSlotDeDetalhes(areaNome || mesmaArea[0].area_nome, lerDetalhes(detalhes));
-      const comFuncao = mesmaArea.map((e) => ({
-        ...e,
-        chave: chaveSlotDeDetalhes(e.area_nome, lerDetalhes(e.detalhes)),
-      }));
+      const chaveDestino = chaveSlotDeDetalhes(lerDetalhes(detalhes));
+      const estruturas = await EstruturaMinisterioService.porMinisterios(mesmaArea.map((e) => e.id_ministerio));
+      const comFuncao = mesmaArea.map((e) => {
+        const chave = chaveSlotDeDetalhes(lerDetalhes(e.detalhes));
+        const f = estruturas.get(Number(e.id_ministerio))?.funcoes.find((x) => x.chave === chave);
+        return { ...e, chave, nomeFuncao: f?.nome || null };
+      });
       const mesmaFuncao = comFuncao.find(
         (e) => areaDestino && Number(e.id_escala_area) === areaDestino && e.chave === chaveDestino
       );
@@ -163,12 +166,12 @@ class ValidadorEscala {
         return {
           tipo: "mesma_funcao",
           valido: false,
-          mensagem: `Esta pessoa já está escalada em ${areaComFuncao(mesmaFuncao.area_nome, mesmaFuncao.chave)} neste evento.`,
+          mensagem: `Esta pessoa já está escalada em ${areaComFuncao(mesmaFuncao.area_nome, mesmaFuncao.chave, mesmaFuncao.nomeFuncao)} neste evento.`,
           sugestao: "Escolha outra função ou outra pessoa.",
           detalhe: mesmaFuncao,
         };
       }
-      const onde = comFuncao.map((e) => areaComFuncao(e.area_nome, e.chave)).join(", ");
+      const onde = comFuncao.map((e) => areaComFuncao(e.area_nome, e.chave, e.nomeFuncao)).join(", ");
       return {
         tipo: "mesma_area",
         valido: false,
@@ -231,58 +234,63 @@ class ValidadorEscala {
     };
   }
 
-  validarHabilidadeUsuario(areaNome, detalhes) {
-    const config = getConfigPorArea(areaNome);
-    if (!config) {
-      return { tipo: "habilidade", valido: true, mensagem: "Sem validação específica", skip: true };
+  /**
+   * A função e as listas preenchidas existem no ministério? Uma função arquivada/escondida só vale
+   * para quem já estava nela (editar a observação de uma escala antiga não pode falhar).
+   */
+  async validarHabilidadeUsuario(area, detalhes, idAtribuicaoExcluir = null) {
+    const d = detalhes || {};
+    const chave = chaveSlotDeDetalhes(d);
+    if (chave !== SLOT_GERAL && !(area.funcoes || []).some((f) => f.chave === chave)) {
+      let jaEstava = false;
+      if (idAtribuicaoExcluir) {
+        const atual = await knex("escala_atribuicao").where("id_escala_atribuicao", idAtribuicaoExcluir).first("detalhes", "id_escala_area");
+        jaEstava = Number(atual?.id_escala_area) === Number(area.id_escala_area) && chaveSlotDeDetalhes(lerDetalhes(atual?.detalhes)) === chave;
+      }
+      if (!jaEstava) {
+        const nomes = (area.funcoes || []).map((f) => f.nome);
+        return {
+          tipo: "habilidade",
+          valido: false,
+          mensagem: `A função escolhida não existe em ${area.nome} neste evento.`,
+          sugestao: nomes.length ? `Use uma destas: ${nomes.join(", ")}.` : "Este ministério não tem funções: deixe sem função.",
+        };
+      }
     }
-    for (const campo of config.campos || []) {
-      if (campo.tipo === "select" && campo.opcoes?.length) {
-        const valor = detalhes?.[campo.chave];
-        if (valor != null && valor !== "" && !campo.opcoes.includes(String(valor))) {
-          return {
-            tipo: "habilidade",
-            valido: false,
-            mensagem: `Valor inválido para ${campo.chave}: ${valor}`,
-            sugestao: `Use uma das opções: ${campo.opcoes.join(", ")}`,
-          };
-        }
+    for (const campo of area.campos || []) {
+      if (campo.tipo !== "lista") continue;
+      const valor = d[campo.chave];
+      if (valor != null && valor !== "" && !campo.opcoes.includes(String(valor))) {
+        return {
+          tipo: "habilidade",
+          valido: false,
+          mensagem: `"${valor}" não é uma opção de ${campo.rotulo}.`,
+          sugestao: `Use uma das opções: ${campo.opcoes.join(", ")}.`,
+        };
       }
     }
     return { tipo: "habilidade", valido: true, mensagem: "Função válida" };
   }
 
-  async validarLimiteInstrumento(idArea, areaNome, detalhes, idAtribuicaoExcluir = null) {
-    const limites = getLimitesPorArea(areaNome);
-    if (!limites) {
-      return { tipo: "limite", valido: true, mensagem: "Sem limite configurado", skip: true };
-    }
-    const chave = detalhes?.instrumento ? "instrumento" : detalhes?.funcao ? "funcao" : null;
-    if (!chave) {
-      return { tipo: "limite", valido: true, mensagem: "Sem função para limitar", skip: true };
-    }
-    const valor = detalhes[chave];
-    const limite = limites[valor];
-    if (limite == null) {
+  /** Vagas da função NAQUELE evento (padrão do ministério ou o ajuste do evento) */
+  async validarLimiteInstrumento(area, detalhes, idAtribuicaoExcluir = null) {
+    const chave = chaveSlotDeDetalhes(detalhes);
+    const funcao = (area.funcoes || []).find((f) => f.chave === chave);
+    if (!funcao || funcao.vagas == null) {
       return { tipo: "limite", valido: true, mensagem: "Função sem limite", skip: true };
     }
-    const atual = await EscalaRepository.contarPorFuncaoNaArea(
-      idArea,
-      chave,
-      valor,
-      idAtribuicaoExcluir
-    );
-    if (atual >= limite) {
+    const atual = await EscalaRepository.contarPorFuncaoNaArea(area.id_escala_area, "funcao", chave, idAtribuicaoExcluir);
+    if (atual >= funcao.vagas) {
       return {
         tipo: "limite",
         valido: false,
-        mensagem: `${valor} já está com as vagas preenchidas (${atual}/${limite}).`,
-        sugestao: "Escolha outra função ou remova alguém da escala.",
-        limite,
+        mensagem: `${funcao.nome} já está com as vagas preenchidas (${atual}/${funcao.vagas}).`,
+        sugestao: "Escolha outra função, tire alguém da escala ou aumente as vagas deste evento.",
+        limite: funcao.vagas,
         atual,
       };
     }
-    return { tipo: "limite", valido: true, mensagem: "Dentro do limite", limite, atual };
+    return { tipo: "limite", valido: true, mensagem: "Dentro do limite", limite: funcao.vagas, atual };
   }
 }
 

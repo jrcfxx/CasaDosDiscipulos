@@ -22,3 +22,28 @@ export const updateMinisterioSchema = Joi.object({
   id_lideres: Joi.array().items(Joi.number().integer().positive()),
   id_paralelismos: Joi.array().items(Joi.number().integer().positive()),
 });
+
+/** Funções e campos da escala configurados para o ministério */
+export const estruturaMinisterioSchema = Joi.object({
+  funcoes: Joi.array()
+    .max(40)
+    .items(
+      Joi.object({
+        id_ministerio_funcao: Joi.number().integer().positive().allow(null),
+        nome: Joi.string().trim().min(1).max(80).required().messages({ "string.empty": "Toda função precisa de um nome" }),
+        vagas: Joi.number().integer().min(1).max(99).allow(null, ""),
+      }).unknown(true)
+    )
+    .required(),
+  campos: Joi.array()
+    .max(20)
+    .items(
+      Joi.object({
+        id_ministerio_campo: Joi.number().integer().positive().allow(null),
+        rotulo: Joi.string().trim().min(1).max(80).required().messages({ "string.empty": "Todo campo precisa de um nome" }),
+        tipo: Joi.string().valid("texto", "texto_longo", "lista").required(),
+        opcoes: Joi.array().max(30).items(Joi.string().trim().max(80).allow("")).default([]),
+      }).unknown(true)
+    )
+    .required(),
+});

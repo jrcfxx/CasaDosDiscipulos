@@ -17,6 +17,9 @@ const PortalDoDiscipuloUser: React.FC = () => {
           descricao: isLiderMinisterio ? "Monte a escala e veja onde você serve" : "Onde você serve e quem serve junto",
           icone: "calendario",
         },
+        ...(isLiderMinisterio
+          ? [{ to: "/usuario/ministerios", titulo: "Meus ministérios", descricao: "Funções, vagas e equipe na escala", icone: "igreja" as const }]
+          : []),
         { to: "/usuario/fala-ai", titulo: "Fala Aí, Discípulo", descricao: "Palavra do dia e comentários", icone: "conversa" },
         { to: "/usuario/staff", titulo: "Staff e Estrutura", descricao: "Quem serve em cada área", icone: "coordenacao" },
       ],

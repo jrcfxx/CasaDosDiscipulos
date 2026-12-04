@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import escalaService, { type MinhaEscala } from "../../services/escalaService";
 import { funcaoDe } from "../../utils/funcaoEscala";
+import { useEstruturaMinisterios } from "../../hooks/useEstruturaMinisterios";
 import { plural, toIsoDate } from "../../utils/escalaDatas";
 import Icone from "../ui/Icone";
 import "../../style/escalaMinhas.css";
@@ -61,6 +62,8 @@ function Equipe({ it, idUsuario }: { it: MinhaEscala; idUsuario?: number }) {
 
 /** Visão de quem serve: o próximo serviço em destaque e os seguintes, mês a mês */
 const MinhasEscalas: React.FC<Props> = ({ onAbrirEvento, onVerCalendario, idUsuario }) => {
+  // Funções dos ministérios (nomes "Bateria", "Story"…): re-renderiza quando chegam
+  useEstruturaMinisterios();
   const [itens, setItens] = useState<MinhaEscala[] | null>(null);
   const [erro, setErro] = useState(false);
 

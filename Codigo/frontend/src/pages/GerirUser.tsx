@@ -44,16 +44,14 @@ import BotoesExportar from "../components/ui/BotoesExportar";
 import { exportarUsuarios } from "../utils/exportacoes";
 import { tempoRelativo } from "../utils/eventosSeguranca";
 import ModalNivel from "../components/gerirUser/ModalNivel";
-import ModalMinisterio from "../components/gerirUser/ModalMinisterio";
-import type { Nivel, Usuario, UsuarioModal, NivelModal, MinisterioModal } from "../components/gerirUser/tipos";
+import type { Nivel, Usuario, UsuarioModal, NivelModal } from "../components/gerirUser/tipos";
 
 
 export default function GerenciarUsuarios() {
   // Progresso dos salvamentos (mostra spinner e evita envio duplo)
   const acaoUsuario = useAcao();
   const acaoNivel = useAcao();
-  const acaoMinisterio = useAcao();
-  const [abaAtiva, setAbaAtiva] = useState<"usuarios" | "niveis" | "ministerios">("usuarios");
+  const [abaAtiva, setAbaAtiva] = useState<"usuarios" | "niveis">("usuarios");
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [niveis, setNiveis] = useState<Nivel[]>([]);
   const [filtro, setFiltro] = useState("");
@@ -94,17 +92,6 @@ export default function GerenciarUsuarios() {
   const [showConfirmExcluirNivel, setShowConfirmExcluirNivel] = useState(false);
   const [nivelToExcluir, setNivelToExcluir] = useState<number | null>(null);
   const [ministerios, setMinisterios] = useState<import("../services/ministerioService").Ministerio[]>([]);
-  const [modalMinisterioAberto, setModalMinisterioAberto] = useState(false);
-  const [ministerioModal, setMinisterioModal] = useState<MinisterioModal>({
-    nome: "",
-    descricao: "",
-    ordem: 0,
-    ativo: true,
-    id_lideres: [],
-    id_paralelismos: [],
-  });
-  const [showConfirmExcluirMinisterio, setShowConfirmExcluirMinisterio] = useState(false);
-  const [ministerioToExcluir, setMinisterioToExcluir] = useState<number | null>(null);
 
   const tipoLabels: Record<string, string> = {
     lider: "Líder",
@@ -123,17 +110,11 @@ export default function GerenciarUsuarios() {
   }, [abaAtiva]);
 
   useEffect(() => {
-    fetchMinisterios(abaAtiva === "ministerios");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [abaAtiva]);
+    fetchMinisterios();
+  }, []);
 
   useEffect(() => {
-    if (modalAberto) fetchMinisterios(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [modalAberto]);
-
-  useEffect(() => {
-    if (modalAberto || modalNivelAberto || modalInativarAberto || modalMinisterioAberto) {
+    if (modalAberto || modalNivelAberto || modalInativarAberto) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -141,7 +122,7 @@ export default function GerenciarUsuarios() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [modalAberto, modalNivelAberto, modalInativarAberto, modalMinisterioAberto]);
+  }, [modalAberto, modalNivelAberto, modalInativarAberto]);
 
   const showToast = (msg: string, variant: "success" | "error" | "info" = "info") => {
     setToast(msg);
@@ -228,13 +209,12 @@ export default function GerenciarUsuarios() {
     }
   };
 
-  async function fetchMinisterios(incluirInativos = false) {
+  async function fetchMinisterios() {
     try {
-      const data = await ministerioService.getAll(incluirInativos);
+      const data = await ministerioService.getAll(false);
       setMinisterios(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Erro ao carregar ministérios:", err);
-      if (abaAtiva === "ministerios") showToast("Erro ao carregar ministérios", "error");
     }
   }
 
@@ -617,83 +597,9 @@ export default function GerenciarUsuarios() {
     }
   };
 
-  const lideresParaSelect = usuarios.filter((u) => u.tipo === "lider" && u.ativo);
-
-  const salvarMinisterio = async () => {
-    if (!ministerioModal.nome?.trim()) {
-      showToast("Preencha o nome do ministério");
-      return;
-    }
-    try {
-      const payload = {
-        nome: ministerioModal.nome.trim(),
-        descricao: ministerioModal.descricao?.trim() || "",
-        ordem: ministerioModal.ordem,
-        ativo: !!ministerioModal.ativo,
-        id_lideres: ministerioModal.id_lideres || [],
-        id_paralelismos: ministerioModal.id_paralelismos || [],
-      };
-      if (ministerioModal.id_ministerio) {
-        await ministerioService.update(ministerioModal.id_ministerio, payload);
-        showToast("Ministério atualizado!", "success");
-      } else {
-        await ministerioService.create(payload);
-        showToast("Ministério criado!", "success");
-      }
-      await fetchMinisterios(abaAtiva === "ministerios");
-      setModalMinisterioAberto(false);
-    } catch (erro) {
-      const err = erro as ErroApi;
-      const msg = err?.response?.data?.error || "Erro ao salvar ministério";
-      showToast(msg, "error");
-    }
-  };
-
-  const excluirMinisterioConfirm = async () => {
-    if (ministerioToExcluir === null) return;
-    try {
-      await ministerioService.delete(ministerioToExcluir);
-      showToast("Ministério excluído!", "success");
-      await fetchMinisterios(true);
-    } catch (erro) {
-      const err = erro as ErroApi;
-      const msg = err?.response?.data?.error || "Erro ao excluir ministério";
-      showToast(msg, "error");
-    }
-    setShowConfirmExcluirMinisterio(false);
-    setMinisterioToExcluir(null);
-  };
-
-  const novoMinisterio = () => {
-    setMinisterioModal({
-      id_ministerio: undefined,
-      nome: "",
-      descricao: "",
-      ordem: ministerios.length + 1,
-      ativo: true,
-      id_lideres: [],
-      id_paralelismos: [],
-    });
-    setModalMinisterioAberto(true);
-  };
-
-  const editarMinisterio = (m: (typeof ministerios)[number]) => {
-    setMinisterioModal({
-      id_ministerio: m.id_ministerio,
-      nome: m.nome,
-      descricao: m.descricao || "",
-      ordem: m.ordem,
-      ativo: m.ativo,
-      id_lideres: (m.lideres || []).map((l) => l.id_usuario),
-      id_paralelismos: m.id_paralelismos || [],
-    });
-    setModalMinisterioAberto(true);
-  };
-
   const ABAS: Array<{ id: typeof abaAtiva; nome: string; icone: NomeIcone }> = [
     { id: "usuarios", nome: "Usuários", icone: "equipe" },
     { id: "niveis", nome: "Níveis", icone: "formatura" },
-    { id: "ministerios", nome: "Ministérios", icone: "igreja" },
   ];
   const abasRef = useRef<Array<HTMLButtonElement | null>>([]);
   const trocarAbaPorSeta = (e: React.KeyboardEvent, i: number) => {
@@ -733,14 +639,6 @@ export default function GerenciarUsuarios() {
         { valor: [...pessoasPorNivel.values()].reduce((a, b) => a + b, 0), rotulo: "pessoas com nível" },
       ],
       acao: { rotulo: "Novo nível", onClick: abrirModalNivelCadastro },
-    },
-    ministerios: {
-      descricao: "As áreas de serviço da Casa, seus líderes e quem pode servir em mais de uma no mesmo evento.",
-      numeros: [
-        { valor: ministerios.filter((m) => m.ativo).length, rotulo: "ministérios ativos" },
-        { valor: new Set(ministerios.flatMap((m) => (m.lideres || []).map((l) => l.id_usuario))).size, rotulo: "líderes" },
-      ],
-      acao: { rotulo: "Novo ministério", onClick: novoMinisterio },
     },
   };
   const atual = resumo[abaAtiva];
@@ -969,71 +867,6 @@ export default function GerenciarUsuarios() {
               </section>
             )}
 
-            {/* ==================== MINISTÉRIOS ==================== */}
-            {abaAtiva === "ministerios" && (
-              ministerios.length === 0 ? (
-                <section className="gr-painel">
-                  <div className="gr-vazio">
-                    <Icone nome="igreja" tamanho={28} />
-                    <p><strong>Nenhum ministério ainda</strong></p>
-                    <p>Crie o primeiro no botão Novo ministério.</p>
-                  </div>
-                </section>
-              ) : (
-                <ul className="gr-ministerios" aria-label="Ministérios">
-                  {ministerios.map((m) => {
-                    const juntos = (m.id_paralelismos || [])
-                      .map((id) => ministerios.find((x) => x.id_ministerio === id)?.nome)
-                      .filter(Boolean);
-                    return (
-                      <li key={m.id_ministerio} className={`gr-ministerio${m.ativo ? "" : " gr-ministerio--inativo"}`}>
-                        <div className="gr-ministerio__topo">
-                          <span className="gr-ministerio__ordem" aria-label={`Posição ${m.ordem}`}>{m.ordem}</span>
-                          <h2 className="gr-ministerio__nome">{m.nome}</h2>
-                          {!m.ativo && <span className="gr-selo gr-selo--cinza">Inativo</span>}
-                        </div>
-                        {m.descricao && <p className="gr-ministerio__desc">{m.descricao}</p>}
-                        <div className="gr-ministerio__info">
-                          <span className="gr-pessoa__rotulo">Líderes</span>
-                          {(m.lideres || []).length ? (
-                            <ul className="gr-lideres">
-                              {(m.lideres || []).map((l) => (
-                                <li key={l.id_usuario}>
-                                  <span className="gr-avatar gr-avatar--mini" aria-hidden>
-                                    {l.nome.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}
-                                  </span>
-                                  {l.nome.split(" ")[0]}
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <span className="gr-alerta-mini"><Icone nome="alerta" tamanho={14} /> Sem líder definido</span>
-                          )}
-                        </div>
-                        {juntos.length > 0 && (
-                          <p className="gr-ministerio__juntos">
-                            <span className="gr-pessoa__rotulo">Pode servir junto com</span> {juntos.join(", ")}
-                          </p>
-                        )}
-                        <div className="gr-ministerio__acoes">
-                          <button type="button" className="sc-btn sc-btn--contorno" onClick={() => editarMinisterio(m)} aria-label={`Editar ${m.nome}`}>
-                            <Icone nome="editar" tamanho={15} /> Editar
-                          </button>
-                          <button
-                            type="button"
-                            className="sc-btn sc-btn--perigo gr-so-icone"
-                            onClick={() => { setMinisterioToExcluir(m.id_ministerio); setShowConfirmExcluirMinisterio(true); }}
-                            aria-label={`Excluir ${m.nome}`}
-                          >
-                            <Icone nome="lixeira" tamanho={16} />
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )
-            )}
           </div>
         </div>
       </main>
@@ -1126,34 +959,6 @@ export default function GerenciarUsuarios() {
         onCancel={() => {
           setShowConfirmReativarNivel(false);
           setNivelToReativar(null);
-        }}
-      />
-
-      {/* Modal de Cadastro/Edição de Ministério */}
-      {modalMinisterioAberto && (
-        <ModalMinisterio
-          ministerioModal={ministerioModal}
-          setMinisterioModal={setMinisterioModal}
-          lideresParaSelect={lideresParaSelect}
-          ministerios={ministerios}
-          onFechar={() => setModalMinisterioAberto(false)}
-          onSalvar={() => acaoMinisterio.executar(salvarMinisterio)}
-          salvando={acaoMinisterio.executando}
-        />
-      )}
-
-      <ConfirmModal
-        open={showConfirmExcluirMinisterio}
-        title="Excluir ministério?"
-        message="Esta ação não pode ser desfeita. As vinculações com usuários e eventos serão removidas."
-        confirmLabel="Excluir"
-        cancelLabel="Cancelar"
-        variant="danger"
-        onConfirm={excluirMinisterioConfirm}
-        textoCarregando="Excluindo…"
-        onCancel={() => {
-          setShowConfirmExcluirMinisterio(false);
-          setMinisterioToExcluir(null);
         }}
       />
 

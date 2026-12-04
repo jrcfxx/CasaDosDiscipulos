@@ -51,13 +51,3 @@ export interface NivelModal {
   descricao: string;
   ordem: number;
 }
-
-export interface MinisterioModal {
-  id_ministerio?: number;
-  nome: string;
-  descricao: string;
-  ordem: number;
-  ativo: boolean;
-  id_lideres: number[];
-  id_paralelismos: number[];
-}

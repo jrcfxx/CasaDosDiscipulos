@@ -1,4 +1,25 @@
 import knex from "../database/index.js";
+import { chaveSlotDeDetalhes } from "../utils/escalaUnificada.js";
+
+function lerJson(t) {
+  if (!t) return null;
+  if (typeof t === "object") return t;
+  try {
+    return JSON.parse(t);
+  } catch {
+    return null;
+  }
+}
+
+/** Grava a função sempre em detalhes.funcao ("instrumento" era o nome antigo, do Louvor) */
+function normalizarDetalhes(detalhes) {
+  const d = { ...detalhes };
+  if (d.instrumento != null) {
+    if (d.funcao == null || d.funcao === "") d.funcao = d.instrumento;
+    delete d.instrumento;
+  }
+  return JSON.stringify(d);
+}
 
 function parseDetalhes(row) {
   if (!row) return row;
@@ -169,6 +190,7 @@ const EscalaRepository = {
         "u.email as usuario_email",
         "u.telefone as usuario_telefone",
         "ar.nome as area_nome",
+        "ar.id_ministerio",
         "ar.publicada_em",
         "e.id_escala_evento",
         "e.titulo",
@@ -199,7 +221,7 @@ const EscalaRepository = {
   async criarAtribuicao(dados, trx = knex) {
     const payload = { ...dados };
     if (payload.detalhes && typeof payload.detalhes === "object") {
-      payload.detalhes = JSON.stringify(payload.detalhes);
+      payload.detalhes = normalizarDetalhes(payload.detalhes);
     }
     const [insertId] = await trx("escala_atribuicao").insert(payload);
     const row = await trx("escala_atribuicao as a")
@@ -213,7 +235,7 @@ const EscalaRepository = {
   async atualizarAtribuicao(id, dados, trx = knex) {
     const payload = { ...dados };
     if (payload.detalhes && typeof payload.detalhes === "object") {
-      payload.detalhes = JSON.stringify(payload.detalhes);
+      payload.detalhes = normalizarDetalhes(payload.detalhes);
     }
     await trx("escala_atribuicao").where("id_escala_atribuicao", id).update(payload);
     const row = await trx("escala_atribuicao as a")
@@ -298,24 +320,14 @@ const EscalaRepository = {
     return q;
   },
 
-  async contarPorFuncaoNaArea(idArea, chaveDetalhe, valor, idAtribuicaoExcluir = null) {
+  /** Quantas pessoas estão na função (detalhes.funcao; "instrumento" é o nome antigo) */
+  async contarPorFuncaoNaArea(idArea, _chaveDetalhe, valor, idAtribuicaoExcluir = null) {
     let q = knex("escala_atribuicao").where("id_escala_area", idArea).select("detalhes");
     if (idAtribuicaoExcluir) q = q.whereNot("id_escala_atribuicao", idAtribuicaoExcluir);
     const rows = await q;
-    let count = 0;
-    for (const r of rows) {
-      let d = r.detalhes;
-      if (typeof d === "string") {
-        try {
-          d = JSON.parse(d);
-        } catch {
-          d = null;
-        }
-      }
-      if (d && d[chaveDetalhe] === valor) count += 1;
-    }
-    return count;
+    return rows.filter((r) => chaveSlotDeDetalhes(lerJson(r.detalhes)) === String(valor)).length;
   },
+
 
   // ---------- Visões (intervalos) ----------
   async listarEventosCompletosNoIntervalo(dataInicio, dataFim) {

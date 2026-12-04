@@ -16,6 +16,7 @@ import {
   EscalaEventoCompleto,
 } from "../../services/escalaService";
 import { DetalhesResumo } from "../AtribuicaoDetalhesForm";
+import AjusteFuncoesEvento, { type AjusteFuncao } from "./AjusteFuncoesEvento";
 
 interface EscalaGradeDndProps {
   evento: EscalaEventoCompleto;
@@ -24,6 +25,8 @@ interface EscalaGradeDndProps {
   onEscalar: (areaId: number) => void;
   onEditar: (att: EscalaAtribuicao, areaNome: string) => void;
   onRemover: (att: EscalaAtribuicao) => void;
+  /** Ajustar funções/vagas só deste evento (devolve true se salvou) */
+  onAjustarFuncoes?: (areaId: number, ajustes: AjusteFuncao[]) => Promise<boolean>;
 }
 
 function IconDrag() {
@@ -69,12 +72,14 @@ function iniciais(nome?: string) {
 function PessoaChip({
   att,
   areaNome,
+  idMinisterio,
   disabled,
   onEditar,
   onRemover,
 }: {
   att: EscalaAtribuicao;
   areaNome: string;
+  idMinisterio?: number | null;
   disabled: boolean;
   onEditar: () => void;
   onRemover: () => void;
@@ -111,7 +116,7 @@ function PessoaChip({
       <div className="pessoa-info">
         <span className="pessoa-nome">{att.usuario_nome}</span>
         {att.detalhes && Object.keys(att.detalhes).length > 0 && (
-          <DetalhesResumo detalhes={att.detalhes} nomeArea={areaNome} />
+          <DetalhesResumo detalhes={att.detalhes} nomeArea={areaNome} idMinisterio={idMinisterio} />
         )}
       </div>
       {!disabled && (
@@ -170,7 +175,9 @@ const EscalaGradeDnd: React.FC<EscalaGradeDndProps> = ({
   onEscalar,
   onEditar,
   onRemover,
+  onAjustarFuncoes,
 }) => {
+  const [ajustando, setAjustando] = useState<number | null>(null);
   const [activeAtt, setActiveAtt] = useState<EscalaAtribuicao | null>(null);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
@@ -199,18 +206,44 @@ const EscalaGradeDnd: React.FC<EscalaGradeDndProps> = ({
       onDragCancel={() => setActiveAtt(null)}
     >
       <div className="escala-dashboard-areas">
-        {areas.map((area) => (
+        {areas.map((area) => {
+          const todas = (area.funcoes_todas || []).filter((f) => f.ativo !== false);
+          const podeAjustar = !!onAjustarFuncoes && podeEditar && !!area.podeGerenciar && todas.length > 0;
+          const foraDoEvento = todas.filter((f) => f.oculta_no_evento).length;
+          const vagasMudadas = (area.funcoes || []).some((f) => f.vagas_padrao !== undefined && f.vagas !== f.vagas_padrao);
+          return (
           <AreaDropZone key={area.id_escala_area} area={area}>
             <div className="area-card-header">
               <h3 className="area-card-nome">{area.nome}</h3>
               <span className="area-count">{area.atribuicoes?.length ?? 0}</span>
             </div>
+            {podeAjustar && ajustando !== area.id_escala_area && (
+              <button
+                type="button"
+                className="area-funcoes-btn"
+                onClick={() => setAjustando(area.id_escala_area)}
+                aria-label={`Ajustar funções de ${area.nome} neste evento`}
+              >
+                {(area.funcoes || []).length} de {todas.length} funções
+                {foraDoEvento > 0 || vagasMudadas ? " · ajustado" : ""}
+                <span aria-hidden> ›</span>
+              </button>
+            )}
+            {podeAjustar && ajustando === area.id_escala_area && (
+              <AjusteFuncoesEvento
+                funcoes={todas}
+                atribuicoes={area.atribuicoes || []}
+                onSalvar={(ajustes) => onAjustarFuncoes!(area.id_escala_area, ajustes)}
+                onFechar={() => setAjustando(null)}
+              />
+            )}
             <ul className="area-pessoas">
               {(area.atribuicoes || []).map((a) => (
                 <PessoaChip
                   key={a.id_escala_atribuicao}
                   att={a}
                   areaNome={area.nome}
+                  idMinisterio={area.id_ministerio}
                   disabled={!podeEditar || !area.podeGerenciar}
                   onEditar={() => onEditar(a, area.nome)}
                   onRemover={() => onRemover(a)}
@@ -230,7 +263,8 @@ const EscalaGradeDnd: React.FC<EscalaGradeDndProps> = ({
               </button>
             )}
           </AreaDropZone>
-        ))}
+          );
+        })}
       </div>
       {createPortal(
         <DragOverlay dropAnimation={null} modifiers={[centralizarNoCursor]} style={estiloOverlay}>

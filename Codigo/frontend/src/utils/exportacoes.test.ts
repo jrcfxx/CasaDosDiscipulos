@@ -65,9 +65,9 @@ describe("planilhas geradas", () => {
       id: 1, escalaId: 1, nome: "Culto de Domingo", tipo: "culto", data: "2026-11-22", horaInicio: "19:00", horaFim: "21:00",
       data_hora: "2026-11-22T19:00", status: "publicada",
       instrumentos: {
-        v: { tipo: "violao", nome: "Violão", icone: "", limite: 2, atual: 1, ordem: 1, chaveDetalhe: "instrumento", id_escala_area: 9, areaNome: "Louvor", podeGerenciar: true,
+        v: { tipo: "violao", nome: "Violão", limite: 2, atual: 1, ordem: 1, chaveDetalhe: "instrumento", id_escala_area: 9, areaNome: "Louvor", podeGerenciar: true,
           membros: [{ id: 1, membroEscalaId: 1, ordem: 0, id_escala_area: 9, tipoSlot: "violao", usuario: { id: 5, nome: "Lucas" } }] },
-        m: { tipo: "_geral", nome: "Mídia", icone: "", limite: null, atual: 1, ordem: 2, chaveDetalhe: null, id_escala_area: 10, areaNome: "Mídia", podeGerenciar: true,
+        m: { tipo: "_geral", nome: "Mídia", limite: null, atual: 1, ordem: 2, chaveDetalhe: null, id_escala_area: 10, areaNome: "Mídia", podeGerenciar: true,
           membros: [{ id: 2, membroEscalaId: 2, ordem: 0, id_escala_area: 10, tipoSlot: "_geral", usuario: { id: 6, nome: "Amanda" } }] },
       },
       totais: { instrumentos: 2, vagasTotal: 2, vagasPreenchidas: 1, vagasDisponiveis: 1, totalPessoas: 2 },

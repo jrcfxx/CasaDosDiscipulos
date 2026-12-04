@@ -1,0 +1,346 @@
+/* ==================== Ministérios (cartões + painel de funções) ==================== */
+
+.mi .gr-ministerio__info {
+  gap: 0.45rem;
+}
+
+.mi-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sc-fundo-claro);
+  border: 1px solid var(--sc-borda);
+  color: var(--sc-texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mi-tag__vagas {
+  min-width: 1.2rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: rgba(193, 211, 227, 0.16);
+  color: var(--sc-teal);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mi-tag--mais {
+  color: var(--sc-suave);
+}
+
+.mi-campos-resumo {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--sc-suave);
+}
+
+.mi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--sc-suave);
+}
+
+.mi-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mi-rodape {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.mi-rodape a {
+  color: var(--sc-teal);
+}
+
+/* ---------- Painel ---------- */
+.mi-erro {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 11px;
+  background: rgba(242, 166, 156, 0.1);
+  border: 1px solid rgba(242, 166, 156, 0.35);
+}
+
+.mi-fixo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-weight: 700;
+  color: var(--sc-escuro);
+}
+
+.mi-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mi-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mi-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem 7rem;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mi-linha--campo {
+  grid-template-columns: minmax(0, 1fr) 9.5rem 7rem;
+}
+
+.mi-linha--cabeca {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sc-suave);
+}
+
+.mi-linha--cabeca span:nth-child(2) {
+  text-align: center;
+}
+
+.mi-entrada {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(255, 250, 240, 0.14);
+  border-radius: 10px;
+  background: #353b3b;
+  color: var(--sc-texto);
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.mi-entrada:focus {
+  outline: none;
+  border-color: var(--sc-teal);
+  box-shadow: 0 0 0 3px rgba(193, 211, 227, 0.18);
+}
+
+.mi-entrada--vagas {
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.mi-entrada--vagas::-webkit-outer-spin-button,
+.mi-entrada--vagas::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mi-entrada--vagas::placeholder {
+  color: var(--sc-suave);
+  font-size: 1.05rem;
+}
+
+textarea.mi-entrada {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.mi-linha__acoes {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.mi-icone {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sc-suave);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.mi-icone:hover:not(:disabled) {
+  background: var(--sc-fundo-claro);
+  color: var(--sc-escuro);
+}
+
+.mi-icone:focus-visible {
+  outline: 2px solid var(--sc-teal);
+  outline-offset: 1px;
+}
+
+.mi-icone:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.mi-icone--perigo:hover:not(:disabled) {
+  color: #f2a69c;
+  background: rgba(242, 166, 156, 0.1);
+}
+
+.mi-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  border: 1px solid var(--sc-borda);
+  border-radius: 12px;
+}
+
+.mi-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mi-adicionar {
+  align-self: flex-start;
+}
+
+.mi-equipe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mi-pessoa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(193, 211, 227, 0.12);
+  border: 1px solid rgba(193, 211, 227, 0.3);
+  color: var(--sc-escuro);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mi-pessoa__tirar {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sc-suave);
+  cursor: pointer;
+}
+
+.mi-pessoa__tirar:hover,
+.mi-pessoa__tirar:focus-visible {
+  background: rgba(255, 250, 240, 0.1);
+  color: var(--sc-escuro);
+  outline: none;
+}
+
+.mi-busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mi-busca > svg {
+  position: absolute;
+  left: 0.7rem;
+  color: var(--sc-suave);
+  pointer-events: none;
+}
+
+.mi-busca .mi-entrada {
+  padding-left: 2.1rem;
+}
+
+.mi-sugestoes {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sc-borda);
+  border-radius: 11px;
+  background: rgba(255, 250, 240, 0.03);
+}
+
+.mi-sugestoes > .gr-dica {
+  padding: 0.4rem 0.5rem;
+}
+
+.mi-sugestao {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sc-texto);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mi-sugestao:hover,
+.mi-sugestao:focus-visible {
+  background: var(--sc-fundo-claro);
+  outline: none;
+}
+
+.mi-sugestao span {
+  color: var(--sc-teal);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .mi-linha--campo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .mi-linha--campo .mi-entrada--tipo {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .mi-linha--campo .mi-linha__acoes {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    flex-direction: column;
+  }
+}

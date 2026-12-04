@@ -6,6 +6,7 @@
  */
 import knex from "../src/database/index.js";
 import EscalaService from "../src/services/EscalaService.js";
+import EstruturaMinisterioService from "../src/services/EstruturaMinisterioService.js";
 import { USER_TYPES } from "../src/utils/constants.js";
 
 if (process.env.NODE_ENV === "production") {
@@ -67,6 +68,12 @@ async function main() {
   const mLouvor = await ministerio("Louvor");
   const mMidia = await ministerio("Midia");
   const mSom = await ministerio("Som");
+  // Funções do Louvor configuradas pela liderança (antes ficavam fixas no código)
+  await EstruturaMinisterioService.salvar(
+    mLouvor,
+    { funcoes: [{ nome: "Vocal", vagas: 4 }, { nome: "Violão", vagas: 2 }], campos: [] },
+    { tipo: USER_TYPES.ADMIN, id_usuario: 0 }
+  );
   const nomeLouvor = `Louvor ${sufixo}`;
   const nomeMidia = `Midia ${sufixo}`;
   const nomeSom = `Som ${sufixo}`;

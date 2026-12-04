@@ -26,6 +26,7 @@ import escalaService, {
 import ministerioService from "../services/ministerioService";
 import usuarioService from "../services/usuarioService";
 import AtribuicaoDetalhesForm from "../components/AtribuicaoDetalhesForm";
+import { useEstruturaMinisterios } from "../hooks/useEstruturaMinisterios";
 import EscalaRelatorio from "../components/escala/EscalaRelatorio";
 import EscalaAgenda from "../components/escala/EscalaAgenda";
 import EscalaCalendario from "../components/escala/EscalaCalendario";
@@ -122,6 +123,8 @@ function lerFiltroSalvo(chave: string): number[] | "todos" | null {
  *    a Planilha para montar a escala. Quem lidera ministérios abre já filtrado nos seus.
  */
 const EscalaUser: React.FC = () => {
+  // Funções dos ministérios (nomes "Bateria", "Story"…): re-renderiza quando chegam
+  useEstruturaMinisterios();
   const acaoEvento = useAcao();
   const acaoPublicar = useAcao();
   const acaoAtribuicao = useAcao();
@@ -494,7 +497,9 @@ const EscalaUser: React.FC = () => {
     });
     setAtribuicaoEditando(att);
     setFormDetalhes(strDetalhes);
-    setAreaParaAtribuir({ id_escala_area: att.id_escala_area, id_escala_evento: 0, nome: areaNome, ordem: 0 });
+    // A área do evento aberto traz as funções que valem nele
+    const area = eventoSelecionado?.areas?.find((a) => a.id_escala_area === att.id_escala_area);
+    setAreaParaAtribuir(area || { id_escala_area: att.id_escala_area, id_escala_evento: 0, nome: areaNome, ordem: 0 });
   };
 
   const fecharModalEditarDetalhes = () => {
@@ -1030,6 +1035,17 @@ const EscalaUser: React.FC = () => {
               }}
               onEditar={abrirModalEditarDetalhes}
               onRemover={handleRemoverAtribuicao}
+              onAjustarFuncoes={async (areaId, ajustes) => {
+                try {
+                  await escalaService.ajustarFuncoesArea(areaId, ajustes);
+                  showToast("Funções do evento ajustadas", "success");
+                  await Promise.all([fetchEventos(), atualizarEventoAberto()]);
+                  return true;
+                } catch (err) {
+                  showToast(getErrorMessage(err, "Não foi possível ajustar"), "error");
+                  return false;
+                }
+              }}
             />
 
             {podeEditar && (
@@ -1136,7 +1152,13 @@ const EscalaUser: React.FC = () => {
             </div>
             <div className="form-group">
               <span>Informações da escala</span>
-              <AtribuicaoDetalhesForm nomeArea={areaParaAtribuir.nome} value={formDetalhes} onChange={setFormDetalhes} />
+              <AtribuicaoDetalhesForm
+                nomeArea={areaParaAtribuir.nome}
+                idMinisterio={areaParaAtribuir.id_ministerio}
+                funcoesDoEvento={areaParaAtribuir.funcoes}
+                value={formDetalhes}
+                onChange={setFormDetalhes}
+              />
             </div>
             <div className="modal-actions">
               <button type="button" className="btn-cancelar" onClick={fecharModalAtribuicao}>
@@ -1168,7 +1190,13 @@ const EscalaUser: React.FC = () => {
           >
             <h2>Editar informações — {atribuicaoEditando.usuario_nome}</h2>
             <p className="modal-atribuicao-contexto">Em {areaParaAtribuir.nome}</p>
-            <AtribuicaoDetalhesForm nomeArea={areaParaAtribuir.nome} value={formDetalhes} onChange={setFormDetalhes} />
+            <AtribuicaoDetalhesForm
+                nomeArea={areaParaAtribuir.nome}
+                idMinisterio={areaParaAtribuir.id_ministerio}
+                funcoesDoEvento={areaParaAtribuir.funcoes}
+                value={formDetalhes}
+                onChange={setFormDetalhes}
+              />
             <div className="modal-actions">
               <button type="button" className="btn-cancelar" onClick={fecharModalEditarDetalhes}>
                 Cancelar
