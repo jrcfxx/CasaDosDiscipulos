@@ -89,7 +89,7 @@ async function main() {
   ok(semMinRes.status === 400, "evento sem ministério é recusado (regra: ao menos um)", `status ${semMinRes.status}`);
   const semMin = await evento("QA Sem ministério", "2026-11-30T19:00", "2026-11-30T20:00", [MIN.midia]);
   const longo = await evento("QA " + "Evento com um nome bem comprido ".repeat(4).trim(), "2026-12-02T20:00", "2026-12-02T21:00", [MIN.midia]);
-  ok(culto.status === "publicada", "evento novo nasce publicado (padrão)", culto.status);
+  ok(culto.status === "rascunho", "evento novo nasce em rascunho (publicação por ministério)", culto.status);
   ok(rascunho.status === "rascunho", "evento criado como rascunho fica rascunho", rascunho.status);
   ok(area(culto, "Louvor") && area(culto, "Mídia"), "evento com 2 ministérios cria as 2 áreas", JSON.stringify(culto.areas?.map((a) => a.nome)));
 
@@ -140,6 +140,10 @@ async function main() {
   r = await api("admin", "POST", "/escala/atribuicoes", { id_escala_area: L(culto), id_usuario: extras[1], detalhes: { instrumento: "violao" } });
   ok(r.status === 409 && (r.bruto?.conflitos || []).some((c) => c.tipo === "limite"), "3º violão: conflito de limite", `status ${r.status} ${JSON.stringify(r.bruto?.conflitos?.map((c) => c.tipo))}`);
 
+  // Eventos novos nascem em rascunho: publica o culto para os membros enxergarem
+  r = await api("admin", "POST", `/escala/eventos/${culto.id_escala_evento}/publicar`);
+  ok(r.status === 200, "admin publica o culto", `status ${r.status}`);
+
   console.log("\n== 3. Visibilidade por perfil (rascunho, telefone)");
   const tudoMes = async (quem, ano, mes) => {
     const v = await api(quem, "GET", `/escala/visualizacao/mes/${ano}/${mes}?modo=completo`);
@@ -154,7 +158,9 @@ async function main() {
   ok(r.status === 404 || r.status === 403, "membro não abre rascunho pelo id", `status ${r.status}`);
   r = await api("membroLouvor", "GET", "/escala/minhas");
   ok(Array.isArray(r.dados) && !r.dados.some((x) => x.evento.nome === "QA Ensaio Rascunho"), "Minhas escalas do membro não mostra rascunho", JSON.stringify((r.dados || []).map((x) => x.evento.nome)));
-  ok(Array.isArray(r.dados) && r.dados.some((x) => x.evento.nome === "QA Culto Domingo"), "Minhas escalas do membro mostra o culto em que está");
+  // "Minhas escalas" só traz datas de hoje em diante: as datas fixas deste roteiro podem já ter passado
+  if (new Date("2026-11-29T18:30") >= new Date(new Date().toDateString()))
+    ok(Array.isArray(r.dados) && r.dados.some((x) => x.evento.nome === "QA Culto Domingo"), "Minhas escalas do membro mostra o culto em que está");
   const telefoneMembro = JSON.stringify(novMembro).includes('"telefone"') && /"telefone":"\d/.test(JSON.stringify(novMembro));
   ok(!telefoneMembro, "membro não recebe telefones na escala");
   const telefoneAdmin = /"telefone":"\d/.test(JSON.stringify(novAdmin));

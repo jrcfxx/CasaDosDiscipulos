@@ -53,7 +53,7 @@ class EventoService {
     if (!arquivo) return;
     const emUso = await knex("evento").where({ imagem_url: imagemUrl }).first();
     if (emUso) return;
-    fs.rm(arquivo, { force: true }, () => {});
+    await fs.promises.rm(arquivo, { force: true }).catch(() => {});
   }
 
   async create(evento) {

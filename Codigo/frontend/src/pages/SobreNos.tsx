@@ -24,6 +24,7 @@ const SobreNos: React.FC = () => {
   const fotoVisao = useFotoSite("casa-visao");
   const fotoProgramacao = useFotoSite("casa-programacao");
   const fotoCelulas = useFotoSite("casa-celulas");
+  const fotoPastores = useFotoSite("casa-pastores");
   return (
   <div className="hm">
     <HeaderHome />
@@ -97,6 +98,43 @@ const SobreNos: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {/* ---------- Pastores ---------- */}
+      <section className="hm-painel hm-painel--pastores" aria-labelledby="sn-pastores">
+        <p className="hm-cantos" aria-hidden><span>Liderança</span><span>Desde 2002</span></p>
+        <div className="hm-pastores">
+          <div
+            className="hm-pastores__foto"
+            role="img"
+            aria-label={fotoPastores.descricao || "Pastor Wanderson e pastora Wilza, lado a lado, sorrindo"}
+            style={fotoPastores.estilo}
+          />
+          <div className="hm-pastores__texto">
+            <h2 id="sn-pastores" className="hm-display">Nossos <em>pastores</em></h2>
+            <p>
+              <strong>Wanderson Lino do Carmo</strong> é o nosso Pastor Sênior. Chamado por Deus desde a
+              adolescência, possui uma forte vocação nas áreas pastoral e evangelística, tendo sido ordenado ao
+              sagrado ministério no ano de 2002. É formado em Teologia, bacharel em Direito e, atualmente,
+              gradua-se em Psicologia.
+            </p>
+            <p>
+              Tem ao seu lado, como adjunta no ministério e na vida, sua esposa <strong>Wilza Leal Lino</strong>{" "}
+              — também ordenada ao ministério no ano de 2002, bacharel em Teologia, psicanalista clínica e
+              escritora. Juntos, lideram uma equipe ministerial que vem sendo estruturada e desenvolvida para o
+              pleno cumprimento da missão.
+            </p>
+            <p className="hm-pastores__convite">
+              Caso deseje conversar, tirar dúvidas ou buscar orientação pastoral, os pastores estão à disposição
+              para entrar em contato.
+            </p>
+            <div className="hm-acoes">
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hm-pilula hm-pilula--ouro">
+                Fale com os pastores <span className="sr-only">pelo Instagram da Casa (abre em nova aba)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- Pilares ---------- */}
       <section className="hm-painel hm-painel--eventos" aria-labelledby="sn-pilares">

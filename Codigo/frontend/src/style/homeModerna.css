@@ -609,10 +609,75 @@
   }
 }
 
+/* ---------- Pastores (A Casa) ---------- */
+.hm-painel--pastores {
+  min-height: 0;
+  text-align: left;
+  background: linear-gradient(160deg, #343b3b 0%, #1f2323 100%);
+}
+
+.hm-pastores {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hm-pastores__foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
+  border-radius: calc(var(--hm-raio) - 6px);
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hm-pastores__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hm-pastores__texto .hm-display {
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+}
+
+.hm-pastores__texto p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--hm-creme-suave);
+}
+
+.hm-pastores__texto strong {
+  color: var(--hm-creme);
+  font-weight: 700;
+}
+
+.hm-pastores__texto .hm-pastores__convite {
+  color: var(--hm-creme);
+  font-weight: 600;
+}
+
+.hm-pastores .hm-acoes {
+  justify-content: flex-start;
+  margin-top: 0.4rem;
+}
+
 /* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
-  .hm-campanha {
+  .hm-campanha,
+  .hm-pastores {
     grid-template-columns: 1fr;
+  }
+
+  .hm-pastores__foto {
+    max-width: 440px;
+    justify-self: center;
   }
 }
 

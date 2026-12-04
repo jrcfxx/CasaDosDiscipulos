@@ -14,6 +14,7 @@ export const LUGARES_FOTO = Object.freeze({
   "casa-visao": "A Casa · Visão",
   "casa-programacao": "A Casa · Programação",
   "casa-celulas": "A Casa · Células",
+  "casa-pastores": "A Casa · Pastores",
   "celulas-abertura": "Células · Abertura",
   "escola-abertura": "Escola de Discípulos · Abertura",
   "entrada": "Tela de entrada (login)",

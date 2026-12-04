@@ -15,6 +15,7 @@ import casalLeitura from "../assets/casal_leitura.jpeg";
 import tresMulheres from "../assets/tres_mulheres.jpeg";
 import programacao from "../assets/DSC00719.jpg";
 import entrada from "../assets/IMG_6936.jpg";
+import pastores from "../assets/fotos/pastores.jpg";
 
 export type ChaveFoto =
   | "inicio-abertura"
@@ -27,6 +28,7 @@ export type ChaveFoto =
   | "casa-visao"
   | "casa-programacao"
   | "casa-celulas"
+  | "casa-pastores"
   | "celulas-abertura"
   | "escola-abertura"
   | "entrada";
@@ -96,6 +98,12 @@ export const LUGARES_FOTO: LugarFoto[] = [
     onde: "Painel “Nossa visão” da página A Casa.",
     formato: "cartao", padrao: tresMulheres, focoPadrao: [50, 50],
     previa: { cantos: ["Quem queremos ser", "02"], titulo: "Nossa", destaque: "visão" },
+  },
+  {
+    chave: "casa-pastores", pagina: "A Casa", caminho: "/sobre-nos", nome: "Pastores",
+    onde: "Foto dos pastores, no painel “Nossos pastores” da página A Casa.",
+    formato: "cartao", padrao: pastores, focoPadrao: [50, 30],
+    previa: { cantos: ["Liderança", "Pastores"], titulo: "Nossos", destaque: "pastores" },
   },
   {
     chave: "casa-programacao", pagina: "A Casa", caminho: "/sobre-nos", nome: "Programação",

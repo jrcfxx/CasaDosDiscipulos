@@ -140,7 +140,8 @@ export default function GerenciarUsuarios() {
       setLoading(true);
       const data = await showAllUsers();
       if (Array.isArray(data)) {
-        setUsuarios(data);
+        // O MySQL devolve ativo como 1/0: normaliza para booleano (senão 0 passa como "ativo")
+        setUsuarios(data.map((u: Usuario) => ({ ...u, ativo: u.ativo !== false && Number(u.ativo) !== 0 })));
       }
     } catch (err) {
       console.error("Erro ao carregar usuários:", err);

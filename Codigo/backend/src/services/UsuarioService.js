@@ -463,6 +463,12 @@ const UsuarioService = {
       await UsuarioModel.update(id_usuario, dadosAtualizacao);
     }
 
+    // Virou membro: deixa de liderar (senão continuaria listado como líder dos ministérios)
+    if (dadosAtualizacao.tipo === USER_TYPES.MEMBER && usuarioAntigo.tipo !== USER_TYPES.MEMBER) {
+      data.id_ministerios_lider = [];
+      await UsuarioModel.update(id_usuario, { lider_celula: false });
+    }
+
     // Ministérios que lidera (atualiza ministerio_lider)
     if (data.id_ministerios_lider !== undefined) {
       await knex("ministerio_lider").where("id_usuario", id_usuario).del();
